@@ -33,6 +33,8 @@ export type HomeworkMinAggregateOutputType = {
   subjectId: string | null
   title: string | null
   instructions: string | null
+  attachmentUrl: string | null
+  attachmentName: string | null
   dueDate: Date | null
   isPublished: boolean | null
   createdAt: Date | null
@@ -47,6 +49,8 @@ export type HomeworkMaxAggregateOutputType = {
   subjectId: string | null
   title: string | null
   instructions: string | null
+  attachmentUrl: string | null
+  attachmentName: string | null
   dueDate: Date | null
   isPublished: boolean | null
   createdAt: Date | null
@@ -61,6 +65,8 @@ export type HomeworkCountAggregateOutputType = {
   subjectId: number
   title: number
   instructions: number
+  attachmentUrl: number
+  attachmentName: number
   dueDate: number
   isPublished: number
   createdAt: number
@@ -77,6 +83,8 @@ export type HomeworkMinAggregateInputType = {
   subjectId?: true
   title?: true
   instructions?: true
+  attachmentUrl?: true
+  attachmentName?: true
   dueDate?: true
   isPublished?: true
   createdAt?: true
@@ -91,6 +99,8 @@ export type HomeworkMaxAggregateInputType = {
   subjectId?: true
   title?: true
   instructions?: true
+  attachmentUrl?: true
+  attachmentName?: true
   dueDate?: true
   isPublished?: true
   createdAt?: true
@@ -105,6 +115,8 @@ export type HomeworkCountAggregateInputType = {
   subjectId?: true
   title?: true
   instructions?: true
+  attachmentUrl?: true
+  attachmentName?: true
   dueDate?: true
   isPublished?: true
   createdAt?: true
@@ -192,6 +204,8 @@ export type HomeworkGroupByOutputType = {
   subjectId: string
   title: string
   instructions: string | null
+  attachmentUrl: string | null
+  attachmentName: string | null
   dueDate: Date
   isPublished: boolean
   createdAt: Date
@@ -227,6 +241,8 @@ export type HomeworkWhereInput = {
   subjectId?: Prisma.UuidFilter<"Homework"> | string
   title?: Prisma.StringFilter<"Homework"> | string
   instructions?: Prisma.StringNullableFilter<"Homework"> | string | null
+  attachmentUrl?: Prisma.StringNullableFilter<"Homework"> | string | null
+  attachmentName?: Prisma.StringNullableFilter<"Homework"> | string | null
   dueDate?: Prisma.DateTimeFilter<"Homework"> | Date | string
   isPublished?: Prisma.BoolFilter<"Homework"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Homework"> | Date | string
@@ -235,6 +251,7 @@ export type HomeworkWhereInput = {
   schoolClass?: Prisma.XOR<Prisma.SchoolClassScalarRelationFilter, Prisma.SchoolClassWhereInput>
   section?: Prisma.XOR<Prisma.SectionScalarRelationFilter, Prisma.SectionWhereInput>
   subject?: Prisma.XOR<Prisma.SubjectScalarRelationFilter, Prisma.SubjectWhereInput>
+  submissions?: Prisma.HomeworkSubmissionListRelationFilter
 }
 
 export type HomeworkOrderByWithRelationInput = {
@@ -246,6 +263,8 @@ export type HomeworkOrderByWithRelationInput = {
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   instructions?: Prisma.SortOrderInput | Prisma.SortOrder
+  attachmentUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  attachmentName?: Prisma.SortOrderInput | Prisma.SortOrder
   dueDate?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -254,6 +273,7 @@ export type HomeworkOrderByWithRelationInput = {
   schoolClass?: Prisma.SchoolClassOrderByWithRelationInput
   section?: Prisma.SectionOrderByWithRelationInput
   subject?: Prisma.SubjectOrderByWithRelationInput
+  submissions?: Prisma.HomeworkSubmissionOrderByRelationAggregateInput
 }
 
 export type HomeworkWhereUniqueInput = Prisma.AtLeast<{
@@ -268,6 +288,8 @@ export type HomeworkWhereUniqueInput = Prisma.AtLeast<{
   subjectId?: Prisma.UuidFilter<"Homework"> | string
   title?: Prisma.StringFilter<"Homework"> | string
   instructions?: Prisma.StringNullableFilter<"Homework"> | string | null
+  attachmentUrl?: Prisma.StringNullableFilter<"Homework"> | string | null
+  attachmentName?: Prisma.StringNullableFilter<"Homework"> | string | null
   dueDate?: Prisma.DateTimeFilter<"Homework"> | Date | string
   isPublished?: Prisma.BoolFilter<"Homework"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Homework"> | Date | string
@@ -276,6 +298,7 @@ export type HomeworkWhereUniqueInput = Prisma.AtLeast<{
   schoolClass?: Prisma.XOR<Prisma.SchoolClassScalarRelationFilter, Prisma.SchoolClassWhereInput>
   section?: Prisma.XOR<Prisma.SectionScalarRelationFilter, Prisma.SectionWhereInput>
   subject?: Prisma.XOR<Prisma.SubjectScalarRelationFilter, Prisma.SubjectWhereInput>
+  submissions?: Prisma.HomeworkSubmissionListRelationFilter
 }, "id">
 
 export type HomeworkOrderByWithAggregationInput = {
@@ -287,6 +310,8 @@ export type HomeworkOrderByWithAggregationInput = {
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   instructions?: Prisma.SortOrderInput | Prisma.SortOrder
+  attachmentUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  attachmentName?: Prisma.SortOrderInput | Prisma.SortOrder
   dueDate?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -307,6 +332,8 @@ export type HomeworkScalarWhereWithAggregatesInput = {
   subjectId?: Prisma.UuidWithAggregatesFilter<"Homework"> | string
   title?: Prisma.StringWithAggregatesFilter<"Homework"> | string
   instructions?: Prisma.StringNullableWithAggregatesFilter<"Homework"> | string | null
+  attachmentUrl?: Prisma.StringNullableWithAggregatesFilter<"Homework"> | string | null
+  attachmentName?: Prisma.StringNullableWithAggregatesFilter<"Homework"> | string | null
   dueDate?: Prisma.DateTimeWithAggregatesFilter<"Homework"> | Date | string
   isPublished?: Prisma.BoolWithAggregatesFilter<"Homework"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Homework"> | Date | string
@@ -316,6 +343,8 @@ export type HomeworkCreateInput = {
   id?: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
@@ -324,6 +353,7 @@ export type HomeworkCreateInput = {
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutHomeworksInput
   section: Prisma.SectionCreateNestedOneWithoutHomeworksInput
   subject: Prisma.SubjectCreateNestedOneWithoutHomeworksInput
+  submissions?: Prisma.HomeworkSubmissionCreateNestedManyWithoutHomeworkInput
 }
 
 export type HomeworkUncheckedCreateInput = {
@@ -335,15 +365,20 @@ export type HomeworkUncheckedCreateInput = {
   subjectId: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
+  submissions?: Prisma.HomeworkSubmissionUncheckedCreateNestedManyWithoutHomeworkInput
 }
 
 export type HomeworkUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -352,6 +387,7 @@ export type HomeworkUpdateInput = {
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutHomeworksNestedInput
   section?: Prisma.SectionUpdateOneRequiredWithoutHomeworksNestedInput
   subject?: Prisma.SubjectUpdateOneRequiredWithoutHomeworksNestedInput
+  submissions?: Prisma.HomeworkSubmissionUpdateManyWithoutHomeworkNestedInput
 }
 
 export type HomeworkUncheckedUpdateInput = {
@@ -363,9 +399,12 @@ export type HomeworkUncheckedUpdateInput = {
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissions?: Prisma.HomeworkSubmissionUncheckedUpdateManyWithoutHomeworkNestedInput
 }
 
 export type HomeworkCreateManyInput = {
@@ -377,6 +416,8 @@ export type HomeworkCreateManyInput = {
   subjectId: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
@@ -386,6 +427,8 @@ export type HomeworkUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -400,6 +443,8 @@ export type HomeworkUncheckedUpdateManyInput = {
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -424,6 +469,8 @@ export type HomeworkCountOrderByAggregateInput = {
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   instructions?: Prisma.SortOrder
+  attachmentUrl?: Prisma.SortOrder
+  attachmentName?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -438,6 +485,8 @@ export type HomeworkMaxOrderByAggregateInput = {
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   instructions?: Prisma.SortOrder
+  attachmentUrl?: Prisma.SortOrder
+  attachmentName?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -452,9 +501,16 @@ export type HomeworkMinOrderByAggregateInput = {
   subjectId?: Prisma.SortOrder
   title?: Prisma.SortOrder
   instructions?: Prisma.SortOrder
+  attachmentUrl?: Prisma.SortOrder
+  attachmentName?: Prisma.SortOrder
   dueDate?: Prisma.SortOrder
   isPublished?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+}
+
+export type HomeworkScalarRelationFilter = {
+  is?: Prisma.HomeworkWhereInput
+  isNot?: Prisma.HomeworkWhereInput
 }
 
 export type HomeworkCreateNestedManyWithoutSchoolInput = {
@@ -667,10 +723,26 @@ export type HomeworkUncheckedUpdateManyWithoutSubjectNestedInput = {
   deleteMany?: Prisma.HomeworkScalarWhereInput | Prisma.HomeworkScalarWhereInput[]
 }
 
+export type HomeworkCreateNestedOneWithoutSubmissionsInput = {
+  create?: Prisma.XOR<Prisma.HomeworkCreateWithoutSubmissionsInput, Prisma.HomeworkUncheckedCreateWithoutSubmissionsInput>
+  connectOrCreate?: Prisma.HomeworkCreateOrConnectWithoutSubmissionsInput
+  connect?: Prisma.HomeworkWhereUniqueInput
+}
+
+export type HomeworkUpdateOneRequiredWithoutSubmissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.HomeworkCreateWithoutSubmissionsInput, Prisma.HomeworkUncheckedCreateWithoutSubmissionsInput>
+  connectOrCreate?: Prisma.HomeworkCreateOrConnectWithoutSubmissionsInput
+  upsert?: Prisma.HomeworkUpsertWithoutSubmissionsInput
+  connect?: Prisma.HomeworkWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.HomeworkUpdateToOneWithWhereWithoutSubmissionsInput, Prisma.HomeworkUpdateWithoutSubmissionsInput>, Prisma.HomeworkUncheckedUpdateWithoutSubmissionsInput>
+}
+
 export type HomeworkCreateWithoutSchoolInput = {
   id?: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
@@ -678,6 +750,7 @@ export type HomeworkCreateWithoutSchoolInput = {
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutHomeworksInput
   section: Prisma.SectionCreateNestedOneWithoutHomeworksInput
   subject: Prisma.SubjectCreateNestedOneWithoutHomeworksInput
+  submissions?: Prisma.HomeworkSubmissionCreateNestedManyWithoutHomeworkInput
 }
 
 export type HomeworkUncheckedCreateWithoutSchoolInput = {
@@ -688,9 +761,12 @@ export type HomeworkUncheckedCreateWithoutSchoolInput = {
   subjectId: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
+  submissions?: Prisma.HomeworkSubmissionUncheckedCreateNestedManyWithoutHomeworkInput
 }
 
 export type HomeworkCreateOrConnectWithoutSchoolInput = {
@@ -731,6 +807,8 @@ export type HomeworkScalarWhereInput = {
   subjectId?: Prisma.UuidFilter<"Homework"> | string
   title?: Prisma.StringFilter<"Homework"> | string
   instructions?: Prisma.StringNullableFilter<"Homework"> | string | null
+  attachmentUrl?: Prisma.StringNullableFilter<"Homework"> | string | null
+  attachmentName?: Prisma.StringNullableFilter<"Homework"> | string | null
   dueDate?: Prisma.DateTimeFilter<"Homework"> | Date | string
   isPublished?: Prisma.BoolFilter<"Homework"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Homework"> | Date | string
@@ -740,6 +818,8 @@ export type HomeworkCreateWithoutSessionInput = {
   id?: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
@@ -747,6 +827,7 @@ export type HomeworkCreateWithoutSessionInput = {
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutHomeworksInput
   section: Prisma.SectionCreateNestedOneWithoutHomeworksInput
   subject: Prisma.SubjectCreateNestedOneWithoutHomeworksInput
+  submissions?: Prisma.HomeworkSubmissionCreateNestedManyWithoutHomeworkInput
 }
 
 export type HomeworkUncheckedCreateWithoutSessionInput = {
@@ -757,9 +838,12 @@ export type HomeworkUncheckedCreateWithoutSessionInput = {
   subjectId: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
+  submissions?: Prisma.HomeworkSubmissionUncheckedCreateNestedManyWithoutHomeworkInput
 }
 
 export type HomeworkCreateOrConnectWithoutSessionInput = {
@@ -792,6 +876,8 @@ export type HomeworkCreateWithoutSchoolClassInput = {
   id?: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
@@ -799,6 +885,7 @@ export type HomeworkCreateWithoutSchoolClassInput = {
   session: Prisma.AcademicSessionCreateNestedOneWithoutHomeworksInput
   section: Prisma.SectionCreateNestedOneWithoutHomeworksInput
   subject: Prisma.SubjectCreateNestedOneWithoutHomeworksInput
+  submissions?: Prisma.HomeworkSubmissionCreateNestedManyWithoutHomeworkInput
 }
 
 export type HomeworkUncheckedCreateWithoutSchoolClassInput = {
@@ -809,9 +896,12 @@ export type HomeworkUncheckedCreateWithoutSchoolClassInput = {
   subjectId: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
+  submissions?: Prisma.HomeworkSubmissionUncheckedCreateNestedManyWithoutHomeworkInput
 }
 
 export type HomeworkCreateOrConnectWithoutSchoolClassInput = {
@@ -844,6 +934,8 @@ export type HomeworkCreateWithoutSectionInput = {
   id?: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
@@ -851,6 +943,7 @@ export type HomeworkCreateWithoutSectionInput = {
   session: Prisma.AcademicSessionCreateNestedOneWithoutHomeworksInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutHomeworksInput
   subject: Prisma.SubjectCreateNestedOneWithoutHomeworksInput
+  submissions?: Prisma.HomeworkSubmissionCreateNestedManyWithoutHomeworkInput
 }
 
 export type HomeworkUncheckedCreateWithoutSectionInput = {
@@ -861,9 +954,12 @@ export type HomeworkUncheckedCreateWithoutSectionInput = {
   subjectId: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
+  submissions?: Prisma.HomeworkSubmissionUncheckedCreateNestedManyWithoutHomeworkInput
 }
 
 export type HomeworkCreateOrConnectWithoutSectionInput = {
@@ -896,6 +992,8 @@ export type HomeworkCreateWithoutSubjectInput = {
   id?: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
@@ -903,6 +1001,7 @@ export type HomeworkCreateWithoutSubjectInput = {
   session: Prisma.AcademicSessionCreateNestedOneWithoutHomeworksInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutHomeworksInput
   section: Prisma.SectionCreateNestedOneWithoutHomeworksInput
+  submissions?: Prisma.HomeworkSubmissionCreateNestedManyWithoutHomeworkInput
 }
 
 export type HomeworkUncheckedCreateWithoutSubjectInput = {
@@ -913,9 +1012,12 @@ export type HomeworkUncheckedCreateWithoutSubjectInput = {
   sectionId: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
+  submissions?: Prisma.HomeworkSubmissionUncheckedCreateNestedManyWithoutHomeworkInput
 }
 
 export type HomeworkCreateOrConnectWithoutSubjectInput = {
@@ -944,6 +1046,86 @@ export type HomeworkUpdateManyWithWhereWithoutSubjectInput = {
   data: Prisma.XOR<Prisma.HomeworkUpdateManyMutationInput, Prisma.HomeworkUncheckedUpdateManyWithoutSubjectInput>
 }
 
+export type HomeworkCreateWithoutSubmissionsInput = {
+  id?: string
+  title: string
+  instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
+  dueDate: Date | string
+  isPublished?: boolean
+  createdAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutHomeworksInput
+  session: Prisma.AcademicSessionCreateNestedOneWithoutHomeworksInput
+  schoolClass: Prisma.SchoolClassCreateNestedOneWithoutHomeworksInput
+  section: Prisma.SectionCreateNestedOneWithoutHomeworksInput
+  subject: Prisma.SubjectCreateNestedOneWithoutHomeworksInput
+}
+
+export type HomeworkUncheckedCreateWithoutSubmissionsInput = {
+  id?: string
+  schoolId: string
+  sessionId: string
+  classId: string
+  sectionId: string
+  subjectId: string
+  title: string
+  instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
+  dueDate: Date | string
+  isPublished?: boolean
+  createdAt?: Date | string
+}
+
+export type HomeworkCreateOrConnectWithoutSubmissionsInput = {
+  where: Prisma.HomeworkWhereUniqueInput
+  create: Prisma.XOR<Prisma.HomeworkCreateWithoutSubmissionsInput, Prisma.HomeworkUncheckedCreateWithoutSubmissionsInput>
+}
+
+export type HomeworkUpsertWithoutSubmissionsInput = {
+  update: Prisma.XOR<Prisma.HomeworkUpdateWithoutSubmissionsInput, Prisma.HomeworkUncheckedUpdateWithoutSubmissionsInput>
+  create: Prisma.XOR<Prisma.HomeworkCreateWithoutSubmissionsInput, Prisma.HomeworkUncheckedCreateWithoutSubmissionsInput>
+  where?: Prisma.HomeworkWhereInput
+}
+
+export type HomeworkUpdateToOneWithWhereWithoutSubmissionsInput = {
+  where?: Prisma.HomeworkWhereInput
+  data: Prisma.XOR<Prisma.HomeworkUpdateWithoutSubmissionsInput, Prisma.HomeworkUncheckedUpdateWithoutSubmissionsInput>
+}
+
+export type HomeworkUpdateWithoutSubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutHomeworksNestedInput
+  session?: Prisma.AcademicSessionUpdateOneRequiredWithoutHomeworksNestedInput
+  schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutHomeworksNestedInput
+  section?: Prisma.SectionUpdateOneRequiredWithoutHomeworksNestedInput
+  subject?: Prisma.SubjectUpdateOneRequiredWithoutHomeworksNestedInput
+}
+
+export type HomeworkUncheckedUpdateWithoutSubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  sessionId?: Prisma.StringFieldUpdateOperationsInput | string
+  classId?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionId?: Prisma.StringFieldUpdateOperationsInput | string
+  subjectId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type HomeworkCreateManySchoolInput = {
   id?: string
   sessionId: string
@@ -952,6 +1134,8 @@ export type HomeworkCreateManySchoolInput = {
   subjectId: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
@@ -961,6 +1145,8 @@ export type HomeworkUpdateWithoutSchoolInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -968,6 +1154,7 @@ export type HomeworkUpdateWithoutSchoolInput = {
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutHomeworksNestedInput
   section?: Prisma.SectionUpdateOneRequiredWithoutHomeworksNestedInput
   subject?: Prisma.SubjectUpdateOneRequiredWithoutHomeworksNestedInput
+  submissions?: Prisma.HomeworkSubmissionUpdateManyWithoutHomeworkNestedInput
 }
 
 export type HomeworkUncheckedUpdateWithoutSchoolInput = {
@@ -978,9 +1165,12 @@ export type HomeworkUncheckedUpdateWithoutSchoolInput = {
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissions?: Prisma.HomeworkSubmissionUncheckedUpdateManyWithoutHomeworkNestedInput
 }
 
 export type HomeworkUncheckedUpdateManyWithoutSchoolInput = {
@@ -991,6 +1181,8 @@ export type HomeworkUncheckedUpdateManyWithoutSchoolInput = {
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1004,6 +1196,8 @@ export type HomeworkCreateManySessionInput = {
   subjectId: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
@@ -1013,6 +1207,8 @@ export type HomeworkUpdateWithoutSessionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1020,6 +1216,7 @@ export type HomeworkUpdateWithoutSessionInput = {
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutHomeworksNestedInput
   section?: Prisma.SectionUpdateOneRequiredWithoutHomeworksNestedInput
   subject?: Prisma.SubjectUpdateOneRequiredWithoutHomeworksNestedInput
+  submissions?: Prisma.HomeworkSubmissionUpdateManyWithoutHomeworkNestedInput
 }
 
 export type HomeworkUncheckedUpdateWithoutSessionInput = {
@@ -1030,9 +1227,12 @@ export type HomeworkUncheckedUpdateWithoutSessionInput = {
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissions?: Prisma.HomeworkSubmissionUncheckedUpdateManyWithoutHomeworkNestedInput
 }
 
 export type HomeworkUncheckedUpdateManyWithoutSessionInput = {
@@ -1043,6 +1243,8 @@ export type HomeworkUncheckedUpdateManyWithoutSessionInput = {
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1056,6 +1258,8 @@ export type HomeworkCreateManySchoolClassInput = {
   subjectId: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
@@ -1065,6 +1269,8 @@ export type HomeworkUpdateWithoutSchoolClassInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1072,6 +1278,7 @@ export type HomeworkUpdateWithoutSchoolClassInput = {
   session?: Prisma.AcademicSessionUpdateOneRequiredWithoutHomeworksNestedInput
   section?: Prisma.SectionUpdateOneRequiredWithoutHomeworksNestedInput
   subject?: Prisma.SubjectUpdateOneRequiredWithoutHomeworksNestedInput
+  submissions?: Prisma.HomeworkSubmissionUpdateManyWithoutHomeworkNestedInput
 }
 
 export type HomeworkUncheckedUpdateWithoutSchoolClassInput = {
@@ -1082,9 +1289,12 @@ export type HomeworkUncheckedUpdateWithoutSchoolClassInput = {
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissions?: Prisma.HomeworkSubmissionUncheckedUpdateManyWithoutHomeworkNestedInput
 }
 
 export type HomeworkUncheckedUpdateManyWithoutSchoolClassInput = {
@@ -1095,6 +1305,8 @@ export type HomeworkUncheckedUpdateManyWithoutSchoolClassInput = {
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1108,6 +1320,8 @@ export type HomeworkCreateManySectionInput = {
   subjectId: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
@@ -1117,6 +1331,8 @@ export type HomeworkUpdateWithoutSectionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1124,6 +1340,7 @@ export type HomeworkUpdateWithoutSectionInput = {
   session?: Prisma.AcademicSessionUpdateOneRequiredWithoutHomeworksNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutHomeworksNestedInput
   subject?: Prisma.SubjectUpdateOneRequiredWithoutHomeworksNestedInput
+  submissions?: Prisma.HomeworkSubmissionUpdateManyWithoutHomeworkNestedInput
 }
 
 export type HomeworkUncheckedUpdateWithoutSectionInput = {
@@ -1134,9 +1351,12 @@ export type HomeworkUncheckedUpdateWithoutSectionInput = {
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissions?: Prisma.HomeworkSubmissionUncheckedUpdateManyWithoutHomeworkNestedInput
 }
 
 export type HomeworkUncheckedUpdateManyWithoutSectionInput = {
@@ -1147,6 +1367,8 @@ export type HomeworkUncheckedUpdateManyWithoutSectionInput = {
   subjectId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1160,6 +1382,8 @@ export type HomeworkCreateManySubjectInput = {
   sectionId: string
   title: string
   instructions?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   dueDate: Date | string
   isPublished?: boolean
   createdAt?: Date | string
@@ -1169,6 +1393,8 @@ export type HomeworkUpdateWithoutSubjectInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1176,6 +1402,7 @@ export type HomeworkUpdateWithoutSubjectInput = {
   session?: Prisma.AcademicSessionUpdateOneRequiredWithoutHomeworksNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutHomeworksNestedInput
   section?: Prisma.SectionUpdateOneRequiredWithoutHomeworksNestedInput
+  submissions?: Prisma.HomeworkSubmissionUpdateManyWithoutHomeworkNestedInput
 }
 
 export type HomeworkUncheckedUpdateWithoutSubjectInput = {
@@ -1186,9 +1413,12 @@ export type HomeworkUncheckedUpdateWithoutSubjectInput = {
   sectionId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissions?: Prisma.HomeworkSubmissionUncheckedUpdateManyWithoutHomeworkNestedInput
 }
 
 export type HomeworkUncheckedUpdateManyWithoutSubjectInput = {
@@ -1199,11 +1429,42 @@ export type HomeworkUncheckedUpdateManyWithoutSubjectInput = {
   sectionId?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   instructions?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   dueDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isPublished?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type HomeworkCountOutputType
+ */
+
+export type HomeworkCountOutputType = {
+  submissions: number
+}
+
+export type HomeworkCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  submissions?: boolean | HomeworkCountOutputTypeCountSubmissionsArgs
+}
+
+/**
+ * HomeworkCountOutputType without action
+ */
+export type HomeworkCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HomeworkCountOutputType
+   */
+  select?: Prisma.HomeworkCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * HomeworkCountOutputType without action
+ */
+export type HomeworkCountOutputTypeCountSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HomeworkSubmissionWhereInput
+}
 
 
 export type HomeworkSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1215,6 +1476,8 @@ export type HomeworkSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   subjectId?: boolean
   title?: boolean
   instructions?: boolean
+  attachmentUrl?: boolean
+  attachmentName?: boolean
   dueDate?: boolean
   isPublished?: boolean
   createdAt?: boolean
@@ -1223,6 +1486,8 @@ export type HomeworkSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   schoolClass?: boolean | Prisma.SchoolClassDefaultArgs<ExtArgs>
   section?: boolean | Prisma.SectionDefaultArgs<ExtArgs>
   subject?: boolean | Prisma.SubjectDefaultArgs<ExtArgs>
+  submissions?: boolean | Prisma.Homework$submissionsArgs<ExtArgs>
+  _count?: boolean | Prisma.HomeworkCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["homework"]>
 
 export type HomeworkSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1234,6 +1499,8 @@ export type HomeworkSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   subjectId?: boolean
   title?: boolean
   instructions?: boolean
+  attachmentUrl?: boolean
+  attachmentName?: boolean
   dueDate?: boolean
   isPublished?: boolean
   createdAt?: boolean
@@ -1253,6 +1520,8 @@ export type HomeworkSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   subjectId?: boolean
   title?: boolean
   instructions?: boolean
+  attachmentUrl?: boolean
+  attachmentName?: boolean
   dueDate?: boolean
   isPublished?: boolean
   createdAt?: boolean
@@ -1272,18 +1541,22 @@ export type HomeworkSelectScalar = {
   subjectId?: boolean
   title?: boolean
   instructions?: boolean
+  attachmentUrl?: boolean
+  attachmentName?: boolean
   dueDate?: boolean
   isPublished?: boolean
   createdAt?: boolean
 }
 
-export type HomeworkOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "sessionId" | "classId" | "sectionId" | "subjectId" | "title" | "instructions" | "dueDate" | "isPublished" | "createdAt", ExtArgs["result"]["homework"]>
+export type HomeworkOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "sessionId" | "classId" | "sectionId" | "subjectId" | "title" | "instructions" | "attachmentUrl" | "attachmentName" | "dueDate" | "isPublished" | "createdAt", ExtArgs["result"]["homework"]>
 export type HomeworkInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   session?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
   schoolClass?: boolean | Prisma.SchoolClassDefaultArgs<ExtArgs>
   section?: boolean | Prisma.SectionDefaultArgs<ExtArgs>
   subject?: boolean | Prisma.SubjectDefaultArgs<ExtArgs>
+  submissions?: boolean | Prisma.Homework$submissionsArgs<ExtArgs>
+  _count?: boolean | Prisma.HomeworkCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type HomeworkIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
@@ -1308,6 +1581,7 @@ export type $HomeworkPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     schoolClass: Prisma.$SchoolClassPayload<ExtArgs>
     section: Prisma.$SectionPayload<ExtArgs>
     subject: Prisma.$SubjectPayload<ExtArgs>
+    submissions: Prisma.$HomeworkSubmissionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1318,6 +1592,8 @@ export type $HomeworkPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     subjectId: string
     title: string
     instructions: string | null
+    attachmentUrl: string | null
+    attachmentName: string | null
     dueDate: Date
     isPublished: boolean
     createdAt: Date
@@ -1720,6 +1996,7 @@ export interface Prisma__HomeworkClient<T, Null = never, ExtArgs extends runtime
   schoolClass<T extends Prisma.SchoolClassDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolClassDefaultArgs<ExtArgs>>): Prisma.Prisma__SchoolClassClient<runtime.Types.Result.GetResult<Prisma.$SchoolClassPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   section<T extends Prisma.SectionDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SectionDefaultArgs<ExtArgs>>): Prisma.Prisma__SectionClient<runtime.Types.Result.GetResult<Prisma.$SectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   subject<T extends Prisma.SubjectDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SubjectDefaultArgs<ExtArgs>>): Prisma.Prisma__SubjectClient<runtime.Types.Result.GetResult<Prisma.$SubjectPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  submissions<T extends Prisma.Homework$submissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Homework$submissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HomeworkSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1757,6 +2034,8 @@ export interface HomeworkFieldRefs {
   readonly subjectId: Prisma.FieldRef<"Homework", 'String'>
   readonly title: Prisma.FieldRef<"Homework", 'String'>
   readonly instructions: Prisma.FieldRef<"Homework", 'String'>
+  readonly attachmentUrl: Prisma.FieldRef<"Homework", 'String'>
+  readonly attachmentName: Prisma.FieldRef<"Homework", 'String'>
   readonly dueDate: Prisma.FieldRef<"Homework", 'DateTime'>
   readonly isPublished: Prisma.FieldRef<"Homework", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Homework", 'DateTime'>
@@ -2158,6 +2437,30 @@ export type HomeworkDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Homework to delete.
    */
   limit?: number
+}
+
+/**
+ * Homework.submissions
+ */
+export type Homework$submissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HomeworkSubmission
+   */
+  select?: Prisma.HomeworkSubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HomeworkSubmission
+   */
+  omit?: Prisma.HomeworkSubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HomeworkSubmissionInclude<ExtArgs> | null
+  where?: Prisma.HomeworkSubmissionWhereInput
+  orderBy?: Prisma.HomeworkSubmissionOrderByWithRelationInput | Prisma.HomeworkSubmissionOrderByWithRelationInput[]
+  cursor?: Prisma.HomeworkSubmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HomeworkSubmissionScalarFieldEnum | Prisma.HomeworkSubmissionScalarFieldEnum[]
 }
 
 /**

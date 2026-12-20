@@ -18,8 +18,16 @@ export default async function TeacherHomeworkPage() {
     prisma.homework.findMany({
       where: { schoolId: school.id },
       orderBy: { createdAt: "desc" },
-      take: 20,
-      include: { subject: true, schoolClass: true, section: true },
+      take: 25,
+      include: {
+        subject: true,
+        schoolClass: true,
+        section: true,
+        submissions: {
+          orderBy: { submittedAt: "desc" },
+          include: { student: { select: { fullName: true, studentCode: true } } },
+        },
+      },
     }),
     prisma.timetableEntry.findMany({
       where: { schoolId: school.id },
@@ -32,8 +40,8 @@ export default async function TeacherHomeworkPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="text-[26px] font-medium tracking-tight text-foreground">
-          Homework & routine
+        <h1 className="text-[26px] font-bold tracking-tight text-foreground">
+          Homework &amp; routine
         </h1>
         <span className="font-mono text-[12px] text-muted-foreground">Teacher</span>
       </div>
@@ -49,9 +57,21 @@ export default async function TeacherHomeworkPage() {
         homeworks={homeworks.map((h) => ({
           id: h.id,
           title: h.title,
+          instructions: h.instructions,
+          attachmentUrl: h.attachmentUrl,
+          attachmentName: h.attachmentName,
           subject: h.subject.name,
           section: `${h.schoolClass.name} — ${h.section.name}`,
           dueDate: h.dueDate.toISOString().slice(0, 10),
+          submissions: h.submissions.map((sub) => ({
+            id: sub.id,
+            studentName: sub.student.fullName,
+            studentCode: sub.student.studentCode,
+            answerText: sub.answerText,
+            attachmentUrl: sub.attachmentUrl,
+            attachmentName: sub.attachmentName,
+            submittedAt: sub.submittedAt.toISOString().slice(0, 16).replace("T", " "),
+          })),
         }))}
         timetables={timetables.map((t) => ({
           id: t.id,
@@ -60,6 +80,7 @@ export default async function TeacherHomeworkPage() {
           subject: t.subject.name,
           section: `${t.schoolClass.name} — ${t.section.name}`,
           room: t.room,
+          attachmentUrl: t.attachmentUrl,
         }))}
       />
     </div>

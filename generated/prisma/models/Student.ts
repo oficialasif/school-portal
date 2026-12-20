@@ -235,6 +235,7 @@ export type StudentWhereInput = {
   guardianLinks?: Prisma.GuardianStudentListRelationFilter
   enrollments?: Prisma.EnrollmentListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
+  homeworkSubmissions?: Prisma.HomeworkSubmissionListRelationFilter
   leaveRequests?: Prisma.LeaveRequestListRelationFilter
 }
 
@@ -255,6 +256,7 @@ export type StudentOrderByWithRelationInput = {
   guardianLinks?: Prisma.GuardianStudentOrderByRelationAggregateInput
   enrollments?: Prisma.EnrollmentOrderByRelationAggregateInput
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionOrderByRelationAggregateInput
   leaveRequests?: Prisma.LeaveRequestOrderByRelationAggregateInput
 }
 
@@ -279,6 +281,7 @@ export type StudentWhereUniqueInput = Prisma.AtLeast<{
   guardianLinks?: Prisma.GuardianStudentListRelationFilter
   enrollments?: Prisma.EnrollmentListRelationFilter
   invoices?: Prisma.InvoiceListRelationFilter
+  homeworkSubmissions?: Prisma.HomeworkSubmissionListRelationFilter
   leaveRequests?: Prisma.LeaveRequestListRelationFilter
 }, "id" | "userId" | "schoolId_studentCode">
 
@@ -331,6 +334,7 @@ export type StudentCreateInput = {
   guardianLinks?: Prisma.GuardianStudentCreateNestedManyWithoutStudentInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutStudentInput
 }
 
@@ -349,6 +353,7 @@ export type StudentUncheckedCreateInput = {
   guardianLinks?: Prisma.GuardianStudentUncheckedCreateNestedManyWithoutStudentInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUncheckedCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutStudentInput
 }
 
@@ -367,6 +372,7 @@ export type StudentUpdateInput = {
   guardianLinks?: Prisma.GuardianStudentUpdateManyWithoutStudentNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutStudentNestedInput
 }
 
@@ -385,6 +391,7 @@ export type StudentUncheckedUpdateInput = {
   guardianLinks?: Prisma.GuardianStudentUncheckedUpdateManyWithoutStudentNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUncheckedUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutStudentNestedInput
 }
 
@@ -615,6 +622,20 @@ export type StudentUpdateOneRequiredWithoutInvoicesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutInvoicesInput, Prisma.StudentUpdateWithoutInvoicesInput>, Prisma.StudentUncheckedUpdateWithoutInvoicesInput>
 }
 
+export type StudentCreateNestedOneWithoutHomeworkSubmissionsInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutHomeworkSubmissionsInput, Prisma.StudentUncheckedCreateWithoutHomeworkSubmissionsInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutHomeworkSubmissionsInput
+  connect?: Prisma.StudentWhereUniqueInput
+}
+
+export type StudentUpdateOneRequiredWithoutHomeworkSubmissionsNestedInput = {
+  create?: Prisma.XOR<Prisma.StudentCreateWithoutHomeworkSubmissionsInput, Prisma.StudentUncheckedCreateWithoutHomeworkSubmissionsInput>
+  connectOrCreate?: Prisma.StudentCreateOrConnectWithoutHomeworkSubmissionsInput
+  upsert?: Prisma.StudentUpsertWithoutHomeworkSubmissionsInput
+  connect?: Prisma.StudentWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StudentUpdateToOneWithWhereWithoutHomeworkSubmissionsInput, Prisma.StudentUpdateWithoutHomeworkSubmissionsInput>, Prisma.StudentUncheckedUpdateWithoutHomeworkSubmissionsInput>
+}
+
 export type StudentCreateNestedOneWithoutLeaveRequestsInput = {
   create?: Prisma.XOR<Prisma.StudentCreateWithoutLeaveRequestsInput, Prisma.StudentUncheckedCreateWithoutLeaveRequestsInput>
   connectOrCreate?: Prisma.StudentCreateOrConnectWithoutLeaveRequestsInput
@@ -643,6 +664,7 @@ export type StudentCreateWithoutSchoolInput = {
   guardianLinks?: Prisma.GuardianStudentCreateNestedManyWithoutStudentInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutStudentInput
 }
 
@@ -660,6 +682,7 @@ export type StudentUncheckedCreateWithoutSchoolInput = {
   guardianLinks?: Prisma.GuardianStudentUncheckedCreateNestedManyWithoutStudentInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUncheckedCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutStudentInput
 }
 
@@ -720,6 +743,7 @@ export type StudentCreateWithoutUserInput = {
   guardianLinks?: Prisma.GuardianStudentCreateNestedManyWithoutStudentInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutStudentInput
 }
 
@@ -737,6 +761,7 @@ export type StudentUncheckedCreateWithoutUserInput = {
   guardianLinks?: Prisma.GuardianStudentUncheckedCreateNestedManyWithoutStudentInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUncheckedCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutStudentInput
 }
 
@@ -770,6 +795,7 @@ export type StudentUpdateWithoutUserInput = {
   guardianLinks?: Prisma.GuardianStudentUpdateManyWithoutStudentNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutStudentNestedInput
 }
 
@@ -787,6 +813,7 @@ export type StudentUncheckedUpdateWithoutUserInput = {
   guardianLinks?: Prisma.GuardianStudentUncheckedUpdateManyWithoutStudentNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUncheckedUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutStudentNestedInput
 }
 
@@ -804,6 +831,7 @@ export type StudentCreateWithoutGuardianLinksInput = {
   user?: Prisma.UserCreateNestedOneWithoutStudentInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutStudentInput
 }
 
@@ -821,6 +849,7 @@ export type StudentUncheckedCreateWithoutGuardianLinksInput = {
   updatedAt?: Date | string
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUncheckedCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutStudentInput
 }
 
@@ -854,6 +883,7 @@ export type StudentUpdateWithoutGuardianLinksInput = {
   user?: Prisma.UserUpdateOneWithoutStudentNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutStudentNestedInput
 }
 
@@ -871,6 +901,7 @@ export type StudentUncheckedUpdateWithoutGuardianLinksInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUncheckedUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutStudentNestedInput
 }
 
@@ -888,6 +919,7 @@ export type StudentCreateWithoutEnrollmentsInput = {
   user?: Prisma.UserCreateNestedOneWithoutStudentInput
   guardianLinks?: Prisma.GuardianStudentCreateNestedManyWithoutStudentInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutStudentInput
 }
 
@@ -905,6 +937,7 @@ export type StudentUncheckedCreateWithoutEnrollmentsInput = {
   updatedAt?: Date | string
   guardianLinks?: Prisma.GuardianStudentUncheckedCreateNestedManyWithoutStudentInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUncheckedCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutStudentInput
 }
 
@@ -938,6 +971,7 @@ export type StudentUpdateWithoutEnrollmentsInput = {
   user?: Prisma.UserUpdateOneWithoutStudentNestedInput
   guardianLinks?: Prisma.GuardianStudentUpdateManyWithoutStudentNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutStudentNestedInput
 }
 
@@ -955,6 +989,7 @@ export type StudentUncheckedUpdateWithoutEnrollmentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   guardianLinks?: Prisma.GuardianStudentUncheckedUpdateManyWithoutStudentNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUncheckedUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutStudentNestedInput
 }
 
@@ -972,6 +1007,7 @@ export type StudentCreateWithoutInvoicesInput = {
   user?: Prisma.UserCreateNestedOneWithoutStudentInput
   guardianLinks?: Prisma.GuardianStudentCreateNestedManyWithoutStudentInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutStudentInput
 }
 
@@ -989,6 +1025,7 @@ export type StudentUncheckedCreateWithoutInvoicesInput = {
   updatedAt?: Date | string
   guardianLinks?: Prisma.GuardianStudentUncheckedCreateNestedManyWithoutStudentInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUncheckedCreateNestedManyWithoutStudentInput
   leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutStudentInput
 }
 
@@ -1022,6 +1059,7 @@ export type StudentUpdateWithoutInvoicesInput = {
   user?: Prisma.UserUpdateOneWithoutStudentNestedInput
   guardianLinks?: Prisma.GuardianStudentUpdateManyWithoutStudentNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutStudentNestedInput
 }
 
@@ -1039,6 +1077,95 @@ export type StudentUncheckedUpdateWithoutInvoicesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   guardianLinks?: Prisma.GuardianStudentUncheckedUpdateManyWithoutStudentNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUncheckedUpdateManyWithoutStudentNestedInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentCreateWithoutHomeworkSubmissionsInput = {
+  id?: string
+  studentCode: string
+  fullName: string
+  fullNameBn?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: string | null
+  status?: $Enums.StudentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutStudentsInput
+  user?: Prisma.UserCreateNestedOneWithoutStudentInput
+  guardianLinks?: Prisma.GuardianStudentCreateNestedManyWithoutStudentInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  leaveRequests?: Prisma.LeaveRequestCreateNestedManyWithoutStudentInput
+}
+
+export type StudentUncheckedCreateWithoutHomeworkSubmissionsInput = {
+  id?: string
+  schoolId: string
+  userId?: string | null
+  studentCode: string
+  fullName: string
+  fullNameBn?: string | null
+  dateOfBirth?: Date | string | null
+  gender?: string | null
+  status?: $Enums.StudentStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  guardianLinks?: Prisma.GuardianStudentUncheckedCreateNestedManyWithoutStudentInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  leaveRequests?: Prisma.LeaveRequestUncheckedCreateNestedManyWithoutStudentInput
+}
+
+export type StudentCreateOrConnectWithoutHomeworkSubmissionsInput = {
+  where: Prisma.StudentWhereUniqueInput
+  create: Prisma.XOR<Prisma.StudentCreateWithoutHomeworkSubmissionsInput, Prisma.StudentUncheckedCreateWithoutHomeworkSubmissionsInput>
+}
+
+export type StudentUpsertWithoutHomeworkSubmissionsInput = {
+  update: Prisma.XOR<Prisma.StudentUpdateWithoutHomeworkSubmissionsInput, Prisma.StudentUncheckedUpdateWithoutHomeworkSubmissionsInput>
+  create: Prisma.XOR<Prisma.StudentCreateWithoutHomeworkSubmissionsInput, Prisma.StudentUncheckedCreateWithoutHomeworkSubmissionsInput>
+  where?: Prisma.StudentWhereInput
+}
+
+export type StudentUpdateToOneWithWhereWithoutHomeworkSubmissionsInput = {
+  where?: Prisma.StudentWhereInput
+  data: Prisma.XOR<Prisma.StudentUpdateWithoutHomeworkSubmissionsInput, Prisma.StudentUncheckedUpdateWithoutHomeworkSubmissionsInput>
+}
+
+export type StudentUpdateWithoutHomeworkSubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  studentCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  fullNameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutStudentsNestedInput
+  user?: Prisma.UserUpdateOneWithoutStudentNestedInput
+  guardianLinks?: Prisma.GuardianStudentUpdateManyWithoutStudentNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutStudentNestedInput
+}
+
+export type StudentUncheckedUpdateWithoutHomeworkSubmissionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  studentCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  fullNameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  dateOfBirth?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  gender?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumStudentStatusFieldUpdateOperationsInput | $Enums.StudentStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  guardianLinks?: Prisma.GuardianStudentUncheckedUpdateManyWithoutStudentNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutStudentNestedInput
 }
 
@@ -1057,6 +1184,7 @@ export type StudentCreateWithoutLeaveRequestsInput = {
   guardianLinks?: Prisma.GuardianStudentCreateNestedManyWithoutStudentInput
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutStudentInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionCreateNestedManyWithoutStudentInput
 }
 
 export type StudentUncheckedCreateWithoutLeaveRequestsInput = {
@@ -1074,6 +1202,7 @@ export type StudentUncheckedCreateWithoutLeaveRequestsInput = {
   guardianLinks?: Prisma.GuardianStudentUncheckedCreateNestedManyWithoutStudentInput
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutStudentInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUncheckedCreateNestedManyWithoutStudentInput
 }
 
 export type StudentCreateOrConnectWithoutLeaveRequestsInput = {
@@ -1107,6 +1236,7 @@ export type StudentUpdateWithoutLeaveRequestsInput = {
   guardianLinks?: Prisma.GuardianStudentUpdateManyWithoutStudentNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentUncheckedUpdateWithoutLeaveRequestsInput = {
@@ -1124,6 +1254,7 @@ export type StudentUncheckedUpdateWithoutLeaveRequestsInput = {
   guardianLinks?: Prisma.GuardianStudentUncheckedUpdateManyWithoutStudentNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUncheckedUpdateManyWithoutStudentNestedInput
 }
 
 export type StudentCreateManySchoolInput = {
@@ -1153,6 +1284,7 @@ export type StudentUpdateWithoutSchoolInput = {
   guardianLinks?: Prisma.GuardianStudentUpdateManyWithoutStudentNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutStudentNestedInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUpdateManyWithoutStudentNestedInput
 }
 
@@ -1170,6 +1302,7 @@ export type StudentUncheckedUpdateWithoutSchoolInput = {
   guardianLinks?: Prisma.GuardianStudentUncheckedUpdateManyWithoutStudentNestedInput
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutStudentNestedInput
+  homeworkSubmissions?: Prisma.HomeworkSubmissionUncheckedUpdateManyWithoutStudentNestedInput
   leaveRequests?: Prisma.LeaveRequestUncheckedUpdateManyWithoutStudentNestedInput
 }
 
@@ -1195,6 +1328,7 @@ export type StudentCountOutputType = {
   guardianLinks: number
   enrollments: number
   invoices: number
+  homeworkSubmissions: number
   leaveRequests: number
 }
 
@@ -1202,6 +1336,7 @@ export type StudentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   guardianLinks?: boolean | StudentCountOutputTypeCountGuardianLinksArgs
   enrollments?: boolean | StudentCountOutputTypeCountEnrollmentsArgs
   invoices?: boolean | StudentCountOutputTypeCountInvoicesArgs
+  homeworkSubmissions?: boolean | StudentCountOutputTypeCountHomeworkSubmissionsArgs
   leaveRequests?: boolean | StudentCountOutputTypeCountLeaveRequestsArgs
 }
 
@@ -1239,6 +1374,13 @@ export type StudentCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Type
 /**
  * StudentCountOutputType without action
  */
+export type StudentCountOutputTypeCountHomeworkSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.HomeworkSubmissionWhereInput
+}
+
+/**
+ * StudentCountOutputType without action
+ */
 export type StudentCountOutputTypeCountLeaveRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.LeaveRequestWhereInput
 }
@@ -1261,6 +1403,7 @@ export type StudentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   guardianLinks?: boolean | Prisma.Student$guardianLinksArgs<ExtArgs>
   enrollments?: boolean | Prisma.Student$enrollmentsArgs<ExtArgs>
   invoices?: boolean | Prisma.Student$invoicesArgs<ExtArgs>
+  homeworkSubmissions?: boolean | Prisma.Student$homeworkSubmissionsArgs<ExtArgs>
   leaveRequests?: boolean | Prisma.Student$leaveRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["student"]>
@@ -1318,6 +1461,7 @@ export type StudentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   guardianLinks?: boolean | Prisma.Student$guardianLinksArgs<ExtArgs>
   enrollments?: boolean | Prisma.Student$enrollmentsArgs<ExtArgs>
   invoices?: boolean | Prisma.Student$invoicesArgs<ExtArgs>
+  homeworkSubmissions?: boolean | Prisma.Student$homeworkSubmissionsArgs<ExtArgs>
   leaveRequests?: boolean | Prisma.Student$leaveRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.StudentCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1338,6 +1482,7 @@ export type $StudentPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     guardianLinks: Prisma.$GuardianStudentPayload<ExtArgs>[]
     enrollments: Prisma.$EnrollmentPayload<ExtArgs>[]
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
+    homeworkSubmissions: Prisma.$HomeworkSubmissionPayload<ExtArgs>[]
     leaveRequests: Prisma.$LeaveRequestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1751,6 +1896,7 @@ export interface Prisma__StudentClient<T, Null = never, ExtArgs extends runtime.
   guardianLinks<T extends Prisma.Student$guardianLinksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$guardianLinksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GuardianStudentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   enrollments<T extends Prisma.Student$enrollmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$enrollmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnrollmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invoices<T extends Prisma.Student$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  homeworkSubmissions<T extends Prisma.Student$homeworkSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$homeworkSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HomeworkSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   leaveRequests<T extends Prisma.Student$leaveRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Student$leaveRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeaveRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2281,6 +2427,30 @@ export type Student$invoicesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.InvoiceScalarFieldEnum | Prisma.InvoiceScalarFieldEnum[]
+}
+
+/**
+ * Student.homeworkSubmissions
+ */
+export type Student$homeworkSubmissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the HomeworkSubmission
+   */
+  select?: Prisma.HomeworkSubmissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the HomeworkSubmission
+   */
+  omit?: Prisma.HomeworkSubmissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.HomeworkSubmissionInclude<ExtArgs> | null
+  where?: Prisma.HomeworkSubmissionWhereInput
+  orderBy?: Prisma.HomeworkSubmissionOrderByWithRelationInput | Prisma.HomeworkSubmissionOrderByWithRelationInput[]
+  cursor?: Prisma.HomeworkSubmissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.HomeworkSubmissionScalarFieldEnum | Prisma.HomeworkSubmissionScalarFieldEnum[]
 }
 
 /**

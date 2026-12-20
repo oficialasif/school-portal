@@ -86,6 +86,7 @@ export async function updateLeaveStatusAction(input: {
   const schoolId = actor.schoolId;
   const leave = await prisma.leaveRequest.findFirst({
     where: { id: parsed.data.leaveId, schoolId },
+    include: { guardian: { select: { userId: true } }, student: { select: { fullName: true } } },
   });
   if (!leave) return { ok: false, error: "Leave request not found" };
 
@@ -104,6 +105,19 @@ export async function updateLeaveStatusAction(input: {
       },
     }),
   ]);
+
+  if (leave.guardian.userId) {
+    await prisma.notification
+      .create({
+        data: {
+          schoolId,
+          userId: leave.guardian.userId,
+          title: `Leave ${parsed.data.status.toLowerCase()} for ${leave.student.fullName}`,
+          href: "/guardian/leave",
+        },
+      })
+      .catch(() => {});
+  }
 
   revalidatePath("/guardian/leave");
   revalidatePath("/principal/audit");

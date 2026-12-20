@@ -423,6 +423,8 @@ export const ModelName = {
   Notice: 'Notice',
   TimetableEntry: 'TimetableEntry',
   Homework: 'Homework',
+  HomeworkSubmission: 'HomeworkSubmission',
+  Notification: 'Notification',
   LeaveRequest: 'LeaveRequest',
   AuditLog: 'AuditLog'
 } as const
@@ -440,7 +442,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "siteConfig" | "school" | "user" | "session" | "account" | "verification" | "academicSession" | "schoolClass" | "section" | "subject" | "staffProfile" | "teacherAssignment" | "student" | "guardian" | "guardianStudent" | "enrollment" | "attendanceSession" | "attendanceRecord" | "exam" | "mark" | "feeCategory" | "invoice" | "payment" | "notice" | "timetableEntry" | "homework" | "leaveRequest" | "auditLog"
+    modelProps: "siteConfig" | "school" | "user" | "session" | "account" | "verification" | "academicSession" | "schoolClass" | "section" | "subject" | "staffProfile" | "teacherAssignment" | "student" | "guardian" | "guardianStudent" | "enrollment" | "attendanceSession" | "attendanceRecord" | "exam" | "mark" | "feeCategory" | "invoice" | "payment" | "notice" | "timetableEntry" | "homework" | "homeworkSubmission" | "notification" | "leaveRequest" | "auditLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2368,6 +2370,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    HomeworkSubmission: {
+      payload: Prisma.$HomeworkSubmissionPayload<ExtArgs>
+      fields: Prisma.HomeworkSubmissionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HomeworkSubmissionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomeworkSubmissionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HomeworkSubmissionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomeworkSubmissionPayload>
+        }
+        findFirst: {
+          args: Prisma.HomeworkSubmissionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomeworkSubmissionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HomeworkSubmissionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomeworkSubmissionPayload>
+        }
+        findMany: {
+          args: Prisma.HomeworkSubmissionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomeworkSubmissionPayload>[]
+        }
+        create: {
+          args: Prisma.HomeworkSubmissionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomeworkSubmissionPayload>
+        }
+        createMany: {
+          args: Prisma.HomeworkSubmissionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HomeworkSubmissionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomeworkSubmissionPayload>[]
+        }
+        delete: {
+          args: Prisma.HomeworkSubmissionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomeworkSubmissionPayload>
+        }
+        update: {
+          args: Prisma.HomeworkSubmissionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomeworkSubmissionPayload>
+        }
+        deleteMany: {
+          args: Prisma.HomeworkSubmissionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HomeworkSubmissionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HomeworkSubmissionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomeworkSubmissionPayload>[]
+        }
+        upsert: {
+          args: Prisma.HomeworkSubmissionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HomeworkSubmissionPayload>
+        }
+        aggregate: {
+          args: Prisma.HomeworkSubmissionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHomeworkSubmission>
+        }
+        groupBy: {
+          args: Prisma.HomeworkSubmissionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HomeworkSubmissionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HomeworkSubmissionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HomeworkSubmissionCountAggregateOutputType> | number
+        }
+      }
+    }
+    Notification: {
+      payload: Prisma.$NotificationPayload<ExtArgs>
+      fields: Prisma.NotificationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NotificationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NotificationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        findFirst: {
+          args: Prisma.NotificationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NotificationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        findMany: {
+          args: Prisma.NotificationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+        }
+        create: {
+          args: Prisma.NotificationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        createMany: {
+          args: Prisma.NotificationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NotificationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+        }
+        delete: {
+          args: Prisma.NotificationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        update: {
+          args: Prisma.NotificationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        deleteMany: {
+          args: Prisma.NotificationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NotificationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NotificationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+        }
+        upsert: {
+          args: Prisma.NotificationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
+        }
+        aggregate: {
+          args: Prisma.NotificationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNotification>
+        }
+        groupBy: {
+          args: Prisma.NotificationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NotificationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NotificationCountAggregateOutputType> | number
+        }
+      }
+    }
     LeaveRequest: {
       payload: Prisma.$LeaveRequestPayload<ExtArgs>
       fields: Prisma.LeaveRequestFieldRefs
@@ -2953,6 +3103,8 @@ export const TimetableEntryScalarFieldEnum = {
   startTime: 'startTime',
   endTime: 'endTime',
   room: 'room',
+  attachmentUrl: 'attachmentUrl',
+  attachmentName: 'attachmentName',
   createdAt: 'createdAt'
 } as const
 
@@ -2968,12 +3120,43 @@ export const HomeworkScalarFieldEnum = {
   subjectId: 'subjectId',
   title: 'title',
   instructions: 'instructions',
+  attachmentUrl: 'attachmentUrl',
+  attachmentName: 'attachmentName',
   dueDate: 'dueDate',
   isPublished: 'isPublished',
   createdAt: 'createdAt'
 } as const
 
 export type HomeworkScalarFieldEnum = (typeof HomeworkScalarFieldEnum)[keyof typeof HomeworkScalarFieldEnum]
+
+
+export const HomeworkSubmissionScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  homeworkId: 'homeworkId',
+  studentId: 'studentId',
+  answerText: 'answerText',
+  attachmentUrl: 'attachmentUrl',
+  attachmentName: 'attachmentName',
+  submittedAt: 'submittedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HomeworkSubmissionScalarFieldEnum = (typeof HomeworkSubmissionScalarFieldEnum)[keyof typeof HomeworkSubmissionScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  userId: 'userId',
+  title: 'title',
+  body: 'body',
+  href: 'href',
+  isRead: 'isRead',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
 export const LeaveRequestScalarFieldEnum = {
@@ -3449,6 +3632,8 @@ export type GlobalOmitConfig = {
   notice?: Prisma.NoticeOmit
   timetableEntry?: Prisma.TimetableEntryOmit
   homework?: Prisma.HomeworkOmit
+  homeworkSubmission?: Prisma.HomeworkSubmissionOmit
+  notification?: Prisma.NotificationOmit
   leaveRequest?: Prisma.LeaveRequestOmit
   auditLog?: Prisma.AuditLogOmit
 }

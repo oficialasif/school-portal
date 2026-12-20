@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { requireSchoolActionRole } from "@/lib/auth/session";
+import { notifySchoolRoles } from "@/modules/notifications/actions";
+import type { UserRole } from "@/generated/prisma/enums";
 
 export async function createClassAction(input: {
   name: string;
@@ -184,6 +186,23 @@ export async function createNoticeAction(input: {
       metadata: { title: created.title, audience: created.audience },
     },
   });
+
+  const targetRoles: UserRole[] =
+    parsed.data.audience === "ALL"
+      ? ["TEACHER", "STUDENT", "GUARDIAN", "ACCOUNTANT"]
+      : parsed.data.audience === "TEACHERS"
+      ? ["TEACHER"]
+      : parsed.data.audience === "STUDENTS"
+      ? ["STUDENT"]
+      : ["GUARDIAN"];
+
+  await notifySchoolRoles({
+    schoolId,
+    roles: targetRoles,
+    title: `Notice: ${created.title}`,
+    body: created.body ?? undefined,
+    href: parsed.data.audience === "GUARDIANS" ? "/guardian" : "/student",
+  }).catch(() => {});
 
   revalidatePath("/principal");
   revalidatePath("/principal/notices");

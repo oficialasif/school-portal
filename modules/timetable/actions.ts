@@ -5,6 +5,11 @@ import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { getActiveSession } from "@/lib/db/context";
 import { requireSchoolActionRole } from "@/lib/auth/session";
+import { safeAttachmentUrlSchema } from "@/lib/validation/url";
+import {
+  notifySchoolRoles,
+  notifySectionStudentsAndGuardians,
+} from "@/modules/notifications/actions";
 
 export async function createTimetableEntryAction(input: {
   classId: string;
@@ -15,6 +20,8 @@ export async function createTimetableEntryAction(input: {
   startTime: string;
   endTime: string;
   room?: string;
+  attachmentUrl?: string;
+  attachmentName?: string;
 }) {
   const actor = await requireSchoolActionRole(["TEACHER", "PRINCIPAL"]);
   if (!actor) return { ok: false, error: "Unauthorized" };
@@ -28,6 +35,8 @@ export async function createTimetableEntryAction(input: {
     startTime: z.string().regex(/^\d{2}:\d{2}$/),
     endTime: z.string().regex(/^\d{2}:\d{2}$/),
     room: z.string().trim().max(30).optional(),
+    attachmentUrl: safeAttachmentUrlSchema,
+    attachmentName: z.string().trim().max(100).optional(),
   });
   const parsed = schema.safeParse(input);
   if (!parsed.success) {
@@ -47,7 +56,6 @@ export async function createTimetableEntryAction(input: {
   });
   if (!section) return { ok: false, error: "Section not found" };
 
-  // Check overlapping slot for same section on same day
   const sectionConflict = await prisma.timetableEntry.findFirst({
     where: {
       schoolId,
@@ -62,7 +70,6 @@ export async function createTimetableEntryAction(input: {
     return { ok: false, error: "Time conflict: this section already has a class in that slot" };
   }
 
-  // Check overlapping slot for same teacher if provided
   if (parsed.data.staffId) {
     const teacherConflict = await prisma.timetableEntry.findFirst({
       where: {
@@ -91,12 +98,15 @@ export async function createTimetableEntryAction(input: {
       startTime: parsed.data.startTime,
       endTime: parsed.data.endTime,
       room: parsed.data.room || null,
+      attachmentUrl: parsed.data.attachmentUrl || null,
+      attachmentName: parsed.data.attachmentName || null,
     },
   });
 
   revalidatePath("/teacher/homework");
   revalidatePath("/student/routine");
   revalidatePath("/principal");
+  revalidatePath("/principal/schedules");
   return { ok: true };
 }
 
@@ -106,6 +116,8 @@ export async function createHomeworkAction(input: {
   subjectId: string;
   title: string;
   instructions?: string;
+  attachmentUrl?: string;
+  attachmentName?: string;
   dueDate: string;
 }) {
   const actor = await requireSchoolActionRole(["TEACHER", "PRINCIPAL"]);
@@ -116,7 +128,9 @@ export async function createHomeworkAction(input: {
     sectionId: z.string().uuid(),
     subjectId: z.string().uuid(),
     title: z.string().trim().min(2).max(140),
-    instructions: z.string().trim().max(800).optional(),
+    instructions: z.string().trim().max(1500).optional(),
+    attachmentUrl: safeAttachmentUrlSchema,
+    attachmentName: z.string().trim().max(100).optional(),
     dueDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   });
   const parsed = schema.safeParse(input);
@@ -128,9 +142,15 @@ export async function createHomeworkAction(input: {
   const session = await getActiveSession(schoolId);
   if (!session) return { ok: false, error: "No active academic session" };
 
-  const section = await prisma.section.findFirst({
-    where: { id: parsed.data.sectionId, classId: parsed.data.classId, schoolId },
-  });
+  const [section, subject] = await Promise.all([
+    prisma.section.findFirst({
+      where: { id: parsed.data.sectionId, classId: parsed.data.classId, schoolId },
+    }),
+    prisma.subject.findFirst({
+      where: { id: parsed.data.subjectId, schoolId },
+      select: { name: true },
+    }),
+  ]);
   if (!section) return { ok: false, error: "Section not found" };
 
   await prisma.homework.create({
@@ -142,14 +162,103 @@ export async function createHomeworkAction(input: {
       subjectId: parsed.data.subjectId,
       title: parsed.data.title,
       instructions: parsed.data.instructions || null,
+      attachmentUrl: parsed.data.attachmentUrl || null,
+      attachmentName: parsed.data.attachmentName || null,
       dueDate: new Date(`${parsed.data.dueDate}T00:00:00.000Z`),
       isPublished: true,
     },
   });
 
+  // Fire-and-forget in-app notification to enrolled students & verified guardians
+  await notifySectionStudentsAndGuardians({
+    schoolId,
+    sessionId: session.id,
+    classId: parsed.data.classId,
+    sectionId: parsed.data.sectionId,
+    title: `New homework: ${parsed.data.title}`,
+    body: `${subject?.name ?? "Class"} · Due ${parsed.data.dueDate}`,
+  }).catch(() => {});
+
   revalidatePath("/teacher/homework");
   revalidatePath("/student/routine");
   revalidatePath("/guardian");
+  return { ok: true };
+}
+
+export async function submitHomeworkAction(input: {
+  homeworkId: string;
+  answerText?: string;
+  attachmentUrl?: string;
+  attachmentName?: string;
+}) {
+  const actor = await requireSchoolActionRole(["STUDENT"]);
+  if (!actor) return { ok: false, error: "Unauthorized" };
+
+  const schema = z
+    .object({
+      homeworkId: z.string().uuid(),
+      answerText: z.string().trim().max(4000).optional(),
+      attachmentUrl: safeAttachmentUrlSchema,
+      attachmentName: z.string().trim().max(100).optional(),
+    })
+    .refine(
+      (v) => Boolean(v.answerText?.trim()) || Boolean(v.attachmentUrl?.trim()),
+      { message: "Write plain text answer or provide a Google Drive / file link" }
+    );
+  const parsed = schema.safeParse(input);
+  if (!parsed.success) {
+    return { ok: false, error: parsed.error.issues[0]?.message ?? "Invalid submission" };
+  }
+
+  const schoolId = actor.schoolId;
+  const student = await prisma.student.findFirst({
+    where: { schoolId, userId: actor.userId },
+    select: { id: true, fullName: true },
+  });
+  if (!student) {
+    return { ok: false, error: "Student profile not linked to your account" };
+  }
+
+  const hw = await prisma.homework.findFirst({
+    where: { id: parsed.data.homeworkId, schoolId, isPublished: true },
+    select: { id: true, title: true },
+  });
+  if (!hw) return { ok: false, error: "Homework not found" };
+
+  await prisma.homeworkSubmission.upsert({
+    where: {
+      schoolId_homeworkId_studentId: {
+        schoolId,
+        homeworkId: hw.id,
+        studentId: student.id,
+      },
+    },
+    update: {
+      answerText: parsed.data.answerText || null,
+      attachmentUrl: parsed.data.attachmentUrl || null,
+      attachmentName: parsed.data.attachmentName || null,
+      submittedAt: new Date(),
+    },
+    create: {
+      schoolId,
+      homeworkId: hw.id,
+      studentId: student.id,
+      answerText: parsed.data.answerText || null,
+      attachmentUrl: parsed.data.attachmentUrl || null,
+      attachmentName: parsed.data.attachmentName || null,
+    },
+  });
+
+  await notifySchoolRoles({
+    schoolId,
+    roles: ["TEACHER"],
+    title: `Homework submitted: ${hw.title}`,
+    body: `${student.fullName} submitted an assignment`,
+    href: "/teacher/homework",
+  }).catch(() => {});
+
+  revalidatePath("/student/routine");
+  revalidatePath("/teacher/homework");
   return { ok: true };
 }
 

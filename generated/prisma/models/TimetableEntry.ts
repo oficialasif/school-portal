@@ -36,6 +36,8 @@ export type TimetableEntryMinAggregateOutputType = {
   startTime: string | null
   endTime: string | null
   room: string | null
+  attachmentUrl: string | null
+  attachmentName: string | null
   createdAt: Date | null
 }
 
@@ -51,6 +53,8 @@ export type TimetableEntryMaxAggregateOutputType = {
   startTime: string | null
   endTime: string | null
   room: string | null
+  attachmentUrl: string | null
+  attachmentName: string | null
   createdAt: Date | null
 }
 
@@ -66,6 +70,8 @@ export type TimetableEntryCountAggregateOutputType = {
   startTime: number
   endTime: number
   room: number
+  attachmentUrl: number
+  attachmentName: number
   createdAt: number
   _all: number
 }
@@ -83,6 +89,8 @@ export type TimetableEntryMinAggregateInputType = {
   startTime?: true
   endTime?: true
   room?: true
+  attachmentUrl?: true
+  attachmentName?: true
   createdAt?: true
 }
 
@@ -98,6 +106,8 @@ export type TimetableEntryMaxAggregateInputType = {
   startTime?: true
   endTime?: true
   room?: true
+  attachmentUrl?: true
+  attachmentName?: true
   createdAt?: true
 }
 
@@ -113,6 +123,8 @@ export type TimetableEntryCountAggregateInputType = {
   startTime?: true
   endTime?: true
   room?: true
+  attachmentUrl?: true
+  attachmentName?: true
   createdAt?: true
   _all?: true
 }
@@ -201,6 +213,8 @@ export type TimetableEntryGroupByOutputType = {
   startTime: string
   endTime: string
   room: string | null
+  attachmentUrl: string | null
+  attachmentName: string | null
   createdAt: Date
   _count: TimetableEntryCountAggregateOutputType | null
   _min: TimetableEntryMinAggregateOutputType | null
@@ -237,6 +251,8 @@ export type TimetableEntryWhereInput = {
   startTime?: Prisma.StringFilter<"TimetableEntry"> | string
   endTime?: Prisma.StringFilter<"TimetableEntry"> | string
   room?: Prisma.StringNullableFilter<"TimetableEntry"> | string | null
+  attachmentUrl?: Prisma.StringNullableFilter<"TimetableEntry"> | string | null
+  attachmentName?: Prisma.StringNullableFilter<"TimetableEntry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TimetableEntry"> | Date | string
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   session?: Prisma.XOR<Prisma.AcademicSessionScalarRelationFilter, Prisma.AcademicSessionWhereInput>
@@ -258,6 +274,8 @@ export type TimetableEntryOrderByWithRelationInput = {
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
   room?: Prisma.SortOrderInput | Prisma.SortOrder
+  attachmentUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  attachmentName?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   school?: Prisma.SchoolOrderByWithRelationInput
   session?: Prisma.AcademicSessionOrderByWithRelationInput
@@ -282,6 +300,8 @@ export type TimetableEntryWhereUniqueInput = Prisma.AtLeast<{
   startTime?: Prisma.StringFilter<"TimetableEntry"> | string
   endTime?: Prisma.StringFilter<"TimetableEntry"> | string
   room?: Prisma.StringNullableFilter<"TimetableEntry"> | string | null
+  attachmentUrl?: Prisma.StringNullableFilter<"TimetableEntry"> | string | null
+  attachmentName?: Prisma.StringNullableFilter<"TimetableEntry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TimetableEntry"> | Date | string
   school?: Prisma.XOR<Prisma.SchoolScalarRelationFilter, Prisma.SchoolWhereInput>
   session?: Prisma.XOR<Prisma.AcademicSessionScalarRelationFilter, Prisma.AcademicSessionWhereInput>
@@ -303,6 +323,8 @@ export type TimetableEntryOrderByWithAggregationInput = {
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
   room?: Prisma.SortOrderInput | Prisma.SortOrder
+  attachmentUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  attachmentName?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.TimetableEntryCountOrderByAggregateInput
   _max?: Prisma.TimetableEntryMaxOrderByAggregateInput
@@ -324,6 +346,8 @@ export type TimetableEntryScalarWhereWithAggregatesInput = {
   startTime?: Prisma.StringWithAggregatesFilter<"TimetableEntry"> | string
   endTime?: Prisma.StringWithAggregatesFilter<"TimetableEntry"> | string
   room?: Prisma.StringNullableWithAggregatesFilter<"TimetableEntry"> | string | null
+  attachmentUrl?: Prisma.StringNullableWithAggregatesFilter<"TimetableEntry"> | string | null
+  attachmentName?: Prisma.StringNullableWithAggregatesFilter<"TimetableEntry"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TimetableEntry"> | Date | string
 }
 
@@ -333,6 +357,8 @@ export type TimetableEntryCreateInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutTimetablesInput
   session: Prisma.AcademicSessionCreateNestedOneWithoutTimetablesInput
@@ -354,6 +380,8 @@ export type TimetableEntryUncheckedCreateInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
 }
 
@@ -363,6 +391,8 @@ export type TimetableEntryUpdateInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutTimetablesNestedInput
   session?: Prisma.AcademicSessionUpdateOneRequiredWithoutTimetablesNestedInput
@@ -384,6 +414,8 @@ export type TimetableEntryUncheckedUpdateInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -399,6 +431,8 @@ export type TimetableEntryCreateManyInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
 }
 
@@ -408,6 +442,8 @@ export type TimetableEntryUpdateManyMutationInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -423,6 +459,8 @@ export type TimetableEntryUncheckedUpdateManyInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -448,6 +486,8 @@ export type TimetableEntryCountOrderByAggregateInput = {
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
   room?: Prisma.SortOrder
+  attachmentUrl?: Prisma.SortOrder
+  attachmentName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -463,6 +503,8 @@ export type TimetableEntryMaxOrderByAggregateInput = {
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
   room?: Prisma.SortOrder
+  attachmentUrl?: Prisma.SortOrder
+  attachmentName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -478,6 +520,8 @@ export type TimetableEntryMinOrderByAggregateInput = {
   startTime?: Prisma.SortOrder
   endTime?: Prisma.SortOrder
   room?: Prisma.SortOrder
+  attachmentUrl?: Prisma.SortOrder
+  attachmentName?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -739,6 +783,8 @@ export type TimetableEntryCreateWithoutSchoolInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
   session: Prisma.AcademicSessionCreateNestedOneWithoutTimetablesInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutTimetablesInput
@@ -758,6 +804,8 @@ export type TimetableEntryUncheckedCreateWithoutSchoolInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
 }
 
@@ -802,6 +850,8 @@ export type TimetableEntryScalarWhereInput = {
   startTime?: Prisma.StringFilter<"TimetableEntry"> | string
   endTime?: Prisma.StringFilter<"TimetableEntry"> | string
   room?: Prisma.StringNullableFilter<"TimetableEntry"> | string | null
+  attachmentUrl?: Prisma.StringNullableFilter<"TimetableEntry"> | string | null
+  attachmentName?: Prisma.StringNullableFilter<"TimetableEntry"> | string | null
   createdAt?: Prisma.DateTimeFilter<"TimetableEntry"> | Date | string
 }
 
@@ -811,6 +861,8 @@ export type TimetableEntryCreateWithoutSessionInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutTimetablesInput
   schoolClass: Prisma.SchoolClassCreateNestedOneWithoutTimetablesInput
@@ -830,6 +882,8 @@ export type TimetableEntryUncheckedCreateWithoutSessionInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
 }
 
@@ -865,6 +919,8 @@ export type TimetableEntryCreateWithoutSchoolClassInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutTimetablesInput
   session: Prisma.AcademicSessionCreateNestedOneWithoutTimetablesInput
@@ -884,6 +940,8 @@ export type TimetableEntryUncheckedCreateWithoutSchoolClassInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
 }
 
@@ -919,6 +977,8 @@ export type TimetableEntryCreateWithoutSectionInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutTimetablesInput
   session: Prisma.AcademicSessionCreateNestedOneWithoutTimetablesInput
@@ -938,6 +998,8 @@ export type TimetableEntryUncheckedCreateWithoutSectionInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
 }
 
@@ -973,6 +1035,8 @@ export type TimetableEntryCreateWithoutSubjectInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutTimetablesInput
   session: Prisma.AcademicSessionCreateNestedOneWithoutTimetablesInput
@@ -992,6 +1056,8 @@ export type TimetableEntryUncheckedCreateWithoutSubjectInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
 }
 
@@ -1027,6 +1093,8 @@ export type TimetableEntryCreateWithoutStaffInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
   school: Prisma.SchoolCreateNestedOneWithoutTimetablesInput
   session: Prisma.AcademicSessionCreateNestedOneWithoutTimetablesInput
@@ -1046,6 +1114,8 @@ export type TimetableEntryUncheckedCreateWithoutStaffInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
 }
 
@@ -1086,6 +1156,8 @@ export type TimetableEntryCreateManySchoolInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
 }
 
@@ -1095,6 +1167,8 @@ export type TimetableEntryUpdateWithoutSchoolInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   session?: Prisma.AcademicSessionUpdateOneRequiredWithoutTimetablesNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutTimetablesNestedInput
@@ -1114,6 +1188,8 @@ export type TimetableEntryUncheckedUpdateWithoutSchoolInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1128,6 +1204,8 @@ export type TimetableEntryUncheckedUpdateManyWithoutSchoolInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1142,6 +1220,8 @@ export type TimetableEntryCreateManySessionInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
 }
 
@@ -1151,6 +1231,8 @@ export type TimetableEntryUpdateWithoutSessionInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutTimetablesNestedInput
   schoolClass?: Prisma.SchoolClassUpdateOneRequiredWithoutTimetablesNestedInput
@@ -1170,6 +1252,8 @@ export type TimetableEntryUncheckedUpdateWithoutSessionInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1184,6 +1268,8 @@ export type TimetableEntryUncheckedUpdateManyWithoutSessionInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1198,6 +1284,8 @@ export type TimetableEntryCreateManySchoolClassInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
 }
 
@@ -1207,6 +1295,8 @@ export type TimetableEntryUpdateWithoutSchoolClassInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutTimetablesNestedInput
   session?: Prisma.AcademicSessionUpdateOneRequiredWithoutTimetablesNestedInput
@@ -1226,6 +1316,8 @@ export type TimetableEntryUncheckedUpdateWithoutSchoolClassInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1240,6 +1332,8 @@ export type TimetableEntryUncheckedUpdateManyWithoutSchoolClassInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1254,6 +1348,8 @@ export type TimetableEntryCreateManySectionInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
 }
 
@@ -1263,6 +1359,8 @@ export type TimetableEntryUpdateWithoutSectionInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutTimetablesNestedInput
   session?: Prisma.AcademicSessionUpdateOneRequiredWithoutTimetablesNestedInput
@@ -1282,6 +1380,8 @@ export type TimetableEntryUncheckedUpdateWithoutSectionInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1296,6 +1396,8 @@ export type TimetableEntryUncheckedUpdateManyWithoutSectionInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1310,6 +1412,8 @@ export type TimetableEntryCreateManySubjectInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
 }
 
@@ -1319,6 +1423,8 @@ export type TimetableEntryUpdateWithoutSubjectInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutTimetablesNestedInput
   session?: Prisma.AcademicSessionUpdateOneRequiredWithoutTimetablesNestedInput
@@ -1338,6 +1444,8 @@ export type TimetableEntryUncheckedUpdateWithoutSubjectInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1352,6 +1460,8 @@ export type TimetableEntryUncheckedUpdateManyWithoutSubjectInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1366,6 +1476,8 @@ export type TimetableEntryCreateManyStaffInput = {
   startTime: string
   endTime: string
   room?: string | null
+  attachmentUrl?: string | null
+  attachmentName?: string | null
   createdAt?: Date | string
 }
 
@@ -1375,6 +1487,8 @@ export type TimetableEntryUpdateWithoutStaffInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   school?: Prisma.SchoolUpdateOneRequiredWithoutTimetablesNestedInput
   session?: Prisma.AcademicSessionUpdateOneRequiredWithoutTimetablesNestedInput
@@ -1394,6 +1508,8 @@ export type TimetableEntryUncheckedUpdateWithoutStaffInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1408,6 +1524,8 @@ export type TimetableEntryUncheckedUpdateManyWithoutStaffInput = {
   startTime?: Prisma.StringFieldUpdateOperationsInput | string
   endTime?: Prisma.StringFieldUpdateOperationsInput | string
   room?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  attachmentName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -1425,6 +1543,8 @@ export type TimetableEntrySelect<ExtArgs extends runtime.Types.Extensions.Intern
   startTime?: boolean
   endTime?: boolean
   room?: boolean
+  attachmentUrl?: boolean
+  attachmentName?: boolean
   createdAt?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   session?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
@@ -1446,6 +1566,8 @@ export type TimetableEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Type
   startTime?: boolean
   endTime?: boolean
   room?: boolean
+  attachmentUrl?: boolean
+  attachmentName?: boolean
   createdAt?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   session?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
@@ -1467,6 +1589,8 @@ export type TimetableEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Type
   startTime?: boolean
   endTime?: boolean
   room?: boolean
+  attachmentUrl?: boolean
+  attachmentName?: boolean
   createdAt?: boolean
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   session?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
@@ -1488,10 +1612,12 @@ export type TimetableEntrySelectScalar = {
   startTime?: boolean
   endTime?: boolean
   room?: boolean
+  attachmentUrl?: boolean
+  attachmentName?: boolean
   createdAt?: boolean
 }
 
-export type TimetableEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "sessionId" | "classId" | "sectionId" | "subjectId" | "staffId" | "dayOfWeek" | "startTime" | "endTime" | "room" | "createdAt", ExtArgs["result"]["timetableEntry"]>
+export type TimetableEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "sessionId" | "classId" | "sectionId" | "subjectId" | "staffId" | "dayOfWeek" | "startTime" | "endTime" | "room" | "attachmentUrl" | "attachmentName" | "createdAt", ExtArgs["result"]["timetableEntry"]>
 export type TimetableEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   session?: boolean | Prisma.AcademicSessionDefaultArgs<ExtArgs>
@@ -1539,6 +1665,8 @@ export type $TimetableEntryPayload<ExtArgs extends runtime.Types.Extensions.Inte
     startTime: string
     endTime: string
     room: string | null
+    attachmentUrl: string | null
+    attachmentName: string | null
     createdAt: Date
   }, ExtArgs["result"]["timetableEntry"]>
   composites: {}
@@ -1980,6 +2108,8 @@ export interface TimetableEntryFieldRefs {
   readonly startTime: Prisma.FieldRef<"TimetableEntry", 'String'>
   readonly endTime: Prisma.FieldRef<"TimetableEntry", 'String'>
   readonly room: Prisma.FieldRef<"TimetableEntry", 'String'>
+  readonly attachmentUrl: Prisma.FieldRef<"TimetableEntry", 'String'>
+  readonly attachmentName: Prisma.FieldRef<"TimetableEntry", 'String'>
   readonly createdAt: Prisma.FieldRef<"TimetableEntry", 'DateTime'>
 }
     

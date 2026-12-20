@@ -25,6 +25,7 @@ import { cn } from "@/lib/utils";
 import { PORTALS, type PortalRole } from "@/lib/navigation/portals";
 import { LanguageSwitcher, useLanguage } from "@/lib/i18n/language-context";
 import { ThemeToggle } from "@/components/shared/theme-provider";
+import { NotificationBell } from "@/components/shared/notification-bell";
 import { signOut } from "@/lib/auth/auth-client";
 import { BrandWordmark } from "@/components/shared/brand-wordmark";
 import {
@@ -292,6 +293,7 @@ export function DashboardShell({
           </div>
 
           <div className="flex items-center gap-2.5 print:hidden">
+            <NotificationBell />
             <ThemeToggle />
             <LanguageSwitcher />
             {devPreview && (

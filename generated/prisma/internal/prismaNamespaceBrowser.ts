@@ -77,6 +77,8 @@ export const ModelName = {
   Notice: 'Notice',
   TimetableEntry: 'TimetableEntry',
   Homework: 'Homework',
+  HomeworkSubmission: 'HomeworkSubmission',
+  Notification: 'Notification',
   LeaveRequest: 'LeaveRequest',
   AuditLog: 'AuditLog'
 } as const
@@ -495,6 +497,8 @@ export const TimetableEntryScalarFieldEnum = {
   startTime: 'startTime',
   endTime: 'endTime',
   room: 'room',
+  attachmentUrl: 'attachmentUrl',
+  attachmentName: 'attachmentName',
   createdAt: 'createdAt'
 } as const
 
@@ -510,12 +514,43 @@ export const HomeworkScalarFieldEnum = {
   subjectId: 'subjectId',
   title: 'title',
   instructions: 'instructions',
+  attachmentUrl: 'attachmentUrl',
+  attachmentName: 'attachmentName',
   dueDate: 'dueDate',
   isPublished: 'isPublished',
   createdAt: 'createdAt'
 } as const
 
 export type HomeworkScalarFieldEnum = (typeof HomeworkScalarFieldEnum)[keyof typeof HomeworkScalarFieldEnum]
+
+
+export const HomeworkSubmissionScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  homeworkId: 'homeworkId',
+  studentId: 'studentId',
+  answerText: 'answerText',
+  attachmentUrl: 'attachmentUrl',
+  attachmentName: 'attachmentName',
+  submittedAt: 'submittedAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HomeworkSubmissionScalarFieldEnum = (typeof HomeworkSubmissionScalarFieldEnum)[keyof typeof HomeworkSubmissionScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  userId: 'userId',
+  title: 'title',
+  body: 'body',
+  href: 'href',
+  isRead: 'isRead',
+  createdAt: 'createdAt'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
 export const LeaveRequestScalarFieldEnum = {

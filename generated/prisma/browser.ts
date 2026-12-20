@@ -148,6 +148,16 @@ export type TimetableEntry = Prisma.TimetableEntryModel
  */
 export type Homework = Prisma.HomeworkModel
 /**
+ * Model HomeworkSubmission
+ * 
+ */
+export type HomeworkSubmission = Prisma.HomeworkSubmissionModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel
+/**
  * Model LeaveRequest
  * 
  */
