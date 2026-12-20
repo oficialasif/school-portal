@@ -4,10 +4,19 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "@/lib/db/prisma";
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "@/lib/validation/password";
 
-const isHttps = (process.env.BETTER_AUTH_URL ?? "").startsWith("https://");
+const resolvedAuthUrl =
+  process.env.BETTER_AUTH_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+
+const isHttps = resolvedAuthUrl.startsWith("https://");
 
 export const auth = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL,
+  baseURL: resolvedAuthUrl,
+  trustedOrigins: [
+    resolvedAuthUrl,
+    ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
+    "https://schoolportal-tan.vercel.app",
+  ],
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
