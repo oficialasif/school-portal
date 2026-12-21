@@ -28,6 +28,11 @@ export type SiteConfig = Prisma.SiteConfigModel
  */
 export type School = Prisma.SchoolModel
 /**
+ * Model HistoricalResultSummary
+ * 
+ */
+export type HistoricalResultSummary = Prisma.HistoricalResultSummaryModel
+/**
  * Model User
  * 
  */
@@ -52,6 +57,11 @@ export type Verification = Prisma.VerificationModel
  * 
  */
 export type AcademicSession = Prisma.AcademicSessionModel
+/**
+ * Model AcademicGroup
+ * 
+ */
+export type AcademicGroup = Prisma.AcademicGroupModel
 /**
  * Model SchoolClass
  * 
@@ -162,6 +172,26 @@ export type Notification = Prisma.NotificationModel
  * 
  */
 export type LeaveRequest = Prisma.LeaveRequestModel
+/**
+ * Model AdmissionCycle
+ * 
+ */
+export type AdmissionCycle = Prisma.AdmissionCycleModel
+/**
+ * Model AdmissionApplication
+ * 
+ */
+export type AdmissionApplication = Prisma.AdmissionApplicationModel
+/**
+ * Model PaymentIntent
+ * 
+ */
+export type PaymentIntent = Prisma.PaymentIntentModel
+/**
+ * Model VerificationDocument
+ * 
+ */
+export type VerificationDocument = Prisma.VerificationDocumentModel
 /**
  * Model AuditLog
  * 

@@ -29,12 +29,15 @@ export function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!readConsent()) {
-      setVisible(true);
-    }
+    const timer = !readConsent()
+      ? window.setTimeout(() => setVisible(true), 0)
+      : undefined;
     const handleOpen = () => setVisible(true);
     window.addEventListener("sms:open-cookie-consent", handleOpen);
-    return () => window.removeEventListener("sms:open-cookie-consent", handleOpen);
+    return () => {
+      if (timer !== undefined) window.clearTimeout(timer);
+      window.removeEventListener("sms:open-cookie-consent", handleOpen);
+    };
   }, []);
 
   const choose = (choice: ConsentChoice) => {

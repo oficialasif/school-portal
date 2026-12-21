@@ -26,9 +26,35 @@ const notoBengali = Noto_Sans_Bengali({
   weight: ["400", "500", "600", "700"],
 });
 
+const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "School Portal",
-  description: "Academic records, attendance, exams, fees, and guardian access",
+  metadataBase: new URL(appUrl),
+  title: {
+    default: "SchoolPortal — Unified Multi-School Management Platform",
+    template: "%s | SchoolPortal",
+  },
+  description:
+    "A unified multi-school management platform where every institution operates through its own secure, isolated account—featuring a verified directory, online admissions, attendance, examinations, fee management, and guardian access.",
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "SchoolPortal",
+    title: "SchoolPortal — Unified Multi-School Management Platform",
+    description:
+      "Search verified institutions, apply online, and manage attendance, exams, fees, and guardian updates in one secure system.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "SchoolPortal — Unified Multi-School Management Platform",
+    description:
+      "Search verified institutions, apply online, and manage attendance, exams, fees, and guardian updates in one secure system.",
+  },
 };
 
 export const dynamic = "force-dynamic";
@@ -62,7 +88,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         initialMode === "dark" ? "dark " : ""
       }h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-background text-foreground font-sans"
+      >
         <ThemeProvider initialMode={initialMode}>
           <LanguageProvider initialLocale={initialLocale}>
             {children}

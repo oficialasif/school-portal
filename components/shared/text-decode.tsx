@@ -24,7 +24,6 @@ export function TextDecode({
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      setOutput(text);
       return;
     }
 

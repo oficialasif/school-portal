@@ -30,6 +30,28 @@ export async function issueCredentialAction(
   }
 
   const schoolId = actor.schoolId;
+
+  // Enforce Primary Level (Classes 1–5) Portal Policy:
+  // Primary students operate via Principal, Teacher, and Guardian portals only.
+  if (parsed.data.role === "STUDENT" && parsed.data.linkedProfileId) {
+    const activeEnrollment = await prisma.enrollment.findFirst({
+      where: {
+        schoolId,
+        studentId: parsed.data.linkedProfileId,
+        isActive: true,
+      },
+      orderBy: { enrolledAt: "desc" },
+      select: { schoolClass: { select: { name: true, level: true } } },
+    });
+
+    if (activeEnrollment?.schoolClass.level === "PRIMARY") {
+      return {
+        ok: false,
+        error: `Student Portal login is disabled for Primary Level (${activeEnrollment.schoolClass.name}). Please issue a Guardian account instead.`,
+      };
+    }
+  }
+
   const existing = await prisma.user.findUnique({
     where: { email: parsed.data.email },
   });
@@ -117,6 +139,9 @@ export async function toggleUserActiveAction(input: {
     where: { id: parsed.data.userId, schoolId },
   });
   if (!user) return { ok: false, error: "Account not found" };
+  if (user.role === "ADMIN" || user.role === "PRINCIPAL") {
+    return { ok: false, error: "Cannot change status of privileged accounts" };
+  }
 
   await prisma.$transaction(async (tx) => {
     await tx.user.update({
@@ -162,6 +187,9 @@ export async function resetUserPasswordAction(input: {
     where: { id: parsed.data.userId, schoolId },
   });
   if (!user) return { ok: false, error: "Account not found" };
+  if (user.role === "ADMIN" || user.role === "PRINCIPAL") {
+    return { ok: false, error: "Cannot change status of privileged accounts" };
+  }
 
   const passwordHash = await hashPassword(parsed.data.newPassword);
 

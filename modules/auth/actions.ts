@@ -1,8 +1,10 @@
 "use server";
 
+import { headers } from "next/headers";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { hashPassword, verifyPassword } from "better-auth/crypto";
+import { auth } from "@/lib/auth/auth";
 import { prisma } from "@/lib/db/prisma";
 import { getCurrentUser } from "@/lib/auth/session";
 import { passwordSchema } from "@/lib/validation/password";
@@ -60,6 +62,8 @@ export async function completeFirstLoginPasswordChangeAction(input: {
   }
 
   const passwordHash = await hashPassword(parsed.data.newPassword);
+  const currentSession = await auth.api.getSession({ headers: await headers() });
+  const currentSessionToken = currentSession?.session?.token;
 
   await prisma.$transaction([
     prisma.account.update({
@@ -69,6 +73,12 @@ export async function completeFirstLoginPasswordChangeAction(input: {
     prisma.user.update({
       where: { id: actor.userId },
       data: { mustChangePassword: false },
+    }),
+    prisma.session.deleteMany({
+      where: {
+        userId: actor.userId,
+        ...(currentSessionToken ? { token: { not: currentSessionToken } } : {}),
+      },
     }),
     prisma.auditLog.create({
       data: {
@@ -149,6 +159,8 @@ export async function changeOwnPasswordAction(input: {
   }
 
   const passwordHash = await hashPassword(parsed.data.newPassword);
+  const currentSession = await auth.api.getSession({ headers: await headers() });
+  const currentSessionToken = currentSession?.session?.token;
 
   await prisma.$transaction([
     prisma.account.update({
@@ -158,6 +170,12 @@ export async function changeOwnPasswordAction(input: {
     prisma.user.update({
       where: { id: actor.userId },
       data: { mustChangePassword: false },
+    }),
+    prisma.session.deleteMany({
+      where: {
+        userId: actor.userId,
+        ...(currentSessionToken ? { token: { not: currentSessionToken } } : {}),
+      },
     }),
     prisma.auditLog.create({
       data: {

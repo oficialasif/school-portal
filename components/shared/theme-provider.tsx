@@ -4,10 +4,12 @@ import {
   createContext,
   useContext,
   useEffect,
+  useRef,
   useState,
   type MouseEvent,
   type ReactNode,
 } from "react";
+import gsap from "gsap";
 import { Moon, Sun } from "lucide-react";
 
 export type ColorMode = "light" | "dark";
@@ -106,19 +108,37 @@ export function useColorMode() {
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const { mode, toggleMode } = useColorMode();
+  const iconRef = useRef<HTMLSpanElement>(null);
+
+  const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
+    if (
+      iconRef.current &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      gsap.fromTo(
+        iconRef.current,
+        { rotation: -120, scale: 0.72 },
+        { rotation: 0, scale: 1, duration: 0.42, ease: "back.out(2)" }
+      );
+    }
+    toggleMode(e);
+  };
+
   return (
     <button
       type="button"
-      onClick={(e) => toggleMode(e)}
+      onClick={handleClick}
       aria-label={mode === "dark" ? "Switch to light mode" : "Switch to dark mode"}
       title={mode === "dark" ? "Light mode" : "Dark mode"}
       className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:border-primary/40 hover:text-primary ${className}`}
     >
-      {mode === "dark" ? (
-        <Sun className="h-4 w-4" strokeWidth={1.75} />
-      ) : (
-        <Moon className="h-4 w-4" strokeWidth={1.75} />
-      )}
+      <span ref={iconRef} className="inline-flex items-center justify-center">
+        {mode === "dark" ? (
+          <Sun className="h-4 w-4" strokeWidth={1.75} />
+        ) : (
+          <Moon className="h-4 w-4" strokeWidth={1.75} />
+        )}
+      </span>
     </button>
   );
 }

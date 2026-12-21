@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { sanitizeHexColor } from "@/lib/security/sanitize";
 
 export interface ThemeColors {
   brandSoft: string;
@@ -88,23 +89,28 @@ export function getPresetById(id: string | null | undefined): ThemePreset | null
 }
 
 export function themeToCssVars(colors: ThemeColors): CSSProperties {
+  const brandSoft = sanitizeHexColor(colors.brandSoft, "#FFF3EC");
+  const brandBright = sanitizeHexColor(colors.brandBright, "#16B88D");
+  const brandPrimary = sanitizeHexColor(colors.brandPrimary, "#FF6B35");
+  const brandDeep = sanitizeHexColor(colors.brandDeep, "#121518");
+
   return {
-    "--brand-soft": colors.brandSoft,
-    "--brand-bright": colors.brandBright,
-    "--brand-primary": colors.brandPrimary,
-    "--brand-deep": colors.brandDeep,
-    "--primary": colors.brandPrimary,
-    "--ring": colors.brandPrimary,
-    "--accent": colors.brandSoft,
-    "--accent-foreground": colors.brandDeep,
-    "--secondary": colors.brandSoft,
-    "--secondary-foreground": colors.brandDeep,
-    "--sidebar-accent": colors.brandSoft,
-    "--sidebar-accent-foreground": colors.brandDeep,
-    "--sidebar-primary": colors.brandPrimary,
-    "--chart-1": colors.brandPrimary,
-    "--chart-2": colors.brandBright,
-    "--chart-3": colors.brandDeep,
+    "--brand-soft": brandSoft,
+    "--brand-bright": brandBright,
+    "--brand-primary": brandPrimary,
+    "--brand-deep": brandDeep,
+    "--primary": brandPrimary,
+    "--ring": brandPrimary,
+    "--accent": brandSoft,
+    "--accent-foreground": brandDeep,
+    "--secondary": brandSoft,
+    "--secondary-foreground": brandDeep,
+    "--sidebar-accent": brandSoft,
+    "--sidebar-accent-foreground": brandDeep,
+    "--sidebar-primary": brandPrimary,
+    "--chart-1": brandPrimary,
+    "--chart-2": brandBright,
+    "--chart-3": brandDeep,
   } as CSSProperties;
 }
 

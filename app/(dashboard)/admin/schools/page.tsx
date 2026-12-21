@@ -1,14 +1,28 @@
 import { prisma } from "@/lib/db/prisma";
 import { requirePageRole } from "@/lib/auth/session";
 import { PrincipalCredentialsCard } from "@/components/admin/principal-credentials-card";
+import { DirectoryStatusTable } from "@/components/admin/directory-status-table";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminSchoolsPage() {
   await requirePageRole(["ADMIN"], { notFoundOnForbidden: true });
 
-  const [schoolCount, principals] = await Promise.all([
+  const [schoolCount, schools, principals] = await Promise.all([
     prisma.school.count(),
+    prisma.school.findMany({
+      orderBy: { createdAt: "desc" },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        code: true,
+        eiin: true,
+        location: true,
+        isPublicListed: true,
+        isVerified: true,
+      },
+    }),
     prisma.user.findMany({
       where: { role: "PRINCIPAL" },
       orderBy: { createdAt: "desc" },
@@ -60,6 +74,18 @@ export default async function AdminSchoolsPage() {
           isActive: p.isActive,
           mustChangePassword: p.mustChangePassword,
           createdAt: p.createdAt.toISOString().slice(0, 10),
+        }))}
+      />
+
+      <DirectoryStatusTable
+        schools={schools.map((s) => ({
+          id: s.id,
+          name: s.name,
+          slug: s.slug,
+          eiin: s.eiin ?? s.code,
+          location: s.location ?? "—",
+          isPublicListed: s.isPublicListed,
+          isVerified: s.isVerified,
         }))}
       />
     </div>

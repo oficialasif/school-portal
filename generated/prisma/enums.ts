@@ -107,3 +107,55 @@ export const LeaveStatus = {
 } as const
 
 export type LeaveStatus = (typeof LeaveStatus)[keyof typeof LeaveStatus]
+
+
+export const InstitutionType = {
+  SCHOOL: 'SCHOOL',
+  COLLEGE: 'COLLEGE',
+  SCHOOL_AND_COLLEGE: 'SCHOOL_AND_COLLEGE'
+} as const
+
+export type InstitutionType = (typeof InstitutionType)[keyof typeof InstitutionType]
+
+
+export const EducationLevel = {
+  PRIMARY: 'PRIMARY',
+  SECONDARY: 'SECONDARY',
+  HIGHER_SECONDARY: 'HIGHER_SECONDARY'
+} as const
+
+export type EducationLevel = (typeof EducationLevel)[keyof typeof EducationLevel]
+
+
+export const AdmissionStatus = {
+  SUBMITTED: 'SUBMITTED',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  SHORTLISTED: 'SHORTLISTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  ENROLLED: 'ENROLLED'
+} as const
+
+export type AdmissionStatus = (typeof AdmissionStatus)[keyof typeof AdmissionStatus]
+
+
+export const PaymentIntentStatus = {
+  PENDING: 'PENDING',
+  SUCCEEDED: 'SUCCEEDED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type PaymentIntentStatus = (typeof PaymentIntentStatus)[keyof typeof PaymentIntentStatus]
+
+
+export const DocumentType = {
+  RECEIPT: 'RECEIPT',
+  TRANSCRIPT: 'TRANSCRIPT',
+  ADMIT_CARD: 'ADMIT_CARD',
+  ID_CARD: 'ID_CARD',
+  TRANSFER_CERTIFICATE: 'TRANSFER_CERTIFICATE',
+  TESTIMONIAL: 'TESTIMONIAL'
+} as const
+
+export type DocumentType = (typeof DocumentType)[keyof typeof DocumentType]

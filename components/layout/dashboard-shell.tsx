@@ -80,6 +80,7 @@ const NAV_BY_ROLE: Record<PortalRole, NavItem[]> = {
   principal: [
     { label: "overview", href: "/principal", icon: "dashboard" },
     { label: "academics", href: "/principal/academics", icon: "book" },
+    { label: "groupsTools", href: "/principal/groups", icon: "building" },
     { label: "students", href: "/principal/students", icon: "users" },
     { label: "staff", href: "/principal/staff", icon: "users" },
     { label: "schedules", href: "/principal/schedules", icon: "calendar" },
@@ -87,6 +88,9 @@ const NAV_BY_ROLE: Record<PortalRole, NavItem[]> = {
     { label: "accounts", href: "/principal/accounts", icon: "wallet" },
     { label: "exams", href: "/principal/exams", icon: "file" },
     { label: "notices", href: "/principal/notices", icon: "calendar" },
+    { label: "admissions", href: "/principal/admissions", icon: "file" },
+    { label: "documents", href: "/principal/documents", icon: "shield" },
+    { label: "publicProfile", href: "/principal/profile", icon: "building" },
     { label: "credentials", href: "/principal/credentials", icon: "shield" },
     { label: "activityLeaves", href: "/principal/audit", icon: "check" },
     { label: "security", href: "/principal/security", icon: "settings" },

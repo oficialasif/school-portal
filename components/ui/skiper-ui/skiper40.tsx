@@ -25,14 +25,17 @@ const Link000 = ({
   children,
   href,
   className,
+  onClick,
 }: {
   children: React.ReactNode;
   href: string;
   className?: string;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 }) => {
   return (
     <Link
       href={href}
+      onClick={onClick}
       className={cn(
         "group relative flex items-center",
         className,

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { StatusBadge } from "@/components/shared/status-badge";
 import { submitAttendanceAction } from "@/modules/attendance/actions";
 import { saveMarkAction } from "@/modules/exams/actions";
 import { cn } from "@/lib/utils";

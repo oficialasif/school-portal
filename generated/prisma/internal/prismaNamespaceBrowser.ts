@@ -53,11 +53,13 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   SiteConfig: 'SiteConfig',
   School: 'School',
+  HistoricalResultSummary: 'HistoricalResultSummary',
   User: 'User',
   Session: 'Session',
   Account: 'Account',
   Verification: 'Verification',
   AcademicSession: 'AcademicSession',
+  AcademicGroup: 'AcademicGroup',
   SchoolClass: 'SchoolClass',
   Section: 'Section',
   Subject: 'Subject',
@@ -80,6 +82,10 @@ export const ModelName = {
   HomeworkSubmission: 'HomeworkSubmission',
   Notification: 'Notification',
   LeaveRequest: 'LeaveRequest',
+  AdmissionCycle: 'AdmissionCycle',
+  AdmissionApplication: 'AdmissionApplication',
+  PaymentIntent: 'PaymentIntent',
+  VerificationDocument: 'VerificationDocument',
   AuditLog: 'AuditLog'
 } as const
 
@@ -128,20 +134,52 @@ export const SchoolScalarFieldEnum = {
   eiin: 'eiin',
   name: 'name',
   nameBn: 'nameBn',
+  institutionType: 'institutionType',
+  levels: 'levels',
+  division: 'division',
+  district: 'district',
+  upazila: 'upazila',
   location: 'location',
   address: 'address',
   phone: 'phone',
   email: 'email',
+  website: 'website',
+  establishedYear: 'establishedYear',
+  about: 'about',
+  aboutBn: 'aboutBn',
+  principalName: 'principalName',
+  principalMessage: 'principalMessage',
   logoUrl: 'logoUrl',
   timezone: 'timezone',
   currency: 'currency',
   defaultLanguage: 'defaultLanguage',
   isActive: 'isActive',
+  isPublicListed: 'isPublicListed',
+  isVerified: 'isVerified',
+  verifiedAt: 'verifiedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type SchoolScalarFieldEnum = (typeof SchoolScalarFieldEnum)[keyof typeof SchoolScalarFieldEnum]
+
+
+export const HistoricalResultSummaryScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  year: 'year',
+  examLabel: 'examLabel',
+  className: 'className',
+  appearedCount: 'appearedCount',
+  passedCount: 'passedCount',
+  topGradeCount: 'topGradeCount',
+  averageGpa: 'averageGpa',
+  isPublic: 'isPublic',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type HistoricalResultSummaryScalarFieldEnum = (typeof HistoricalResultSummaryScalarFieldEnum)[keyof typeof HistoricalResultSummaryScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
@@ -220,11 +258,25 @@ export const AcademicSessionScalarFieldEnum = {
 export type AcademicSessionScalarFieldEnum = (typeof AcademicSessionScalarFieldEnum)[keyof typeof AcademicSessionScalarFieldEnum]
 
 
+export const AcademicGroupScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  code: 'code',
+  name: 'name',
+  nameBn: 'nameBn',
+  isActive: 'isActive',
+  createdAt: 'createdAt'
+} as const
+
+export type AcademicGroupScalarFieldEnum = (typeof AcademicGroupScalarFieldEnum)[keyof typeof AcademicGroupScalarFieldEnum]
+
+
 export const SchoolClassScalarFieldEnum = {
   id: 'id',
   schoolId: 'schoolId',
   name: 'name',
   nameBn: 'nameBn',
+  level: 'level',
   sortOrder: 'sortOrder',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -252,10 +304,12 @@ export const SubjectScalarFieldEnum = {
   id: 'id',
   schoolId: 'schoolId',
   classId: 'classId',
+  groupId: 'groupId',
   code: 'code',
   name: 'name',
   nameBn: 'nameBn',
   maxMarks: 'maxMarks',
+  isOptional: 'isOptional',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -350,6 +404,7 @@ export const EnrollmentScalarFieldEnum = {
   sessionId: 'sessionId',
   classId: 'classId',
   sectionId: 'sectionId',
+  groupId: 'groupId',
   rollNumber: 'rollNumber',
   isActive: 'isActive',
   enrolledAt: 'enrolledAt'
@@ -567,6 +622,87 @@ export const LeaveRequestScalarFieldEnum = {
 } as const
 
 export type LeaveRequestScalarFieldEnum = (typeof LeaveRequestScalarFieldEnum)[keyof typeof LeaveRequestScalarFieldEnum]
+
+
+export const AdmissionCycleScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  sessionId: 'sessionId',
+  classId: 'classId',
+  title: 'title',
+  seatLimit: 'seatLimit',
+  feePaisa: 'feePaisa',
+  opensAt: 'opensAt',
+  closesAt: 'closesAt',
+  requirements: 'requirements',
+  isPublished: 'isPublished',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdmissionCycleScalarFieldEnum = (typeof AdmissionCycleScalarFieldEnum)[keyof typeof AdmissionCycleScalarFieldEnum]
+
+
+export const AdmissionApplicationScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  cycleId: 'cycleId',
+  trackingCode: 'trackingCode',
+  studentName: 'studentName',
+  studentNameBn: 'studentNameBn',
+  dateOfBirth: 'dateOfBirth',
+  gender: 'gender',
+  previousSchool: 'previousSchool',
+  previousResult: 'previousResult',
+  guardianName: 'guardianName',
+  guardianPhone: 'guardianPhone',
+  guardianEmail: 'guardianEmail',
+  photoUrl: 'photoUrl',
+  documentUrl: 'documentUrl',
+  status: 'status',
+  reviewNote: 'reviewNote',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  feePaid: 'feePaid',
+  enrolledStudentId: 'enrolledStudentId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdmissionApplicationScalarFieldEnum = (typeof AdmissionApplicationScalarFieldEnum)[keyof typeof AdmissionApplicationScalarFieldEnum]
+
+
+export const PaymentIntentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  invoiceId: 'invoiceId',
+  admissionApplicationId: 'admissionApplicationId',
+  provider: 'provider',
+  gatewayRef: 'gatewayRef',
+  amountPaisa: 'amountPaisa',
+  status: 'status',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PaymentIntentScalarFieldEnum = (typeof PaymentIntentScalarFieldEnum)[keyof typeof PaymentIntentScalarFieldEnum]
+
+
+export const VerificationDocumentScalarFieldEnum = {
+  id: 'id',
+  schoolId: 'schoolId',
+  code: 'code',
+  type: 'type',
+  title: 'title',
+  referenceNumber: 'referenceNumber',
+  issuedAt: 'issuedAt',
+  isRevoked: 'isRevoked',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type VerificationDocumentScalarFieldEnum = (typeof VerificationDocumentScalarFieldEnum)[keyof typeof VerificationDocumentScalarFieldEnum]
 
 
 export const AuditLogScalarFieldEnum = {

@@ -1,5 +1,10 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth/session";
+import {
+  sanitizeUploadFilename,
+  validateUploadedFileSignature,
+} from "@/lib/security/file-check";
+import { checkRateLimit, getClientIpFromHeaders } from "@/lib/security/rate-limit";
 
 const MAX_BYTES = 4 * 1024 * 1024; // 4 MB free-tier friendly cap
 const ALLOWED_MIME = new Set([
@@ -12,8 +17,8 @@ const ALLOWED_MIME = new Set([
 
 /**
  * Free-tier friendly file upload endpoint.
- * - Authenticated users only.
- * - Validates MIME type allowlist and 4 MB size limit.
+ * - Authenticated users only + rate limited.
+ * - Validates MIME type allowlist, filename extension, binary magic bytes, and 4 MB size limit.
  * - Uses Vercel Blob REST API when BLOB_READ_WRITE_TOKEN is configured (free tier).
  * - Otherwise returns a clear 501 asking users to paste a Google Drive / cloud share link ($0 DB cost).
  */
@@ -21,6 +26,22 @@ export async function POST(req: Request) {
   const actor = await getCurrentUser();
   if (!actor) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const clientIp = getClientIpFromHeaders(req.headers);
+  const limit = checkRateLimit(`${actor.userId}:${clientIp}`, {
+    namespace: "api:upload:user",
+    limit: 10,
+    windowMs: 60_000,
+  });
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: "Too many uploads. Please wait a minute and try again." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSeconds) },
+      }
+    );
   }
 
   const token = process.env.BLOB_READ_WRITE_TOKEN;
@@ -54,7 +75,13 @@ export async function POST(req: Request) {
     );
   }
 
-  const safeName = file.name.replace(/[^A-Za-z0-9._-]/g, "_").slice(0, 80);
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const signatureCheck = validateUploadedFileSignature(bytes, file.type, file.name);
+  if (!signatureCheck.ok) {
+    return NextResponse.json({ error: signatureCheck.error }, { status: 400 });
+  }
+
+  const safeName = sanitizeUploadFilename(file.name);
   const objectPath = `uploads/${actor.schoolId ?? "platform"}/${Date.now()}-${safeName}`;
 
   const uploadRes = await fetch(`https://blob.vercel-storage.com/${objectPath}`, {
@@ -64,7 +91,7 @@ export async function POST(req: Request) {
       "Content-Type": file.type,
       "x-content-type-options": "nosniff",
     },
-    body: file.stream(),
+    body: bytes,
   });
 
   if (!uploadRes.ok) {
@@ -82,6 +109,6 @@ export async function POST(req: Request) {
   return NextResponse.json({
     ok: true,
     url: data.url,
-    name: file.name,
+    name: safeName,
   });
 }

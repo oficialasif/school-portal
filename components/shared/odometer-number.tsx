@@ -27,14 +27,12 @@ export function OdometerNumber({
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      setDisplay(value);
       return;
     }
 
     // Match optional prefix, numeric body (with commas/decimals), and suffix
     const match = value.match(/^([^0-9-]*)([0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
     if (!match) {
-      setDisplay(value);
       return;
     }
 
@@ -45,7 +43,6 @@ export function OdometerNumber({
     const target = Number(numStr.replaceAll(",", ""));
 
     if (!Number.isFinite(target) || target === 0) {
-      setDisplay(value);
       return;
     }
 

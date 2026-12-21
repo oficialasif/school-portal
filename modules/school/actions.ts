@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/lib/db/prisma";
 import { requireSchoolActionRole } from "@/lib/auth/session";
-import { notifySchoolRoles } from "@/modules/notifications/actions";
+import { notifySchoolRoles } from "@/modules/notifications/internal";
 import type { UserRole } from "@/generated/prisma/enums";
 
 export async function createClassAction(input: {

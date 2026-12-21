@@ -39,6 +39,7 @@ export type SchoolClassMinAggregateOutputType = {
   schoolId: string | null
   name: string | null
   nameBn: string | null
+  level: $Enums.EducationLevel | null
   sortOrder: number | null
   isActive: boolean | null
   createdAt: Date | null
@@ -50,6 +51,7 @@ export type SchoolClassMaxAggregateOutputType = {
   schoolId: string | null
   name: string | null
   nameBn: string | null
+  level: $Enums.EducationLevel | null
   sortOrder: number | null
   isActive: boolean | null
   createdAt: Date | null
@@ -61,6 +63,7 @@ export type SchoolClassCountAggregateOutputType = {
   schoolId: number
   name: number
   nameBn: number
+  level: number
   sortOrder: number
   isActive: number
   createdAt: number
@@ -82,6 +85,7 @@ export type SchoolClassMinAggregateInputType = {
   schoolId?: true
   name?: true
   nameBn?: true
+  level?: true
   sortOrder?: true
   isActive?: true
   createdAt?: true
@@ -93,6 +97,7 @@ export type SchoolClassMaxAggregateInputType = {
   schoolId?: true
   name?: true
   nameBn?: true
+  level?: true
   sortOrder?: true
   isActive?: true
   createdAt?: true
@@ -104,6 +109,7 @@ export type SchoolClassCountAggregateInputType = {
   schoolId?: true
   name?: true
   nameBn?: true
+  level?: true
   sortOrder?: true
   isActive?: true
   createdAt?: true
@@ -202,6 +208,7 @@ export type SchoolClassGroupByOutputType = {
   schoolId: string
   name: string
   nameBn: string | null
+  level: $Enums.EducationLevel
   sortOrder: number
   isActive: boolean
   createdAt: Date
@@ -236,6 +243,7 @@ export type SchoolClassWhereInput = {
   schoolId?: Prisma.UuidFilter<"SchoolClass"> | string
   name?: Prisma.StringFilter<"SchoolClass"> | string
   nameBn?: Prisma.StringNullableFilter<"SchoolClass"> | string | null
+  level?: Prisma.EnumEducationLevelFilter<"SchoolClass"> | $Enums.EducationLevel
   sortOrder?: Prisma.IntFilter<"SchoolClass"> | number
   isActive?: Prisma.BoolFilter<"SchoolClass"> | boolean
   createdAt?: Prisma.DateTimeFilter<"SchoolClass"> | Date | string
@@ -249,6 +257,7 @@ export type SchoolClassWhereInput = {
   exams?: Prisma.ExamListRelationFilter
   timetables?: Prisma.TimetableEntryListRelationFilter
   homeworks?: Prisma.HomeworkListRelationFilter
+  admissionCycles?: Prisma.AdmissionCycleListRelationFilter
 }
 
 export type SchoolClassOrderByWithRelationInput = {
@@ -256,6 +265,7 @@ export type SchoolClassOrderByWithRelationInput = {
   schoolId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   nameBn?: Prisma.SortOrderInput | Prisma.SortOrder
+  level?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -269,6 +279,7 @@ export type SchoolClassOrderByWithRelationInput = {
   exams?: Prisma.ExamOrderByRelationAggregateInput
   timetables?: Prisma.TimetableEntryOrderByRelationAggregateInput
   homeworks?: Prisma.HomeworkOrderByRelationAggregateInput
+  admissionCycles?: Prisma.AdmissionCycleOrderByRelationAggregateInput
 }
 
 export type SchoolClassWhereUniqueInput = Prisma.AtLeast<{
@@ -280,6 +291,7 @@ export type SchoolClassWhereUniqueInput = Prisma.AtLeast<{
   schoolId?: Prisma.UuidFilter<"SchoolClass"> | string
   name?: Prisma.StringFilter<"SchoolClass"> | string
   nameBn?: Prisma.StringNullableFilter<"SchoolClass"> | string | null
+  level?: Prisma.EnumEducationLevelFilter<"SchoolClass"> | $Enums.EducationLevel
   sortOrder?: Prisma.IntFilter<"SchoolClass"> | number
   isActive?: Prisma.BoolFilter<"SchoolClass"> | boolean
   createdAt?: Prisma.DateTimeFilter<"SchoolClass"> | Date | string
@@ -293,6 +305,7 @@ export type SchoolClassWhereUniqueInput = Prisma.AtLeast<{
   exams?: Prisma.ExamListRelationFilter
   timetables?: Prisma.TimetableEntryListRelationFilter
   homeworks?: Prisma.HomeworkListRelationFilter
+  admissionCycles?: Prisma.AdmissionCycleListRelationFilter
 }, "id" | "schoolId_name">
 
 export type SchoolClassOrderByWithAggregationInput = {
@@ -300,6 +313,7 @@ export type SchoolClassOrderByWithAggregationInput = {
   schoolId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   nameBn?: Prisma.SortOrderInput | Prisma.SortOrder
+  level?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -319,6 +333,7 @@ export type SchoolClassScalarWhereWithAggregatesInput = {
   schoolId?: Prisma.UuidWithAggregatesFilter<"SchoolClass"> | string
   name?: Prisma.StringWithAggregatesFilter<"SchoolClass"> | string
   nameBn?: Prisma.StringNullableWithAggregatesFilter<"SchoolClass"> | string | null
+  level?: Prisma.EnumEducationLevelWithAggregatesFilter<"SchoolClass"> | $Enums.EducationLevel
   sortOrder?: Prisma.IntWithAggregatesFilter<"SchoolClass"> | number
   isActive?: Prisma.BoolWithAggregatesFilter<"SchoolClass"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"SchoolClass"> | Date | string
@@ -329,6 +344,7 @@ export type SchoolClassCreateInput = {
   id?: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -342,6 +358,7 @@ export type SchoolClassCreateInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassUncheckedCreateInput = {
@@ -349,6 +366,7 @@ export type SchoolClassUncheckedCreateInput = {
   schoolId: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -361,12 +379,14 @@ export type SchoolClassUncheckedCreateInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -380,6 +400,7 @@ export type SchoolClassUpdateInput = {
   exams?: Prisma.ExamUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateInput = {
@@ -387,6 +408,7 @@ export type SchoolClassUncheckedUpdateInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -399,6 +421,7 @@ export type SchoolClassUncheckedUpdateInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassCreateManyInput = {
@@ -406,6 +429,7 @@ export type SchoolClassCreateManyInput = {
   schoolId: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -416,6 +440,7 @@ export type SchoolClassUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -427,6 +452,7 @@ export type SchoolClassUncheckedUpdateManyInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -453,6 +479,7 @@ export type SchoolClassCountOrderByAggregateInput = {
   schoolId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   nameBn?: Prisma.SortOrder
+  level?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -468,6 +495,7 @@ export type SchoolClassMaxOrderByAggregateInput = {
   schoolId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   nameBn?: Prisma.SortOrder
+  level?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -479,6 +507,7 @@ export type SchoolClassMinOrderByAggregateInput = {
   schoolId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   nameBn?: Prisma.SortOrder
+  level?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -536,12 +565,8 @@ export type SchoolClassUncheckedUpdateManyWithoutSchoolNestedInput = {
   deleteMany?: Prisma.SchoolClassScalarWhereInput | Prisma.SchoolClassScalarWhereInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type EnumEducationLevelFieldUpdateOperationsInput = {
+  set?: $Enums.EducationLevel
 }
 
 export type SchoolClassCreateNestedOneWithoutSectionsInput = {
@@ -656,10 +681,25 @@ export type SchoolClassUpdateOneRequiredWithoutHomeworksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolClassUpdateToOneWithWhereWithoutHomeworksInput, Prisma.SchoolClassUpdateWithoutHomeworksInput>, Prisma.SchoolClassUncheckedUpdateWithoutHomeworksInput>
 }
 
+export type SchoolClassCreateNestedOneWithoutAdmissionCyclesInput = {
+  create?: Prisma.XOR<Prisma.SchoolClassCreateWithoutAdmissionCyclesInput, Prisma.SchoolClassUncheckedCreateWithoutAdmissionCyclesInput>
+  connectOrCreate?: Prisma.SchoolClassCreateOrConnectWithoutAdmissionCyclesInput
+  connect?: Prisma.SchoolClassWhereUniqueInput
+}
+
+export type SchoolClassUpdateOneRequiredWithoutAdmissionCyclesNestedInput = {
+  create?: Prisma.XOR<Prisma.SchoolClassCreateWithoutAdmissionCyclesInput, Prisma.SchoolClassUncheckedCreateWithoutAdmissionCyclesInput>
+  connectOrCreate?: Prisma.SchoolClassCreateOrConnectWithoutAdmissionCyclesInput
+  upsert?: Prisma.SchoolClassUpsertWithoutAdmissionCyclesInput
+  connect?: Prisma.SchoolClassWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SchoolClassUpdateToOneWithWhereWithoutAdmissionCyclesInput, Prisma.SchoolClassUpdateWithoutAdmissionCyclesInput>, Prisma.SchoolClassUncheckedUpdateWithoutAdmissionCyclesInput>
+}
+
 export type SchoolClassCreateWithoutSchoolInput = {
   id?: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -672,12 +712,14 @@ export type SchoolClassCreateWithoutSchoolInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassUncheckedCreateWithoutSchoolInput = {
   id?: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -690,6 +732,7 @@ export type SchoolClassUncheckedCreateWithoutSchoolInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassCreateOrConnectWithoutSchoolInput = {
@@ -726,6 +769,7 @@ export type SchoolClassScalarWhereInput = {
   schoolId?: Prisma.UuidFilter<"SchoolClass"> | string
   name?: Prisma.StringFilter<"SchoolClass"> | string
   nameBn?: Prisma.StringNullableFilter<"SchoolClass"> | string | null
+  level?: Prisma.EnumEducationLevelFilter<"SchoolClass"> | $Enums.EducationLevel
   sortOrder?: Prisma.IntFilter<"SchoolClass"> | number
   isActive?: Prisma.BoolFilter<"SchoolClass"> | boolean
   createdAt?: Prisma.DateTimeFilter<"SchoolClass"> | Date | string
@@ -736,6 +780,7 @@ export type SchoolClassCreateWithoutSectionsInput = {
   id?: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -748,6 +793,7 @@ export type SchoolClassCreateWithoutSectionsInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassUncheckedCreateWithoutSectionsInput = {
@@ -755,6 +801,7 @@ export type SchoolClassUncheckedCreateWithoutSectionsInput = {
   schoolId: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -766,6 +813,7 @@ export type SchoolClassUncheckedCreateWithoutSectionsInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassCreateOrConnectWithoutSectionsInput = {
@@ -788,6 +836,7 @@ export type SchoolClassUpdateWithoutSectionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -800,6 +849,7 @@ export type SchoolClassUpdateWithoutSectionsInput = {
   exams?: Prisma.ExamUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateWithoutSectionsInput = {
@@ -807,6 +857,7 @@ export type SchoolClassUncheckedUpdateWithoutSectionsInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -818,12 +869,14 @@ export type SchoolClassUncheckedUpdateWithoutSectionsInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassCreateWithoutSubjectsInput = {
   id?: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -836,6 +889,7 @@ export type SchoolClassCreateWithoutSubjectsInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassUncheckedCreateWithoutSubjectsInput = {
@@ -843,6 +897,7 @@ export type SchoolClassUncheckedCreateWithoutSubjectsInput = {
   schoolId: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -854,6 +909,7 @@ export type SchoolClassUncheckedCreateWithoutSubjectsInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassCreateOrConnectWithoutSubjectsInput = {
@@ -876,6 +932,7 @@ export type SchoolClassUpdateWithoutSubjectsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -888,6 +945,7 @@ export type SchoolClassUpdateWithoutSubjectsInput = {
   exams?: Prisma.ExamUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateWithoutSubjectsInput = {
@@ -895,6 +953,7 @@ export type SchoolClassUncheckedUpdateWithoutSubjectsInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -906,12 +965,14 @@ export type SchoolClassUncheckedUpdateWithoutSubjectsInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassCreateWithoutTeacherAssignmentsInput = {
   id?: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -924,6 +985,7 @@ export type SchoolClassCreateWithoutTeacherAssignmentsInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassUncheckedCreateWithoutTeacherAssignmentsInput = {
@@ -931,6 +993,7 @@ export type SchoolClassUncheckedCreateWithoutTeacherAssignmentsInput = {
   schoolId: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -942,6 +1005,7 @@ export type SchoolClassUncheckedCreateWithoutTeacherAssignmentsInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassCreateOrConnectWithoutTeacherAssignmentsInput = {
@@ -964,6 +1028,7 @@ export type SchoolClassUpdateWithoutTeacherAssignmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -976,6 +1041,7 @@ export type SchoolClassUpdateWithoutTeacherAssignmentsInput = {
   exams?: Prisma.ExamUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateWithoutTeacherAssignmentsInput = {
@@ -983,6 +1049,7 @@ export type SchoolClassUncheckedUpdateWithoutTeacherAssignmentsInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -994,12 +1061,14 @@ export type SchoolClassUncheckedUpdateWithoutTeacherAssignmentsInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassCreateWithoutEnrollmentsInput = {
   id?: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1012,6 +1081,7 @@ export type SchoolClassCreateWithoutEnrollmentsInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassUncheckedCreateWithoutEnrollmentsInput = {
@@ -1019,6 +1089,7 @@ export type SchoolClassUncheckedCreateWithoutEnrollmentsInput = {
   schoolId: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1030,6 +1101,7 @@ export type SchoolClassUncheckedCreateWithoutEnrollmentsInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassCreateOrConnectWithoutEnrollmentsInput = {
@@ -1052,6 +1124,7 @@ export type SchoolClassUpdateWithoutEnrollmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1064,6 +1137,7 @@ export type SchoolClassUpdateWithoutEnrollmentsInput = {
   exams?: Prisma.ExamUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateWithoutEnrollmentsInput = {
@@ -1071,6 +1145,7 @@ export type SchoolClassUncheckedUpdateWithoutEnrollmentsInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1082,12 +1157,14 @@ export type SchoolClassUncheckedUpdateWithoutEnrollmentsInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassCreateWithoutAttendanceSessionsInput = {
   id?: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1100,6 +1177,7 @@ export type SchoolClassCreateWithoutAttendanceSessionsInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassUncheckedCreateWithoutAttendanceSessionsInput = {
@@ -1107,6 +1185,7 @@ export type SchoolClassUncheckedCreateWithoutAttendanceSessionsInput = {
   schoolId: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1118,6 +1197,7 @@ export type SchoolClassUncheckedCreateWithoutAttendanceSessionsInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassCreateOrConnectWithoutAttendanceSessionsInput = {
@@ -1140,6 +1220,7 @@ export type SchoolClassUpdateWithoutAttendanceSessionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1152,6 +1233,7 @@ export type SchoolClassUpdateWithoutAttendanceSessionsInput = {
   exams?: Prisma.ExamUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateWithoutAttendanceSessionsInput = {
@@ -1159,6 +1241,7 @@ export type SchoolClassUncheckedUpdateWithoutAttendanceSessionsInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1170,12 +1253,14 @@ export type SchoolClassUncheckedUpdateWithoutAttendanceSessionsInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassCreateWithoutExamsInput = {
   id?: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1188,6 +1273,7 @@ export type SchoolClassCreateWithoutExamsInput = {
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassUncheckedCreateWithoutExamsInput = {
@@ -1195,6 +1281,7 @@ export type SchoolClassUncheckedCreateWithoutExamsInput = {
   schoolId: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1206,6 +1293,7 @@ export type SchoolClassUncheckedCreateWithoutExamsInput = {
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassCreateOrConnectWithoutExamsInput = {
@@ -1228,6 +1316,7 @@ export type SchoolClassUpdateWithoutExamsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1240,6 +1329,7 @@ export type SchoolClassUpdateWithoutExamsInput = {
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateWithoutExamsInput = {
@@ -1247,6 +1337,7 @@ export type SchoolClassUncheckedUpdateWithoutExamsInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1258,12 +1349,14 @@ export type SchoolClassUncheckedUpdateWithoutExamsInput = {
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassCreateWithoutTimetablesInput = {
   id?: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1276,6 +1369,7 @@ export type SchoolClassCreateWithoutTimetablesInput = {
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutSchoolClassInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassUncheckedCreateWithoutTimetablesInput = {
@@ -1283,6 +1377,7 @@ export type SchoolClassUncheckedCreateWithoutTimetablesInput = {
   schoolId: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1294,6 +1389,7 @@ export type SchoolClassUncheckedCreateWithoutTimetablesInput = {
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutSchoolClassInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolClassInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassCreateOrConnectWithoutTimetablesInput = {
@@ -1316,6 +1412,7 @@ export type SchoolClassUpdateWithoutTimetablesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1328,6 +1425,7 @@ export type SchoolClassUpdateWithoutTimetablesInput = {
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutSchoolClassNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateWithoutTimetablesInput = {
@@ -1335,6 +1433,7 @@ export type SchoolClassUncheckedUpdateWithoutTimetablesInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1346,12 +1445,14 @@ export type SchoolClassUncheckedUpdateWithoutTimetablesInput = {
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutSchoolClassNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolClassNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassCreateWithoutHomeworksInput = {
   id?: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1364,6 +1465,7 @@ export type SchoolClassCreateWithoutHomeworksInput = {
   attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutSchoolClassInput
   exams?: Prisma.ExamCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassUncheckedCreateWithoutHomeworksInput = {
@@ -1371,6 +1473,7 @@ export type SchoolClassUncheckedCreateWithoutHomeworksInput = {
   schoolId: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
@@ -1382,6 +1485,7 @@ export type SchoolClassUncheckedCreateWithoutHomeworksInput = {
   attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutSchoolClassInput
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolClassInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSchoolClassInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSchoolClassInput
 }
 
 export type SchoolClassCreateOrConnectWithoutHomeworksInput = {
@@ -1404,6 +1508,7 @@ export type SchoolClassUpdateWithoutHomeworksInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1416,6 +1521,7 @@ export type SchoolClassUpdateWithoutHomeworksInput = {
   attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutSchoolClassNestedInput
   exams?: Prisma.ExamUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSchoolClassNestedInput
 }
 
 export type SchoolClassUncheckedUpdateWithoutHomeworksInput = {
@@ -1423,6 +1529,7 @@ export type SchoolClassUncheckedUpdateWithoutHomeworksInput = {
   schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1434,26 +1541,75 @@ export type SchoolClassUncheckedUpdateWithoutHomeworksInput = {
   attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutSchoolClassNestedInput
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolClassNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSchoolClassNestedInput
 }
 
-export type SchoolClassCreateManySchoolInput = {
+export type SchoolClassCreateWithoutAdmissionCyclesInput = {
   id?: string
   name: string
   nameBn?: string | null
+  level?: $Enums.EducationLevel
   sortOrder?: number
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutClassesInput
+  sections?: Prisma.SectionCreateNestedManyWithoutSchoolClassInput
+  subjects?: Prisma.SubjectCreateNestedManyWithoutSchoolClassInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSchoolClassInput
+  teacherAssignments?: Prisma.TeacherAssignmentCreateNestedManyWithoutSchoolClassInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutSchoolClassInput
+  exams?: Prisma.ExamCreateNestedManyWithoutSchoolClassInput
+  timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSchoolClassInput
+  homeworks?: Prisma.HomeworkCreateNestedManyWithoutSchoolClassInput
 }
 
-export type SchoolClassUpdateWithoutSchoolInput = {
+export type SchoolClassUncheckedCreateWithoutAdmissionCyclesInput = {
+  id?: string
+  schoolId: string
+  name: string
+  nameBn?: string | null
+  level?: $Enums.EducationLevel
+  sortOrder?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sections?: Prisma.SectionUncheckedCreateNestedManyWithoutSchoolClassInput
+  subjects?: Prisma.SubjectUncheckedCreateNestedManyWithoutSchoolClassInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSchoolClassInput
+  teacherAssignments?: Prisma.TeacherAssignmentUncheckedCreateNestedManyWithoutSchoolClassInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutSchoolClassInput
+  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSchoolClassInput
+  timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSchoolClassInput
+  homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSchoolClassInput
+}
+
+export type SchoolClassCreateOrConnectWithoutAdmissionCyclesInput = {
+  where: Prisma.SchoolClassWhereUniqueInput
+  create: Prisma.XOR<Prisma.SchoolClassCreateWithoutAdmissionCyclesInput, Prisma.SchoolClassUncheckedCreateWithoutAdmissionCyclesInput>
+}
+
+export type SchoolClassUpsertWithoutAdmissionCyclesInput = {
+  update: Prisma.XOR<Prisma.SchoolClassUpdateWithoutAdmissionCyclesInput, Prisma.SchoolClassUncheckedUpdateWithoutAdmissionCyclesInput>
+  create: Prisma.XOR<Prisma.SchoolClassCreateWithoutAdmissionCyclesInput, Prisma.SchoolClassUncheckedCreateWithoutAdmissionCyclesInput>
+  where?: Prisma.SchoolClassWhereInput
+}
+
+export type SchoolClassUpdateToOneWithWhereWithoutAdmissionCyclesInput = {
+  where?: Prisma.SchoolClassWhereInput
+  data: Prisma.XOR<Prisma.SchoolClassUpdateWithoutAdmissionCyclesInput, Prisma.SchoolClassUncheckedUpdateWithoutAdmissionCyclesInput>
+}
+
+export type SchoolClassUpdateWithoutAdmissionCyclesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutClassesNestedInput
   sections?: Prisma.SectionUpdateManyWithoutSchoolClassNestedInput
   subjects?: Prisma.SubjectUpdateManyWithoutSchoolClassNestedInput
   enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolClassNestedInput
@@ -1464,10 +1620,12 @@ export type SchoolClassUpdateWithoutSchoolInput = {
   homeworks?: Prisma.HomeworkUpdateManyWithoutSchoolClassNestedInput
 }
 
-export type SchoolClassUncheckedUpdateWithoutSchoolInput = {
+export type SchoolClassUncheckedUpdateWithoutAdmissionCyclesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1482,10 +1640,62 @@ export type SchoolClassUncheckedUpdateWithoutSchoolInput = {
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSchoolClassNestedInput
 }
 
+export type SchoolClassCreateManySchoolInput = {
+  id?: string
+  name: string
+  nameBn?: string | null
+  level?: $Enums.EducationLevel
+  sortOrder?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type SchoolClassUpdateWithoutSchoolInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sections?: Prisma.SectionUpdateManyWithoutSchoolClassNestedInput
+  subjects?: Prisma.SubjectUpdateManyWithoutSchoolClassNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSchoolClassNestedInput
+  teacherAssignments?: Prisma.TeacherAssignmentUpdateManyWithoutSchoolClassNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutSchoolClassNestedInput
+  exams?: Prisma.ExamUpdateManyWithoutSchoolClassNestedInput
+  timetables?: Prisma.TimetableEntryUpdateManyWithoutSchoolClassNestedInput
+  homeworks?: Prisma.HomeworkUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSchoolClassNestedInput
+}
+
+export type SchoolClassUncheckedUpdateWithoutSchoolInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
+  sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sections?: Prisma.SectionUncheckedUpdateManyWithoutSchoolClassNestedInput
+  subjects?: Prisma.SubjectUncheckedUpdateManyWithoutSchoolClassNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSchoolClassNestedInput
+  teacherAssignments?: Prisma.TeacherAssignmentUncheckedUpdateManyWithoutSchoolClassNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutSchoolClassNestedInput
+  exams?: Prisma.ExamUncheckedUpdateManyWithoutSchoolClassNestedInput
+  timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSchoolClassNestedInput
+  homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSchoolClassNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSchoolClassNestedInput
+}
+
 export type SchoolClassUncheckedUpdateManyWithoutSchoolInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   nameBn?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  level?: Prisma.EnumEducationLevelFieldUpdateOperationsInput | $Enums.EducationLevel
   sortOrder?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1506,6 +1716,7 @@ export type SchoolClassCountOutputType = {
   exams: number
   timetables: number
   homeworks: number
+  admissionCycles: number
 }
 
 export type SchoolClassCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1517,6 +1728,7 @@ export type SchoolClassCountOutputTypeSelect<ExtArgs extends runtime.Types.Exten
   exams?: boolean | SchoolClassCountOutputTypeCountExamsArgs
   timetables?: boolean | SchoolClassCountOutputTypeCountTimetablesArgs
   homeworks?: boolean | SchoolClassCountOutputTypeCountHomeworksArgs
+  admissionCycles?: boolean | SchoolClassCountOutputTypeCountAdmissionCyclesArgs
 }
 
 /**
@@ -1585,12 +1797,20 @@ export type SchoolClassCountOutputTypeCountHomeworksArgs<ExtArgs extends runtime
   where?: Prisma.HomeworkWhereInput
 }
 
+/**
+ * SchoolClassCountOutputType without action
+ */
+export type SchoolClassCountOutputTypeCountAdmissionCyclesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdmissionCycleWhereInput
+}
+
 
 export type SchoolClassSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   schoolId?: boolean
   name?: boolean
   nameBn?: boolean
+  level?: boolean
   sortOrder?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -1604,6 +1824,7 @@ export type SchoolClassSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   exams?: boolean | Prisma.SchoolClass$examsArgs<ExtArgs>
   timetables?: boolean | Prisma.SchoolClass$timetablesArgs<ExtArgs>
   homeworks?: boolean | Prisma.SchoolClass$homeworksArgs<ExtArgs>
+  admissionCycles?: boolean | Prisma.SchoolClass$admissionCyclesArgs<ExtArgs>
   _count?: boolean | Prisma.SchoolClassCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["schoolClass"]>
 
@@ -1612,6 +1833,7 @@ export type SchoolClassSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   schoolId?: boolean
   name?: boolean
   nameBn?: boolean
+  level?: boolean
   sortOrder?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -1624,6 +1846,7 @@ export type SchoolClassSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   schoolId?: boolean
   name?: boolean
   nameBn?: boolean
+  level?: boolean
   sortOrder?: boolean
   isActive?: boolean
   createdAt?: boolean
@@ -1636,13 +1859,14 @@ export type SchoolClassSelectScalar = {
   schoolId?: boolean
   name?: boolean
   nameBn?: boolean
+  level?: boolean
   sortOrder?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SchoolClassOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "name" | "nameBn" | "sortOrder" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["schoolClass"]>
+export type SchoolClassOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "schoolId" | "name" | "nameBn" | "level" | "sortOrder" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["schoolClass"]>
 export type SchoolClassInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   school?: boolean | Prisma.SchoolDefaultArgs<ExtArgs>
   sections?: boolean | Prisma.SchoolClass$sectionsArgs<ExtArgs>
@@ -1653,6 +1877,7 @@ export type SchoolClassInclude<ExtArgs extends runtime.Types.Extensions.Internal
   exams?: boolean | Prisma.SchoolClass$examsArgs<ExtArgs>
   timetables?: boolean | Prisma.SchoolClass$timetablesArgs<ExtArgs>
   homeworks?: boolean | Prisma.SchoolClass$homeworksArgs<ExtArgs>
+  admissionCycles?: boolean | Prisma.SchoolClass$admissionCyclesArgs<ExtArgs>
   _count?: boolean | Prisma.SchoolClassCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SchoolClassIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1674,12 +1899,14 @@ export type $SchoolClassPayload<ExtArgs extends runtime.Types.Extensions.Interna
     exams: Prisma.$ExamPayload<ExtArgs>[]
     timetables: Prisma.$TimetableEntryPayload<ExtArgs>[]
     homeworks: Prisma.$HomeworkPayload<ExtArgs>[]
+    admissionCycles: Prisma.$AdmissionCyclePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     schoolId: string
     name: string
     nameBn: string | null
+    level: $Enums.EducationLevel
     sortOrder: number
     isActive: boolean
     createdAt: Date
@@ -2087,6 +2314,7 @@ export interface Prisma__SchoolClassClient<T, Null = never, ExtArgs extends runt
   exams<T extends Prisma.SchoolClass$examsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolClass$examsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   timetables<T extends Prisma.SchoolClass$timetablesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolClass$timetablesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimetableEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   homeworks<T extends Prisma.SchoolClass$homeworksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolClass$homeworksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HomeworkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  admissionCycles<T extends Prisma.SchoolClass$admissionCyclesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SchoolClass$admissionCyclesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdmissionCyclePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2120,6 +2348,7 @@ export interface SchoolClassFieldRefs {
   readonly schoolId: Prisma.FieldRef<"SchoolClass", 'String'>
   readonly name: Prisma.FieldRef<"SchoolClass", 'String'>
   readonly nameBn: Prisma.FieldRef<"SchoolClass", 'String'>
+  readonly level: Prisma.FieldRef<"SchoolClass", 'EducationLevel'>
   readonly sortOrder: Prisma.FieldRef<"SchoolClass", 'Int'>
   readonly isActive: Prisma.FieldRef<"SchoolClass", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"SchoolClass", 'DateTime'>
@@ -2714,6 +2943,30 @@ export type SchoolClass$homeworksArgs<ExtArgs extends runtime.Types.Extensions.I
   take?: number
   skip?: number
   distinct?: Prisma.HomeworkScalarFieldEnum | Prisma.HomeworkScalarFieldEnum[]
+}
+
+/**
+ * SchoolClass.admissionCycles
+ */
+export type SchoolClass$admissionCyclesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AdmissionCycle
+   */
+  select?: Prisma.AdmissionCycleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AdmissionCycle
+   */
+  omit?: Prisma.AdmissionCycleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdmissionCycleInclude<ExtArgs> | null
+  where?: Prisma.AdmissionCycleWhereInput
+  orderBy?: Prisma.AdmissionCycleOrderByWithRelationInput | Prisma.AdmissionCycleOrderByWithRelationInput[]
+  cursor?: Prisma.AdmissionCycleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdmissionCycleScalarFieldEnum | Prisma.AdmissionCycleScalarFieldEnum[]
 }
 
 /**

@@ -311,10 +311,13 @@ export async function issuePrincipalCredentialAction(input: {
           eiin: normalizedEiin,
           name: parsed.data.schoolName,
           location: parsed.data.location,
+          email: parsed.data.email,
+          principalName: parsed.data.name,
           timezone: "Asia/Dhaka",
           currency: "BDT",
           defaultLanguage: "en",
           isActive: true,
+          isPublicListed: true,
         },
       });
 
@@ -346,6 +349,9 @@ export async function issuePrincipalCredentialAction(input: {
           name: parsed.data.schoolName,
           eiin: normalizedEiin,
           location: parsed.data.location,
+          email: parsed.data.email,
+          principalName: parsed.data.name,
+          isPublicListed: true,
         },
       });
     }

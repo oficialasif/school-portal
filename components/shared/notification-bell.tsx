@@ -35,14 +35,30 @@ export function NotificationBell() {
   };
 
   useEffect(() => {
-    void load();
+    let active = true;
+    const fetchNotifications = async () => {
+      const res = await getMyNotificationsAction();
+      if (active && res.ok) {
+        setItems(res.items);
+        setUnreadCount(res.unreadCount);
+      }
+    };
+
+    const initialTimer = window.setTimeout(() => {
+      void fetchNotifications();
+    }, 0);
+
     // Refresh periodically when tab is open (lightweight free-tier polling)
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") {
-        void load();
+        void fetchNotifications();
       }
     }, 45_000);
-    return () => window.clearInterval(timer);
+    return () => {
+      active = false;
+      window.clearTimeout(initialTimer);
+      window.clearInterval(timer);
+    };
   }, []);
 
   useEffect(() => {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
 import {
   AnimatePresence,
   motion,
@@ -14,22 +15,35 @@ import {
 import {
   ArrowRight,
   BookOpen,
-  BriefcaseBusiness,
+  Building2,
   CalendarCheck2,
   ChevronRight,
   FileCheck2,
+  GraduationCap,
   KeyRound,
+  Layers,
   Lock,
   ReceiptText,
+  ShieldCheck,
+  Target,
+  UserCheck,
   Users,
+  Wallet,
 } from "lucide-react";
-import { Link000, Link001 } from "@/components/ui/skiper-ui/skiper40";
+import { Link000 } from "@/components/ui/skiper-ui/skiper40";
+import { CurtainFooter, CurtainRevealStage } from "@/components/marketing/curtain-footer";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
 import { BrandWordmark } from "@/components/shared/brand-wordmark";
 import { LanguageSwitcher, useLanguage } from "@/lib/i18n/language-context";
 import { ThemeToggle } from "@/components/shared/theme-provider";
+import { NavbarSchoolSearch } from "@/components/shared/navbar-school-search";
 import { OdometerNumber } from "@/components/shared/odometer-number";
 import { TextDecode } from "@/components/shared/text-decode";
+import {
+  MagneticWrap,
+  ScrollDrawRail,
+  ScrollScrubText,
+} from "@/components/shared/gsap-effects";
 import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -116,6 +130,78 @@ const ONBOARDING_STEPS = [
   },
 ];
 
+const PURPOSE_CARDS = [
+  {
+    icon: Target,
+    tone: "coral" as const,
+    titleKey: "purpose1Title",
+    descKey: "purpose1Desc",
+  },
+  {
+    icon: Building2,
+    tone: "emerald" as const,
+    titleKey: "purpose2Title",
+    descKey: "purpose2Desc",
+  },
+  {
+    icon: Layers,
+    tone: "coral" as const,
+    titleKey: "purpose3Title",
+    descKey: "purpose3Desc",
+  },
+];
+
+const ROADMAP_STAGES = [
+  {
+    code: "01",
+    active: false,
+    titleKey: "stagePrimaryTitle",
+    descKey: "stagePrimaryDesc",
+    statusKey: "statusUpcoming",
+  },
+  {
+    code: "02",
+    active: true,
+    titleKey: "stageSecondaryTitle",
+    descKey: "stageSecondaryDesc",
+    statusKey: "statusActive",
+  },
+  {
+    code: "03",
+    active: false,
+    titleKey: "stageCollegeTitle",
+    descKey: "stageCollegeDesc",
+    statusKey: "statusUpcoming",
+  },
+];
+
+const ROLE_BENEFITS = [
+  {
+    icon: ShieldCheck,
+    tone: "emerald" as const,
+    titleKey: "ben1Title",
+    descKey: "ben1Desc",
+  },
+  {
+    icon: GraduationCap,
+    tone: "coral" as const,
+    titleKey: "ben2Title",
+    descKey: "ben2Desc",
+  },
+  {
+    icon: Wallet,
+    tone: "emerald" as const,
+    titleKey: "ben3Title",
+    descKey: "ben3Desc",
+  },
+  {
+    icon: UserCheck,
+    tone: "coral" as const,
+    titleKey: "ben4Title",
+    descKey: "ben4Desc",
+  },
+];
+
 const SECURITY_PILLARS = [
   { labelKey: "sec1Label", descKey: "sec1Desc" },
   { labelKey: "sec2Label", descKey: "sec2Desc" },
@@ -187,32 +273,6 @@ export function LandingContent({ siteName }: { siteName: string }) {
 
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
-      gsap.from(".gsap-stat", {
-        y: 18,
-        opacity: 0,
-        duration: 0.5,
-        ease: "power3.out",
-        stagger: 0.1,
-        scrollTrigger: {
-          trigger: ".gsap-stats-row",
-          start: "top 86%",
-          once: true,
-        },
-      });
-
-      gsap.from(".gsap-step", {
-        y: 20,
-        opacity: 0,
-        duration: 0.52,
-        ease: "power3.out",
-        stagger: 0.12,
-        scrollTrigger: {
-          trigger: ".gsap-steps-grid",
-          start: "top 84%",
-          once: true,
-        },
-      });
-
       gsap.to(".gsap-shape-emerald", {
         y: -18,
         rotation: -6,
@@ -241,67 +301,90 @@ export function LandingContent({ siteName }: { siteName: string }) {
     return () => ctx.revert();
   }, []);
 
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    id: NavSectionId
+  ) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    e.preventDefault();
+    setActiveNav(id);
+
+    const smoother = ScrollSmoother.get();
+    if (smoother) {
+      smoother.scrollTo(el, true, id === "home" ? "top 0px" : "top 72px");
+      return;
+    }
+
+    const top = id === "home" ? 0 : Math.max(0, el.offsetTop - 72);
+    window.scrollTo({ top, behavior: "smooth" });
+  };
+
   return (
-    <SmoothScroll>
-      <div
-        ref={containerRef}
-        className="flex min-h-screen flex-col bg-background text-foreground transition-colors"
-      >
-        {/* Reading progress bar */}
-        <motion.div
-          style={{ scaleX }}
-          aria-hidden="true"
-          className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left bg-[#FF6B35]"
-        />
+    <>
+      {/* Fixed elements MUST live outside ScrollSmoother's #smooth-content */}
+      <motion.div
+        style={{ scaleX }}
+        aria-hidden="true"
+        className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left bg-[#FF6B35]"
+      />
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-[#FFF3EC]/95 backdrop-blur-md dark:bg-[#101413]/95">
+        <div className="mx-auto flex h-[72px] w-full max-w-[1280px] items-center justify-between px-5 sm:px-8">
+          <Link href="/" className="inline-flex items-center">
+            <BrandWordmark siteName={siteName} />
+          </Link>
 
-        {/* Top Navigation */}
-        <header className="sticky top-0 z-40 border-b border-border bg-[#FFF3EC]/85 backdrop-blur-md dark:bg-[#101413]/85">
-          <div className="mx-auto flex h-[72px] w-full max-w-[1280px] items-center justify-between px-5 sm:px-8">
-            <Link href="/" className="inline-flex items-center">
-              <BrandWordmark siteName={siteName} />
-            </Link>
+          <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeNav === item.id;
+              return (
+                <Link000
+                  key={item.id}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  className={cn(
+                    "flex items-center gap-1.5 text-[14px] transition-colors",
+                    isActive
+                      ? "font-semibold text-[#FF6B35]"
+                      : "font-medium text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="home-nav-active-dot"
+                      transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                      className="h-1.5 w-1.5 rounded-full bg-[#FF6B35]"
+                    />
+                  )}
+                  {t(item.labelKey)}
+                </Link000>
+              );
+            })}
+          </nav>
 
-            <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeNav === item.id;
-                return (
-                  <Link000
-                    key={item.id}
-                    href={item.href}
-                    className={cn(
-                      "flex items-center gap-1.5 text-[14px] transition-colors",
-                      isActive
-                        ? "font-semibold text-[#FF6B35]"
-                        : "font-medium text-muted-foreground hover:text-foreground"
-                    )}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="home-nav-active-dot"
-                        transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                        className="h-1.5 w-1.5 rounded-full bg-[#FF6B35]"
-                      />
-                    )}
-                    {t(item.labelKey)}
-                  </Link000>
-                );
-              })}
-            </nav>
-
-            <div className="flex items-center gap-2.5">
-              <ThemeToggle />
-              <LanguageSwitcher />
+          <div className="flex items-center gap-2.5">
+            <NavbarSchoolSearch />
+            <ThemeToggle />
+            <LanguageSwitcher />
+            <MagneticWrap strength={0.18}>
               <Link
                 href="/login"
-                className="inline-flex h-10 items-center justify-center rounded-full bg-[#121518] px-6 text-[13px] font-semibold text-white transition-transform hover:bg-[#1f2429] active:scale-[0.98] dark:bg-primary dark:text-primary-foreground"
+                className="inline-flex h-10 items-center justify-center rounded-full bg-[#121518] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#1f2429] dark:bg-primary dark:text-primary-foreground"
               >
                 {t("signIn")}
               </Link>
-            </div>
+            </MagneticWrap>
           </div>
-        </header>
+        </div>
+      </header>
+      <CurtainRevealStage siteName={siteName} />
 
-        <main className="flex-1">
+      <SmoothScroll>
+        <div
+          ref={containerRef}
+          className="relative z-10 flex min-h-screen flex-col transition-colors"
+        >
+        <main className="relative z-10 flex-1 bg-background pt-[72px]">
           {/* HERO SECTION */}
           <section id="home" className="gsap-hero relative overflow-hidden bg-gradient-to-b from-[#FFF3EC] via-[#FFF6F1] to-background dark:from-[#161c1b] dark:via-[#121716] dark:to-background">
             <span
@@ -344,10 +427,12 @@ export function LandingContent({ siteName }: { siteName: string }) {
               <div className="relative flex items-end justify-center lg:col-span-6 lg:justify-end">
                 <div
                   aria-hidden="true"
+                  data-speed="0.92"
                   className="gsap-shape-emerald pointer-events-none absolute right-2 top-[16%] h-[230px] w-[260px] -rotate-6 rounded-[32px] bg-[#16B88D] shadow-[0_24px_48px_-18px_rgba(22,184,141,0.42)] sm:h-[260px] sm:w-[300px]"
                 />
                 <div
                   aria-hidden="true"
+                  data-speed="1.08"
                   className="gsap-shape-coral pointer-events-none absolute bottom-10 left-4 h-[170px] w-[230px] rotate-6 rounded-[28px] bg-[#FF6B35] shadow-[0_24px_48px_-18px_rgba(255,107,53,0.42)] sm:left-8"
                 />
 
@@ -382,11 +467,9 @@ export function LandingContent({ siteName }: { siteName: string }) {
               </span>
 
               <h2 className="mx-auto mt-6 max-w-3xl text-[24px] font-semibold leading-[1.45] tracking-[-0.02em] text-foreground sm:text-[32px]">
-                {t("aboutStatement1")}{" "}
-                <span className="font-medium text-muted-foreground">{t("aboutStatement2")}</span>{" "}
-                {t("aboutStatement3")}{" "}
-                <span className="font-medium text-muted-foreground">{t("aboutStatement4")}</span>{" "}
-                {t("aboutStatement5")}
+                <ScrollScrubText
+                  text={`${t("aboutStatement1")} ${t("aboutStatement2")} ${t("aboutStatement3")} ${t("aboutStatement4")} ${t("aboutStatement5")}`}
+                />
               </h2>
 
               <div className="gsap-stats-row mt-14 grid grid-cols-1 gap-8 border-t border-border pt-10 sm:grid-cols-3">
@@ -413,6 +496,190 @@ export function LandingContent({ siteName }: { siteName: string }) {
                   <span className="max-w-[155px] text-[12px] leading-snug text-muted-foreground">
                     {t("stat3Label")}
                   </span>
+                </div>
+              </div>
+
+              {/* Purpose, Multi-School Isolation & Growth */}
+              <div className="mt-14 grid grid-cols-1 gap-5 text-left md:grid-cols-3">
+                {PURPOSE_CARDS.map((card, idx) => {
+                  const Icon = card.icon;
+                  const isEmerald = card.tone === "emerald";
+                  return (
+                    <motion.article
+                      key={card.titleKey}
+                      initial={{ opacity: 0, y: 18 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: "some" }}
+                      transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE }}
+                      className="group relative overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-[0_10px_30px_-20px_rgba(18,21,24,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_18px_40px_-22px_rgba(18,21,24,0.18)]"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100",
+                          isEmerald ? "bg-[#16B88D]" : "bg-[#FF6B35]"
+                        )}
+                      />
+                      <span
+                        className={cn(
+                          "flex h-11 w-11 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110",
+                          isEmerald
+                            ? "bg-[#E6F8F3] text-[#16B88D] dark:bg-[#16B88D]/15"
+                            : "bg-[#FFF0E9] text-[#FF6B35] dark:bg-[#FF6B35]/15"
+                        )}
+                      >
+                        <Icon className="h-5 w-5" strokeWidth={1.85} />
+                      </span>
+                      <h3 className="mt-5 text-[17px] font-bold tracking-tight text-foreground">
+                        {t(card.titleKey)}
+                      </h3>
+                      <p className="mt-2.5 text-[13.5px] leading-[1.68] text-muted-foreground">
+                        {t(card.descKey)}
+                      </p>
+                    </motion.article>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* PLATFORM ROADMAP & ROLE BENEFITS */}
+          <section id="benefits" className="border-b border-border bg-[#FFF3EC]/45 dark:bg-[#131817]">
+            <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 lg:py-24">
+              {/* Platform Roadmap */}
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.45, ease: EASE }}
+                className="text-center"
+              >
+                <span className="inline-block -rotate-1 rounded-full bg-[#16B88D] px-4 py-1 text-[12px] font-semibold text-white shadow-sm">
+                  {t("roadmapBadge")}
+                </span>
+                <h2 className="mt-4 text-[30px] font-extrabold tracking-[-0.025em] text-foreground sm:text-[38px]">
+                  {t("roadmapTitle")}
+                </h2>
+                <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-[1.7] text-muted-foreground">
+                  {t("roadmapSubtitle")}
+                </p>
+              </motion.div>
+
+              <div className="relative mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+                <div className="pointer-events-none absolute left-[16%] right-[16%] top-9 hidden text-border md:block">
+                  <ScrollDrawRail />
+                </div>
+                {ROADMAP_STAGES.map((stage, idx) => (
+                  <motion.div
+                    key={stage.code}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: "some" }}
+                    transition={{ duration: 0.45, delay: idx * 0.1, ease: EASE }}
+                    className={cn(
+                      "group relative rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1",
+                      stage.active
+                        ? "border-[#16B88D]/55 bg-card shadow-[0_16px_38px_-22px_rgba(22,184,141,0.42)]"
+                        : "border-border bg-card/80 hover:border-border hover:bg-card hover:shadow-[0_14px_30px_-22px_rgba(18,21,24,0.16)]"
+                    )}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <span
+                        className={cn(
+                          "inline-flex h-10 w-10 items-center justify-center rounded-2xl font-mono text-[13px] font-bold transition-transform duration-300 group-hover:scale-105",
+                          stage.active
+                            ? "bg-[#16B88D] text-white shadow-sm"
+                            : "bg-muted text-muted-foreground"
+                        )}
+                      >
+                        {stage.code}
+                      </span>
+                      <span
+                        className={cn(
+                          "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold",
+                          stage.active
+                            ? "bg-[#E6F8F3] text-[#0F8D6C] dark:bg-[#16B88D]/20 dark:text-[#30E3CA]"
+                            : "bg-[#FFF0E9] text-[#D95322] dark:bg-[#FF6B35]/15 dark:text-[#FF8A5C]"
+                        )}
+                      >
+                        {stage.active && (
+                          <span className="relative flex h-2 w-2">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#16B88D] opacity-75" />
+                            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#16B88D]" />
+                          </span>
+                        )}
+                        {t(stage.statusKey)}
+                      </span>
+                    </div>
+                    <h3 className="mt-5 text-[18px] font-bold tracking-tight text-foreground">
+                      {t(stage.titleKey)}
+                    </h3>
+                    <p className="mt-2 text-[13.5px] leading-[1.68] text-muted-foreground">
+                      {t(stage.descKey)}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Key Advantages / Role Benefits */}
+              <div className="mt-20">
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ duration: 0.45, ease: EASE }}
+                  className="max-w-2xl"
+                >
+                  <span className="inline-block rotate-1 rounded-full bg-[#FF6B35] px-4 py-1 text-[12px] font-semibold text-white shadow-sm">
+                    {t("benefitsBadge")}
+                  </span>
+                  <h2 className="mt-4 text-[30px] font-extrabold tracking-[-0.025em] text-foreground sm:text-[38px]">
+                    {t("benefitsTitle")}
+                  </h2>
+                  <p className="mt-3 text-[15px] leading-[1.7] text-muted-foreground">
+                    {t("benefitsSubtitle")}
+                  </p>
+                </motion.div>
+
+                <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                  {ROLE_BENEFITS.map((item, idx) => {
+                    const Icon = item.icon;
+                    const isEmerald = item.tone === "emerald";
+                    return (
+                      <motion.article
+                        key={item.titleKey}
+                        initial={{ opacity: 0, y: 18 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: "some" }}
+                        transition={{ duration: 0.42, delay: idx * 0.07, ease: EASE }}
+                        className="group relative overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-[0_8px_24px_-18px_rgba(18,21,24,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_18px_36px_-22px_rgba(18,21,24,0.18)]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100",
+                            isEmerald ? "bg-[#16B88D]" : "bg-[#FF6B35]"
+                          )}
+                        />
+                        <span
+                          className={cn(
+                            "flex h-11 w-11 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110",
+                            isEmerald
+                              ? "bg-[#E6F8F3] text-[#16B88D] dark:bg-[#16B88D]/15"
+                              : "bg-[#FFF0E9] text-[#FF6B35] dark:bg-[#FF6B35]/15"
+                          )}
+                        >
+                          <Icon className="h-5 w-5" strokeWidth={1.85} />
+                        </span>
+                        <h3 className="mt-5 text-[16px] font-bold tracking-tight text-foreground">
+                          {t(item.titleKey)}
+                        </h3>
+                        <p className="mt-2 text-[13.5px] leading-[1.68] text-muted-foreground">
+                          {t(item.descKey)}
+                        </p>
+                      </motion.article>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -551,23 +818,27 @@ export function LandingContent({ siteName }: { siteName: string }) {
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
                 {SECURITY_PILLARS.map((item, idx) => (
-                  <div
+                  <motion.div
                     key={item.labelKey}
-                    className="rounded-2xl border border-border bg-card p-6 shadow-[0_8px_24px_-18px_rgba(18,21,24,0.12)]"
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: "some" }}
+                    transition={{ duration: 0.42, delay: idx * 0.08, ease: EASE }}
+                    className="group rounded-2xl border border-border bg-card p-6 shadow-[0_8px_24px_-18px_rgba(18,21,24,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-[0_16px_34px_-20px_rgba(18,21,24,0.18)]"
                   >
                     <span
                       className={cn(
-                        "inline-block h-2 w-8 rounded-full",
+                        "inline-block h-1.5 w-8 rounded-full transition-all duration-300 group-hover:w-12",
                         idx % 2 === 0 ? "bg-[#16B88D]" : "bg-[#FF6B35]"
                       )}
                     />
                     <h3 className="mt-4 text-[15px] font-bold text-foreground">
                       {t(item.labelKey)}
                     </h3>
-                    <p className="mt-2 text-[13px] leading-[1.6] text-muted-foreground">
+                    <p className="mt-2 text-[13px] leading-[1.65] text-muted-foreground">
                       {t(item.descKey)}
                     </p>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </div>
@@ -587,15 +858,22 @@ export function LandingContent({ siteName }: { siteName: string }) {
               </h2>
             </div>
 
-            <div className="gsap-steps-grid mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-              {ONBOARDING_STEPS.map((item) => (
-                <div
+            <div className="gsap-steps-grid relative mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+              <div className="pointer-events-none absolute left-[16%] right-[16%] top-12 hidden text-border md:block">
+                <ScrollDrawRail />
+              </div>
+              {ONBOARDING_STEPS.map((item, idx) => (
+                <motion.div
                   key={item.step}
-                  className="gsap-step rounded-3xl border border-border bg-card p-7"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: "some" }}
+                  transition={{ duration: 0.45, delay: idx * 0.1, ease: EASE }}
+                  className="gsap-step group relative rounded-3xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_18px_36px_-22px_rgba(18,21,24,0.18)]"
                 >
                   <span
                     className={cn(
-                      "inline-flex h-11 w-11 items-center justify-center rounded-2xl font-mono text-[14px] font-bold",
+                      "inline-flex h-11 w-11 items-center justify-center rounded-2xl font-mono text-[14px] font-bold shadow-sm transition-transform duration-300 group-hover:scale-110",
                       item.accent
                     )}
                   >
@@ -604,24 +882,34 @@ export function LandingContent({ siteName }: { siteName: string }) {
                   <h3 className="mt-5 text-[18px] font-bold text-foreground">
                     {t(item.titleKey)}
                   </h3>
-                  <p className="mt-2.5 text-[14px] leading-[1.65] text-muted-foreground">
+                  <p className="mt-2.5 text-[14px] leading-[1.68] text-muted-foreground">
                     {t(item.descKey)}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </section>
 
           {/* DARK CHARCOAL CTA BANNER */}
           <section className="mx-auto w-full max-w-[1280px] px-5 pb-20 sm:px-8 lg:pb-24">
-            <div className="relative overflow-hidden rounded-[32px] bg-[#121518] px-7 py-12 text-white sm:px-12 md:flex md:items-center md:justify-between md:gap-8">
-              <div
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.5, ease: EASE }}
+              className="relative overflow-hidden rounded-[32px] bg-[#121518] px-7 py-12 text-white shadow-[0_24px_60px_-28px_rgba(18,21,24,0.45)] sm:px-12 md:flex md:items-center md:justify-between md:gap-8"
+            >
+              <motion.div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -top-16 h-60 w-60 rounded-full bg-[#16B88D]/25 blur-3xl"
+                animate={{ scale: [1, 1.08, 1], opacity: [0.25, 0.35, 0.25] }}
+                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+                className="pointer-events-none absolute -right-12 -top-16 h-60 w-60 rounded-full bg-[#16B88D]/30 blur-3xl"
               />
-              <div
+              <motion.div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-16 left-10 h-52 w-52 rounded-full bg-[#FF6B35]/20 blur-3xl"
+                animate={{ scale: [1, 1.1, 1], opacity: [0.2, 0.3, 0.2] }}
+                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                className="pointer-events-none absolute -bottom-16 left-10 h-52 w-52 rounded-full bg-[#FF6B35]/25 blur-3xl"
               />
 
               <div className="relative z-10 max-w-xl">
@@ -634,104 +922,24 @@ export function LandingContent({ siteName }: { siteName: string }) {
               </div>
 
               <div className="relative z-10 mt-6 flex shrink-0 flex-wrap gap-3 md:mt-0">
-                <Link
-                  href="/login"
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-[#16B88D] px-7 text-[14px] font-semibold text-white transition-colors hover:bg-[#12a17b]"
-                >
-                  <span>{t("signInNow")}</span>
-                  <ArrowRight className="h-4 w-4" strokeWidth={2} />
-                </Link>
+                <MagneticWrap strength={0.28}>
+                  <Link
+                    href="/login"
+                    className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#16B88D] px-7 text-[14px] font-semibold text-white transition-colors hover:bg-[#12a17b]"
+                  >
+                    <span>{t("signInNow")}</span>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={2} />
+                  </Link>
+                </MagneticWrap>
               </div>
-            </div>
+            </motion.div>
           </section>
         </main>
 
-        {/* PROFESSIONAL FOOTER */}
-        <footer className="border-t border-border bg-[#FFF8F4] dark:bg-[#0c100f]">
-          <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
-            <div className="lg:col-span-2">
-              <Link href="/" className="inline-flex items-center">
-                <BrandWordmark siteName={siteName} />
-              </Link>
-              <p className="mt-3 max-w-sm text-[13px] leading-[1.65] text-muted-foreground">
-                {t("footerDesc")}
-              </p>
-            </div>
-
-            <div>
-              <div className="text-[13px] font-bold text-foreground">{t("footerPlatform")}</div>
-              <ul className="mt-3 space-y-2.5 text-[13px] text-muted-foreground">
-                <li>
-                  <Link000 href="#about" className="w-fit hover:text-foreground">
-                    {t("about")}
-                  </Link000>
-                </li>
-                <li>
-                  <Link000 href="#features" className="w-fit hover:text-foreground">
-                    {t("features")}
-                  </Link000>
-                </li>
-                <li>
-                  <Link000 href="#security" className="w-fit hover:text-foreground">
-                    {t("security")}
-                  </Link000>
-                </li>
-                <li>
-                  <Link000 href="#how-it-works" className="w-fit hover:text-foreground">
-                    {t("howItWorks")}
-                  </Link000>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <div className="text-[13px] font-bold text-foreground">{t("footerLegal")}</div>
-              <ul className="mt-3 space-y-2.5 text-[13px] text-muted-foreground">
-                <li>
-                  <Link000 href="/login" className="w-fit hover:text-foreground">
-                    {t("signIn")}
-                  </Link000>
-                </li>
-                <li>
-                  <Link000 href="/privacy" className="w-fit hover:text-foreground">
-                    {t("privacyPolicy")}
-                  </Link000>
-                </li>
-                <li>
-                  <Link000 href="/terms" className="w-fit hover:text-foreground">
-                    {t("termsOfService")}
-                  </Link000>
-                </li>
-                <li className="font-mono text-[12px] text-muted-foreground">
-                  Asia/Dhaka · BDT
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-t border-border">
-            <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-3 px-5 py-4 text-[12px] text-muted-foreground sm:px-8">
-              <span>
-                © {new Date().getFullYear()} {siteName}. {t("rightsReserved")}
-              </span>
-
-              <div className="flex items-center gap-2">
-                <span>{t("developedBy")}</span>
-                <Link001
-                  href="https://oficialasif.vercel.app"
-                  className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:text-[#FF6B35]"
-                >
-                  <BriefcaseBusiness
-                    className="h-3.5 w-3.5 text-[#FF6B35]"
-                    strokeWidth={2}
-                  />
-                  <span>Asif Mahmud</span>
-                </Link001>
-              </div>
-            </div>
-          </div>
-        </footer>
+        {/* UNIQUE CURTAIN-REVEAL FOOTER WITH GIANT GSAP WORDMARK */}
+        <CurtainFooter siteName={siteName} includeRevealStage={false} />
       </div>
     </SmoothScroll>
+    </>
   );
 }

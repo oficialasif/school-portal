@@ -81,6 +81,43 @@ enum LeaveStatus {
   REJECTED
 }
 
+enum InstitutionType {
+  SCHOOL
+  COLLEGE
+  SCHOOL_AND_COLLEGE
+}
+
+enum EducationLevel {
+  PRIMARY
+  SECONDARY
+  HIGHER_SECONDARY
+}
+
+enum AdmissionStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  SHORTLISTED
+  APPROVED
+  REJECTED
+  ENROLLED
+}
+
+enum PaymentIntentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+enum DocumentType {
+  RECEIPT
+  TRANSCRIPT
+  ADMIT_CARD
+  ID_CARD
+  TRANSFER_CERTIFICATE
+  TESTIMONIAL
+}
+
 // ============================================================================
 // PLATFORM / WEBSITE ADMIN CONFIG (NO SCHOOL PII)
 // ============================================================================
@@ -111,53 +148,101 @@ model SiteConfig {
 // ============================================================================
 
 model School {
-  id              String   @id @default(uuid()) @db.Uuid
-  code            String   @unique @map("code")
-  slug            String   @unique @map("slug")
-  eiin            String?  @map("eiin")
-  name            String
-  nameBn          String?  @map("name_bn")
-  location        String?  @map("location")
-  address         String?
-  phone           String?
-  email           String?
-  logoUrl         String?  @map("logo_url")
-  timezone        String   @default("Asia/Dhaka")
-  currency        String   @default("BDT")
-  defaultLanguage String   @default("en") @map("default_language")
-  isActive        Boolean  @default(true) @map("is_active")
-  createdAt       DateTime @default(now()) @map("created_at")
-  updatedAt       DateTime @updatedAt @map("updated_at")
+  id               String           @id @default(uuid()) @db.Uuid
+  code             String           @unique @map("code")
+  slug             String           @unique @map("slug")
+  eiin             String?          @map("eiin")
+  name             String
+  nameBn           String?          @map("name_bn")
+  institutionType  InstitutionType  @default(SCHOOL) @map("institution_type")
+  levels           EducationLevel[] @default([SECONDARY])
+  division         String?
+  district         String?
+  upazila          String?
+  location         String?          @map("location")
+  address          String?
+  phone            String?
+  email            String?
+  website          String?
+  establishedYear  Int?             @map("established_year")
+  about            String?
+  aboutBn          String?          @map("about_bn")
+  principalName    String?          @map("principal_name")
+  principalMessage String?          @map("principal_message")
+  logoUrl          String?          @map("logo_url")
+  timezone         String           @default("Asia/Dhaka")
+  currency         String           @default("BDT")
+  defaultLanguage  String           @default("en") @map("default_language")
+  isActive         Boolean          @default(true) @map("is_active")
+  isPublicListed   Boolean          @default(true) @map("is_public_listed")
+  isVerified       Boolean          @default(false) @map("is_verified")
+  verifiedAt       DateTime?        @map("verified_at")
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
 
-  users              User[]
-  academicSessions   AcademicSession[]
-  classes            SchoolClass[]
-  sections           Section[]
-  subjects           Subject[]
-  staffProfiles      StaffProfile[]
-  teacherAssignments TeacherAssignment[]
-  students           Student[]
-  guardians          Guardian[]
-  guardianLinks      GuardianStudent[]
-  enrollments        Enrollment[]
-  attendanceSessions AttendanceSession[]
-  attendanceRecords  AttendanceRecord[]
-  exams              Exam[]
-  marks              Mark[]
-  feeCategories      FeeCategory[]
-  invoices           Invoice[]
-  payments           Payment[]
-  notices            Notice[]
-  timetables         TimetableEntry[]
-  homeworks          Homework[]
+  users               User[]
+  academicSessions    AcademicSession[]
+  classes             SchoolClass[]
+  sections            Section[]
+  subjects            Subject[]
+  staffProfiles       StaffProfile[]
+  teacherAssignments  TeacherAssignment[]
+  students            Student[]
+  guardians           Guardian[]
+  guardianLinks       GuardianStudent[]
+  enrollments         Enrollment[]
+  attendanceSessions  AttendanceSession[]
+  attendanceRecords   AttendanceRecord[]
+  exams               Exam[]
+  marks               Mark[]
+  feeCategories       FeeCategory[]
+  invoices            Invoice[]
+  payments            Payment[]
+  notices             Notice[]
+  timetables          TimetableEntry[]
+  homeworks           Homework[]
   homeworkSubmissions HomeworkSubmission[]
-  leaveRequests      LeaveRequest[]
-  notifications      Notification[]
-  auditLogs          AuditLog[]
+  leaveRequests       LeaveRequest[]
+  notifications       Notification[]
+  auditLogs              AuditLog[]
+  historicalResults      HistoricalResultSummary[]
+  admissionCycles        AdmissionCycle[]
+  admissionApplications  AdmissionApplication[]
+  academicGroups         AcademicGroup[]
+  paymentIntents         PaymentIntent[]
+  verificationDocuments  VerificationDocument[]
 
   @@index([eiin])
   @@index([location])
+  @@index([isActive, isPublicListed])
+  @@index([district, upazila])
+  @@index([institutionType])
   @@map("schools")
+}
+
+// ============================================================================
+// PUBLIC DIRECTORY — HISTORICAL RESULT SUMMARIES (AGGREGATE NON-PII ONLY)
+// ============================================================================
+
+model HistoricalResultSummary {
+  id            String   @id @default(uuid()) @db.Uuid
+  schoolId      String   @map("school_id") @db.Uuid
+  year          Int
+  examLabel     String   @map("exam_label")
+  className     String   @default("") @map("class_name")
+  appearedCount Int      @map("appeared_count")
+  passedCount   Int      @map("passed_count")
+  topGradeCount Int?     @map("top_grade_count")
+  averageGpa    Float?   @map("average_gpa")
+  isPublic      Boolean  @default(true) @map("is_public")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@unique([schoolId, year, examLabel, className])
+  @@index([schoolId, year])
+  @@map("historical_result_summaries")
 }
 
 // ============================================================================
@@ -261,21 +346,41 @@ model AcademicSession {
   invoices           Invoice[]
   timetables         TimetableEntry[]
   homeworks          Homework[]
+  admissionCycles    AdmissionCycle[]
 
   @@unique([schoolId, name])
   @@index([schoolId, isActive])
   @@map("academic_sessions")
 }
 
-model SchoolClass {
+model AcademicGroup {
   id        String   @id @default(uuid()) @db.Uuid
   schoolId  String   @map("school_id") @db.Uuid
+  code      String
   name      String
   nameBn    String?  @map("name_bn")
-  sortOrder Int      @default(0) @map("sort_order")
   isActive  Boolean  @default(true) @map("is_active")
   createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+
+  school      School       @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  subjects    Subject[]
+  enrollments Enrollment[]
+
+  @@unique([schoolId, code])
+  @@index([schoolId, isActive])
+  @@map("academic_groups")
+}
+
+model SchoolClass {
+  id        String         @id @default(uuid()) @db.Uuid
+  schoolId  String         @map("school_id") @db.Uuid
+  name      String
+  nameBn    String?        @map("name_bn")
+  level     EducationLevel @default(SECONDARY)
+  sortOrder Int            @default(0) @map("sort_order")
+  isActive  Boolean        @default(true) @map("is_active")
+  createdAt DateTime       @default(now()) @map("created_at")
+  updatedAt DateTime       @updatedAt @map("updated_at")
 
   school             School              @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   sections           Section[]
@@ -286,6 +391,7 @@ model SchoolClass {
   exams              Exam[]
   timetables         TimetableEntry[]
   homeworks          Homework[]
+  admissionCycles    AdmissionCycle[]
 
   @@unique([schoolId, name])
   @@index([schoolId, sortOrder])
@@ -316,19 +422,22 @@ model Section {
 }
 
 model Subject {
-  id        String   @id @default(uuid()) @db.Uuid
-  schoolId  String   @map("school_id") @db.Uuid
-  classId   String   @map("class_id") @db.Uuid
-  code      String
-  name      String
-  nameBn    String?  @map("name_bn")
-  maxMarks  Int      @default(100) @map("max_marks")
-  isActive  Boolean  @default(true) @map("is_active")
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  id         String   @id @default(uuid()) @db.Uuid
+  schoolId   String   @map("school_id") @db.Uuid
+  classId    String   @map("class_id") @db.Uuid
+  groupId    String?  @map("group_id") @db.Uuid
+  code       String
+  name       String
+  nameBn     String?  @map("name_bn")
+  maxMarks   Int      @default(100) @map("max_marks")
+  isOptional Boolean  @default(false) @map("is_optional")
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
 
   school             School              @relation(fields: [schoolId], references: [id], onDelete: Cascade)
   schoolClass        SchoolClass         @relation(fields: [classId], references: [id], onDelete: Cascade)
+  group              AcademicGroup?      @relation(fields: [groupId], references: [id], onDelete: SetNull)
   teacherAssignments TeacherAssignment[]
   marks              Mark[]
   timetables         TimetableEntry[]
@@ -462,6 +571,7 @@ model Enrollment {
   sessionId  String   @map("session_id") @db.Uuid
   classId    String   @map("class_id") @db.Uuid
   sectionId  String   @map("section_id") @db.Uuid
+  groupId    String?  @map("group_id") @db.Uuid
   rollNumber Int      @map("roll_number")
   isActive   Boolean  @default(true) @map("is_active")
   enrolledAt DateTime @default(now()) @map("enrolled_at")
@@ -471,6 +581,7 @@ model Enrollment {
   session           AcademicSession    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
   schoolClass       SchoolClass        @relation(fields: [classId], references: [id], onDelete: Cascade)
   section           Section            @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  group             AcademicGroup?     @relation(fields: [groupId], references: [id], onDelete: SetNull)
   attendanceRecords AttendanceRecord[]
   marks             Mark[]
 
@@ -780,6 +891,114 @@ model LeaveRequest {
 
   @@index([schoolId, status])
   @@map("leave_requests")
+}
+
+// ============================================================================
+// ONLINE ADMISSIONS (CYCLE + APPLICATION WORKFLOW)
+// ============================================================================
+
+model AdmissionCycle {
+  id           String   @id @default(uuid()) @db.Uuid
+  schoolId     String   @map("school_id") @db.Uuid
+  sessionId    String   @map("session_id") @db.Uuid
+  classId      String   @map("class_id") @db.Uuid
+  title        String
+  seatLimit    Int      @map("seat_limit")
+  feePaisa     Int      @default(0) @map("fee_paisa")
+  opensAt      DateTime @map("opens_at")
+  closesAt     DateTime @map("closes_at")
+  requirements String?
+  isPublished  Boolean  @default(false) @map("is_published")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  school       School                 @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  session      AcademicSession        @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  schoolClass  SchoolClass            @relation(fields: [classId], references: [id], onDelete: Cascade)
+  applications AdmissionApplication[]
+
+  @@index([schoolId, isPublished, closesAt])
+  @@map("admission_cycles")
+}
+
+model AdmissionApplication {
+  id                String          @id @default(uuid()) @db.Uuid
+  schoolId          String          @map("school_id") @db.Uuid
+  cycleId           String          @map("cycle_id") @db.Uuid
+  trackingCode      String          @unique @map("tracking_code")
+  studentName       String          @map("student_name")
+  studentNameBn     String?         @map("student_name_bn")
+  dateOfBirth       DateTime?       @map("date_of_birth") @db.Date
+  gender            String?
+  previousSchool    String?         @map("previous_school")
+  previousResult    String?         @map("previous_result")
+  guardianName      String          @map("guardian_name")
+  guardianPhone     String          @map("guardian_phone")
+  guardianEmail     String?         @map("guardian_email")
+  photoUrl          String?         @map("photo_url")
+  documentUrl       String?         @map("document_url")
+  status            AdmissionStatus @default(SUBMITTED)
+  reviewNote        String?         @map("review_note")
+  reviewedById      String?         @map("reviewed_by_id") @db.Uuid
+  reviewedAt        DateTime?       @map("reviewed_at")
+  feePaid           Boolean         @default(false) @map("fee_paid")
+  enrolledStudentId String?         @map("enrolled_student_id") @db.Uuid
+  createdAt         DateTime        @default(now()) @map("created_at")
+  updatedAt         DateTime        @updatedAt @map("updated_at")
+
+  school School         @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  cycle  AdmissionCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId, cycleId, status])
+  @@index([guardianPhone])
+  @@map("admission_applications")
+}
+
+// ============================================================================
+// ONLINE PAYMENT INTENTS (GATEWAY-AGNOSTIC, INTEGER PAISA)
+// ============================================================================
+
+model PaymentIntent {
+  id                     String              @id @default(uuid()) @db.Uuid
+  schoolId               String              @map("school_id") @db.Uuid
+  invoiceId              String?             @map("invoice_id") @db.Uuid
+  admissionApplicationId String?             @map("admission_application_id") @db.Uuid
+  provider               String
+  gatewayRef             String              @unique @map("gateway_ref")
+  amountPaisa            Int                 @map("amount_paisa")
+  status                 PaymentIntentStatus @default(PENDING)
+  verifiedAt             DateTime?           @map("verified_at")
+  createdAt              DateTime            @default(now()) @map("created_at")
+  updatedAt              DateTime            @updatedAt @map("updated_at")
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId, status])
+  @@index([invoiceId])
+  @@index([admissionApplicationId])
+  @@map("payment_intents")
+}
+
+// ============================================================================
+// QR-VERIFIED OFFICIAL DOCUMENTS (ZERO PII ON PUBLIC VERIFICATION)
+// ============================================================================
+
+model VerificationDocument {
+  id              String       @id @default(uuid()) @db.Uuid
+  schoolId        String       @map("school_id") @db.Uuid
+  code            String       @unique
+  type            DocumentType
+  title           String
+  referenceNumber String?      @map("reference_number")
+  issuedAt        DateTime     @default(now()) @map("issued_at")
+  isRevoked       Boolean      @default(false) @map("is_revoked")
+  metadata        Json?
+  createdAt       DateTime     @default(now()) @map("created_at")
+
+  school School @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId, type])
+  @@map("verification_documents")
 }
 
 // ============================================================================

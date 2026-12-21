@@ -214,6 +214,7 @@ export type AcademicSessionWhereInput = {
   invoices?: Prisma.InvoiceListRelationFilter
   timetables?: Prisma.TimetableEntryListRelationFilter
   homeworks?: Prisma.HomeworkListRelationFilter
+  admissionCycles?: Prisma.AdmissionCycleListRelationFilter
 }
 
 export type AcademicSessionOrderByWithRelationInput = {
@@ -233,6 +234,7 @@ export type AcademicSessionOrderByWithRelationInput = {
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   timetables?: Prisma.TimetableEntryOrderByRelationAggregateInput
   homeworks?: Prisma.HomeworkOrderByRelationAggregateInput
+  admissionCycles?: Prisma.AdmissionCycleOrderByRelationAggregateInput
 }
 
 export type AcademicSessionWhereUniqueInput = Prisma.AtLeast<{
@@ -256,6 +258,7 @@ export type AcademicSessionWhereUniqueInput = Prisma.AtLeast<{
   invoices?: Prisma.InvoiceListRelationFilter
   timetables?: Prisma.TimetableEntryListRelationFilter
   homeworks?: Prisma.HomeworkListRelationFilter
+  admissionCycles?: Prisma.AdmissionCycleListRelationFilter
 }, "id" | "schoolId_name">
 
 export type AcademicSessionOrderByWithAggregationInput = {
@@ -302,6 +305,7 @@ export type AcademicSessionCreateInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionUncheckedCreateInput = {
@@ -320,6 +324,7 @@ export type AcademicSessionUncheckedCreateInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionUpdateInput = {
@@ -338,6 +343,7 @@ export type AcademicSessionUpdateInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateInput = {
@@ -356,6 +362,7 @@ export type AcademicSessionUncheckedUpdateInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionCreateManyInput = {
@@ -583,6 +590,20 @@ export type AcademicSessionUpdateOneRequiredWithoutHomeworksNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicSessionUpdateToOneWithWhereWithoutHomeworksInput, Prisma.AcademicSessionUpdateWithoutHomeworksInput>, Prisma.AcademicSessionUncheckedUpdateWithoutHomeworksInput>
 }
 
+export type AcademicSessionCreateNestedOneWithoutAdmissionCyclesInput = {
+  create?: Prisma.XOR<Prisma.AcademicSessionCreateWithoutAdmissionCyclesInput, Prisma.AcademicSessionUncheckedCreateWithoutAdmissionCyclesInput>
+  connectOrCreate?: Prisma.AcademicSessionCreateOrConnectWithoutAdmissionCyclesInput
+  connect?: Prisma.AcademicSessionWhereUniqueInput
+}
+
+export type AcademicSessionUpdateOneRequiredWithoutAdmissionCyclesNestedInput = {
+  create?: Prisma.XOR<Prisma.AcademicSessionCreateWithoutAdmissionCyclesInput, Prisma.AcademicSessionUncheckedCreateWithoutAdmissionCyclesInput>
+  connectOrCreate?: Prisma.AcademicSessionCreateOrConnectWithoutAdmissionCyclesInput
+  upsert?: Prisma.AcademicSessionUpsertWithoutAdmissionCyclesInput
+  connect?: Prisma.AcademicSessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AcademicSessionUpdateToOneWithWhereWithoutAdmissionCyclesInput, Prisma.AcademicSessionUpdateWithoutAdmissionCyclesInput>, Prisma.AcademicSessionUncheckedUpdateWithoutAdmissionCyclesInput>
+}
+
 export type AcademicSessionCreateWithoutSchoolInput = {
   id?: string
   name: string
@@ -598,6 +619,7 @@ export type AcademicSessionCreateWithoutSchoolInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutSchoolInput = {
@@ -615,6 +637,7 @@ export type AcademicSessionUncheckedCreateWithoutSchoolInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutSchoolInput = {
@@ -672,6 +695,7 @@ export type AcademicSessionCreateWithoutTeacherAssignmentsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutTeacherAssignmentsInput = {
@@ -689,6 +713,7 @@ export type AcademicSessionUncheckedCreateWithoutTeacherAssignmentsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutTeacherAssignmentsInput = {
@@ -722,6 +747,7 @@ export type AcademicSessionUpdateWithoutTeacherAssignmentsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutTeacherAssignmentsInput = {
@@ -739,6 +765,7 @@ export type AcademicSessionUncheckedUpdateWithoutTeacherAssignmentsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutEnrollmentsInput = {
@@ -756,6 +783,7 @@ export type AcademicSessionCreateWithoutEnrollmentsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutEnrollmentsInput = {
@@ -773,6 +801,7 @@ export type AcademicSessionUncheckedCreateWithoutEnrollmentsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutEnrollmentsInput = {
@@ -806,6 +835,7 @@ export type AcademicSessionUpdateWithoutEnrollmentsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutEnrollmentsInput = {
@@ -823,6 +853,7 @@ export type AcademicSessionUncheckedUpdateWithoutEnrollmentsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutAttendanceSessionsInput = {
@@ -840,6 +871,7 @@ export type AcademicSessionCreateWithoutAttendanceSessionsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutAttendanceSessionsInput = {
@@ -857,6 +889,7 @@ export type AcademicSessionUncheckedCreateWithoutAttendanceSessionsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutAttendanceSessionsInput = {
@@ -890,6 +923,7 @@ export type AcademicSessionUpdateWithoutAttendanceSessionsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutAttendanceSessionsInput = {
@@ -907,6 +941,7 @@ export type AcademicSessionUncheckedUpdateWithoutAttendanceSessionsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutExamsInput = {
@@ -924,6 +959,7 @@ export type AcademicSessionCreateWithoutExamsInput = {
   invoices?: Prisma.InvoiceCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutExamsInput = {
@@ -941,6 +977,7 @@ export type AcademicSessionUncheckedCreateWithoutExamsInput = {
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutExamsInput = {
@@ -974,6 +1011,7 @@ export type AcademicSessionUpdateWithoutExamsInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutExamsInput = {
@@ -991,6 +1029,7 @@ export type AcademicSessionUncheckedUpdateWithoutExamsInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutInvoicesInput = {
@@ -1008,6 +1047,7 @@ export type AcademicSessionCreateWithoutInvoicesInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutInvoicesInput = {
@@ -1025,6 +1065,7 @@ export type AcademicSessionUncheckedCreateWithoutInvoicesInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutInvoicesInput = {
@@ -1058,6 +1099,7 @@ export type AcademicSessionUpdateWithoutInvoicesInput = {
   exams?: Prisma.ExamUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutInvoicesInput = {
@@ -1075,6 +1117,7 @@ export type AcademicSessionUncheckedUpdateWithoutInvoicesInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutTimetablesInput = {
@@ -1092,6 +1135,7 @@ export type AcademicSessionCreateWithoutTimetablesInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSessionInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutTimetablesInput = {
@@ -1109,6 +1153,7 @@ export type AcademicSessionUncheckedCreateWithoutTimetablesInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSessionInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSessionInput
   homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutTimetablesInput = {
@@ -1142,6 +1187,7 @@ export type AcademicSessionUpdateWithoutTimetablesInput = {
   exams?: Prisma.ExamUpdateManyWithoutSessionNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutTimetablesInput = {
@@ -1159,6 +1205,7 @@ export type AcademicSessionUncheckedUpdateWithoutTimetablesInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSessionNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionCreateWithoutHomeworksInput = {
@@ -1176,6 +1223,7 @@ export type AcademicSessionCreateWithoutHomeworksInput = {
   exams?: Prisma.ExamCreateNestedManyWithoutSessionInput
   invoices?: Prisma.InvoiceCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionUncheckedCreateWithoutHomeworksInput = {
@@ -1193,6 +1241,7 @@ export type AcademicSessionUncheckedCreateWithoutHomeworksInput = {
   exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSessionInput
   invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSessionInput
   timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSessionInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type AcademicSessionCreateOrConnectWithoutHomeworksInput = {
@@ -1226,6 +1275,7 @@ export type AcademicSessionUpdateWithoutHomeworksInput = {
   exams?: Prisma.ExamUpdateManyWithoutSessionNestedInput
   invoices?: Prisma.InvoiceUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutHomeworksInput = {
@@ -1243,6 +1293,95 @@ export type AcademicSessionUncheckedUpdateWithoutHomeworksInput = {
   exams?: Prisma.ExamUncheckedUpdateManyWithoutSessionNestedInput
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSessionNestedInput
+}
+
+export type AcademicSessionCreateWithoutAdmissionCyclesInput = {
+  id?: string
+  name: string
+  startDate: Date | string
+  endDate: Date | string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  school: Prisma.SchoolCreateNestedOneWithoutAcademicSessionsInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutSessionInput
+  teacherAssignments?: Prisma.TeacherAssignmentCreateNestedManyWithoutSessionInput
+  attendanceSessions?: Prisma.AttendanceSessionCreateNestedManyWithoutSessionInput
+  exams?: Prisma.ExamCreateNestedManyWithoutSessionInput
+  invoices?: Prisma.InvoiceCreateNestedManyWithoutSessionInput
+  timetables?: Prisma.TimetableEntryCreateNestedManyWithoutSessionInput
+  homeworks?: Prisma.HomeworkCreateNestedManyWithoutSessionInput
+}
+
+export type AcademicSessionUncheckedCreateWithoutAdmissionCyclesInput = {
+  id?: string
+  schoolId: string
+  name: string
+  startDate: Date | string
+  endDate: Date | string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutSessionInput
+  teacherAssignments?: Prisma.TeacherAssignmentUncheckedCreateNestedManyWithoutSessionInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedCreateNestedManyWithoutSessionInput
+  exams?: Prisma.ExamUncheckedCreateNestedManyWithoutSessionInput
+  invoices?: Prisma.InvoiceUncheckedCreateNestedManyWithoutSessionInput
+  timetables?: Prisma.TimetableEntryUncheckedCreateNestedManyWithoutSessionInput
+  homeworks?: Prisma.HomeworkUncheckedCreateNestedManyWithoutSessionInput
+}
+
+export type AcademicSessionCreateOrConnectWithoutAdmissionCyclesInput = {
+  where: Prisma.AcademicSessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.AcademicSessionCreateWithoutAdmissionCyclesInput, Prisma.AcademicSessionUncheckedCreateWithoutAdmissionCyclesInput>
+}
+
+export type AcademicSessionUpsertWithoutAdmissionCyclesInput = {
+  update: Prisma.XOR<Prisma.AcademicSessionUpdateWithoutAdmissionCyclesInput, Prisma.AcademicSessionUncheckedUpdateWithoutAdmissionCyclesInput>
+  create: Prisma.XOR<Prisma.AcademicSessionCreateWithoutAdmissionCyclesInput, Prisma.AcademicSessionUncheckedCreateWithoutAdmissionCyclesInput>
+  where?: Prisma.AcademicSessionWhereInput
+}
+
+export type AcademicSessionUpdateToOneWithWhereWithoutAdmissionCyclesInput = {
+  where?: Prisma.AcademicSessionWhereInput
+  data: Prisma.XOR<Prisma.AcademicSessionUpdateWithoutAdmissionCyclesInput, Prisma.AcademicSessionUncheckedUpdateWithoutAdmissionCyclesInput>
+}
+
+export type AcademicSessionUpdateWithoutAdmissionCyclesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  school?: Prisma.SchoolUpdateOneRequiredWithoutAcademicSessionsNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutSessionNestedInput
+  teacherAssignments?: Prisma.TeacherAssignmentUpdateManyWithoutSessionNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUpdateManyWithoutSessionNestedInput
+  exams?: Prisma.ExamUpdateManyWithoutSessionNestedInput
+  invoices?: Prisma.InvoiceUpdateManyWithoutSessionNestedInput
+  timetables?: Prisma.TimetableEntryUpdateManyWithoutSessionNestedInput
+  homeworks?: Prisma.HomeworkUpdateManyWithoutSessionNestedInput
+}
+
+export type AcademicSessionUncheckedUpdateWithoutAdmissionCyclesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  schoolId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutSessionNestedInput
+  teacherAssignments?: Prisma.TeacherAssignmentUncheckedUpdateManyWithoutSessionNestedInput
+  attendanceSessions?: Prisma.AttendanceSessionUncheckedUpdateManyWithoutSessionNestedInput
+  exams?: Prisma.ExamUncheckedUpdateManyWithoutSessionNestedInput
+  invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSessionNestedInput
+  timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSessionNestedInput
+  homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionCreateManySchoolInput = {
@@ -1270,6 +1409,7 @@ export type AcademicSessionUpdateWithoutSchoolInput = {
   invoices?: Prisma.InvoiceUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateWithoutSchoolInput = {
@@ -1287,6 +1427,7 @@ export type AcademicSessionUncheckedUpdateWithoutSchoolInput = {
   invoices?: Prisma.InvoiceUncheckedUpdateManyWithoutSessionNestedInput
   timetables?: Prisma.TimetableEntryUncheckedUpdateManyWithoutSessionNestedInput
   homeworks?: Prisma.HomeworkUncheckedUpdateManyWithoutSessionNestedInput
+  admissionCycles?: Prisma.AdmissionCycleUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type AcademicSessionUncheckedUpdateManyWithoutSchoolInput = {
@@ -1312,6 +1453,7 @@ export type AcademicSessionCountOutputType = {
   invoices: number
   timetables: number
   homeworks: number
+  admissionCycles: number
 }
 
 export type AcademicSessionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1322,6 +1464,7 @@ export type AcademicSessionCountOutputTypeSelect<ExtArgs extends runtime.Types.E
   invoices?: boolean | AcademicSessionCountOutputTypeCountInvoicesArgs
   timetables?: boolean | AcademicSessionCountOutputTypeCountTimetablesArgs
   homeworks?: boolean | AcademicSessionCountOutputTypeCountHomeworksArgs
+  admissionCycles?: boolean | AcademicSessionCountOutputTypeCountAdmissionCyclesArgs
 }
 
 /**
@@ -1383,6 +1526,13 @@ export type AcademicSessionCountOutputTypeCountHomeworksArgs<ExtArgs extends run
   where?: Prisma.HomeworkWhereInput
 }
 
+/**
+ * AcademicSessionCountOutputType without action
+ */
+export type AcademicSessionCountOutputTypeCountAdmissionCyclesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdmissionCycleWhereInput
+}
+
 
 export type AcademicSessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1401,6 +1551,7 @@ export type AcademicSessionSelect<ExtArgs extends runtime.Types.Extensions.Inter
   invoices?: boolean | Prisma.AcademicSession$invoicesArgs<ExtArgs>
   timetables?: boolean | Prisma.AcademicSession$timetablesArgs<ExtArgs>
   homeworks?: boolean | Prisma.AcademicSession$homeworksArgs<ExtArgs>
+  admissionCycles?: boolean | Prisma.AcademicSession$admissionCyclesArgs<ExtArgs>
   _count?: boolean | Prisma.AcademicSessionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["academicSession"]>
 
@@ -1449,6 +1600,7 @@ export type AcademicSessionInclude<ExtArgs extends runtime.Types.Extensions.Inte
   invoices?: boolean | Prisma.AcademicSession$invoicesArgs<ExtArgs>
   timetables?: boolean | Prisma.AcademicSession$timetablesArgs<ExtArgs>
   homeworks?: boolean | Prisma.AcademicSession$homeworksArgs<ExtArgs>
+  admissionCycles?: boolean | Prisma.AcademicSession$admissionCyclesArgs<ExtArgs>
   _count?: boolean | Prisma.AcademicSessionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AcademicSessionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1469,6 +1621,7 @@ export type $AcademicSessionPayload<ExtArgs extends runtime.Types.Extensions.Int
     invoices: Prisma.$InvoicePayload<ExtArgs>[]
     timetables: Prisma.$TimetableEntryPayload<ExtArgs>[]
     homeworks: Prisma.$HomeworkPayload<ExtArgs>[]
+    admissionCycles: Prisma.$AdmissionCyclePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1881,6 +2034,7 @@ export interface Prisma__AcademicSessionClient<T, Null = never, ExtArgs extends 
   invoices<T extends Prisma.AcademicSession$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSession$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   timetables<T extends Prisma.AcademicSession$timetablesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSession$timetablesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimetableEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   homeworks<T extends Prisma.AcademicSession$homeworksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSession$homeworksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$HomeworkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  admissionCycles<T extends Prisma.AcademicSession$admissionCyclesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.AcademicSession$admissionCyclesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdmissionCyclePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2484,6 +2638,30 @@ export type AcademicSession$homeworksArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.HomeworkScalarFieldEnum | Prisma.HomeworkScalarFieldEnum[]
+}
+
+/**
+ * AcademicSession.admissionCycles
+ */
+export type AcademicSession$admissionCyclesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AdmissionCycle
+   */
+  select?: Prisma.AdmissionCycleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AdmissionCycle
+   */
+  omit?: Prisma.AdmissionCycleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdmissionCycleInclude<ExtArgs> | null
+  where?: Prisma.AdmissionCycleWhereInput
+  orderBy?: Prisma.AdmissionCycleOrderByWithRelationInput | Prisma.AdmissionCycleOrderByWithRelationInput[]
+  cursor?: Prisma.AdmissionCycleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdmissionCycleScalarFieldEnum | Prisma.AdmissionCycleScalarFieldEnum[]
 }
 
 /**

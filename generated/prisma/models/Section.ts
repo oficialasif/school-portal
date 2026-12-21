@@ -560,14 +560,6 @@ export type SectionUncheckedUpdateManyWithoutSchoolClassNestedInput = {
   deleteMany?: Prisma.SectionScalarWhereInput | Prisma.SectionScalarWhereInput[]
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type SectionCreateNestedOneWithoutTeacherAssignmentsInput = {
   create?: Prisma.XOR<Prisma.SectionCreateWithoutTeacherAssignmentsInput, Prisma.SectionUncheckedCreateWithoutTeacherAssignmentsInput>
   connectOrCreate?: Prisma.SectionCreateOrConnectWithoutTeacherAssignmentsInput

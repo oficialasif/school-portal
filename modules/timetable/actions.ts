@@ -9,7 +9,7 @@ import { safeAttachmentUrlSchema } from "@/lib/validation/url";
 import {
   notifySchoolRoles,
   notifySectionStudentsAndGuardians,
-} from "@/modules/notifications/actions";
+} from "@/modules/notifications/internal";
 
 export async function createTimetableEntryAction(input: {
   classId: string;
