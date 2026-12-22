@@ -28,7 +28,7 @@
   --secondary: var(--brand-soft);
   --secondary-foreground: var(--brand-primary);
   --muted: #EDF2EA;
-  --muted-foreground: #4D5E4B;
+  --muted-foreground: #3A4C38;
   --accent: var(--brand-soft);
   --accent-foreground: var(--brand-primary);
   --destructive: #dc2626;
@@ -76,7 +76,7 @@
   --secondary: rgba(144, 185, 109, 0.14);
   --secondary-foreground: var(--brand-soft);
   --muted: #1D2B1B;
-  --muted-foreground: #A6B8A0;
+  --muted-foreground: #BCCDB6;
   --accent: rgba(144, 185, 109, 0.14);
   --accent-foreground: var(--brand-soft);
   --destructive: #e5484d;
@@ -115,9 +115,9 @@
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-plus-jakarta-sans), var(--font-hind-siliguri), var(--font-noto-bengali), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
-  --font-heading: var(--font-plus-jakarta-sans), var(--font-hind-siliguri), var(--font-noto-bengali), system-ui, sans-serif;
+  --font-sans: var(--font-ibm-plex-mono), var(--font-shohid-tahmid-tamin), var(--font-hind-siliguri), var(--font-noto-bengali), monospace;
+  --font-mono: var(--font-ibm-plex-mono), var(--font-geist-mono), monospace;
+  --font-heading: var(--font-ibm-plex-mono), var(--font-shohid-tahmid-tamin), var(--font-hind-siliguri), var(--font-noto-bengali), monospace;
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -160,15 +160,25 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
   html {
     @apply font-sans;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior: none;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 15px;
+    line-height: 1.55;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overscroll-behavior: none;
+    overflow-x: clip;
   }
   html::-webkit-scrollbar,
   body::-webkit-scrollbar {
@@ -180,8 +190,10 @@
     will-change: transform;
   }
   button:not(:disabled),
-  a[href] {
+  a[href],
+  [role="button"] {
     cursor: pointer;
+    touch-action: manipulation;
     transition:
       color 150ms var(--ease-ui),
       background-color 150ms var(--ease-ui),
@@ -189,21 +201,124 @@
       opacity 150ms var(--ease-ui),
       transform 140ms var(--ease-ui);
   }
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
   button:disabled {
     cursor: not-allowed;
   }
   button:not(:disabled):active {
-    transform: scale(0.98);
+    transform: scale(0.97);
+  }
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
   }
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .scroll-contain {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Clear, bold Home-page-matched typography across all Dashboard & Portal pages */
+.dashboard-typography h1 {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.dashboard-typography h2 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.dashboard-typography h3 {
+  font-weight: 700;
+}
+
+.dashboard-typography label {
+  font-weight: 600;
+}
+
+.dashboard-typography table th {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+  opacity: 0.8;
+}
+
+.dashboard-typography table td {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dashboard-typography input,
+.dashboard-typography select,
+.dashboard-typography textarea {
+  font-weight: 500;
+}
+
+/* Lift tiny utility sizes across portals & subpages for crisp visibility on every screen */
+.dashboard-typography .text-\[10px\] {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.dashboard-typography .text-\[10\.5px\] {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.dashboard-typography .text-\[11px\] {
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.dashboard-typography .text-\[11\.5px\] {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.dashboard-typography .text-\[12px\] {
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.dashboard-typography .text-\[13px\] {
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.dashboard-typography .text-\[14px\] {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Crisp IBM Plex Mono font when English locale is active */
+html[lang="en"],
+html[lang="en"] body {
+  font-family: var(--font-ibm-plex-mono), monospace;
 }
 
 /* Clear, razor-sharp Bengali typography when Bangla locale is active */
 html[lang="bn"],
 html[lang="bn"] body {
-  font-family: var(--font-hind-siliguri), var(--font-noto-bengali), var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  font-family: var(--font-shohid-tahmid-tamin), var(--font-hind-siliguri), var(--font-noto-bengali), var(--font-ibm-plex-mono), system-ui, sans-serif;
   letter-spacing: 0;
   line-height: 1.65;
 }

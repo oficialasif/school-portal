@@ -6,14 +6,20 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
-import { motion, useScroll, useSpring } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { ArrowUpRight, Compass, Home, Layers, Users } from "lucide-react";
 import { Link000 } from "@/components/ui/skiper-ui/skiper40";
 import {
   CurtainFooter,
   CurtainRevealStage,
 } from "@/components/marketing/curtain-footer";
 import { SplitRoleAccordion } from "@/components/marketing/split-role-accordion";
+import {
+  DesktopMandateGraphic,
+  MobilePlatformDiagram,
+  MobileRolesDiagram,
+  MobileVisionDiagram,
+} from "@/components/marketing/mobile-section-diagrams";
 import { LogoCutoutReveal } from "@/components/shared/logo-cutout-reveal";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
 import { BrandWordmark } from "@/components/shared/brand-wordmark";
@@ -22,7 +28,6 @@ import { NavbarSchoolSearch } from "@/components/shared/navbar-school-search";
 import {
   MagneticWrap,
   ScrollDrawRail,
-  ScrollScrubText,
 } from "@/components/shared/gsap-effects";
 import { cn } from "@/lib/utils";
 
@@ -37,11 +42,86 @@ const NAV_ITEMS: { id: NavSectionId; href: string; label: string }[] = [
   { id: "highlights", href: "#highlights", label: "Platform" },
 ];
 
+const TO_BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+function toLocaleDigits(val: string, bn: boolean) {
+  if (!bn) return val;
+  return val.replace(/\d/g, (d) => TO_BN_DIGITS[Number(d)] ?? d);
+}
+
+function AnimatedStatValue({
+  target,
+  prefix = "",
+  suffix = "",
+  bn,
+}: {
+  target: number;
+  prefix?: string;
+  suffix?: string;
+  bn: boolean;
+}) {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCount(target);
+      return;
+    }
+    const duration = 1200;
+    const start = performance.now();
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setCount(Math.round(eased * target));
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [target]);
+
+  return (
+    <span>
+      {toLocaleDigits(`${prefix}${count}${suffix}`, bn)}
+    </span>
+  );
+}
+
+const HERO_SLIDES = [
+  {
+    src: "/images/hero-classroom-bg.jpg",
+    pos: "object-[72%_center] md:object-[82%_center] lg:object-[92%_center]",
+  },
+  {
+    src: "/images/hero-slide-2.jpg",
+    pos: "object-[60%_center] md:object-[68%_center] lg:object-[75%_center]",
+  },
+  {
+    src: "/images/hero-slide-3.jpg",
+    pos: "object-[58%_35%] md:object-[68%_35%] lg:object-[72%_35%]",
+  },
+  {
+    src: "/images/hero-slide-4.jpg",
+    pos: "object-[55%_center] md:object-[65%_center] lg:object-[72%_center]",
+  },
+] as const;
+
 export function LandingContent({ siteName }: { siteName: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const { locale, t } = useLanguage();
   const bn = locale === "bn";
   const [activeNav, setActiveNav] = useState<NavSectionId>("home");
+  const [heroSlide, setHeroSlide] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => window.clearInterval(id);
+  }, []);
   const navLabels: Record<NavSectionId, string> = {
     home: bn ? "হোম" : "Home",
     about: bn ? "লক্ষ্য" : "Vision",
@@ -104,6 +184,69 @@ export function LandingContent({ siteName }: { siteName: string }) {
 
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
+      // 0. Hero Staggered Entrance & Micro-Animations (GSAP Timeline)
+      const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      heroTl
+        .from(".hero-title-line", {
+          y: 28,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.1,
+          clearProps: "transform",
+        })
+        .fromTo(
+          ".hero-highlight-bar",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.6, ease: "power2.out" },
+          "-=0.3"
+        )
+        .from(
+          ".hero-subtitle-reveal",
+          { y: 16, opacity: 0, duration: 0.5, clearProps: "transform" },
+          "-=0.35"
+        )
+        .from(
+          ".hero-stat-item",
+          {
+            y: 14,
+            opacity: 0,
+            scale: 0.96,
+            duration: 0.45,
+            stagger: 0.08,
+            clearProps: "transform",
+          },
+          "-=0.25"
+        )
+        .from(
+          ".hero-students-frame",
+          { y: 24, opacity: 0, scale: 0.97, duration: 0.7, ease: "power3.out" },
+          0.12
+        );
+
+      // Gentle ambient float micro-animation on the hero students image
+      gsap.to(".hero-students-float", {
+        y: -7,
+        duration: 3.2,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+
+      // Subtle scroll-triggered micro-reveal for section eyebrows
+      gsap.utils.toArray<HTMLElement>(".gsap-eyebrow").forEach((el) => {
+        gsap.from(el, {
+          x: -14,
+          opacity: 0,
+          duration: 0.5,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 88%",
+            once: true,
+          },
+        });
+      });
+
       // 1. Multi-layer Hero Parallax
       gsap.to(".parallax-hero-bg-word", {
         xPercent: -12,
@@ -305,9 +448,9 @@ export function LandingContent({ siteName }: { siteName: string }) {
           opacity: navVisible ? 1 : 0,
         }}
         transition={{ duration: 0.32, ease: EASE }}
-        className="pointer-events-none fixed inset-x-0 top-4 z-40 px-4 sm:px-8"
+        className="pointer-events-none fixed inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top,0px))] z-40 px-3 sm:top-4 sm:px-8"
       >
-        <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-3">
+        <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-2 sm:gap-3">
           <motion.div
             whileHover={{ y: -1, scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
@@ -315,13 +458,17 @@ export function LandingContent({ siteName }: { siteName: string }) {
             className="pointer-events-auto"
           >
             <Link href="/" className="inline-flex items-center">
-              <BrandWordmark siteName={siteName} iconSize={32} />
+              <BrandWordmark
+                siteName={siteName}
+                iconSize={32}
+                variant={activeNav === "home" ? "light" : "default"}
+              />
             </Link>
           </motion.div>
 
           <nav
             aria-label="Primary"
-            className="pointer-events-auto hidden items-center gap-1 rounded-full border border-[#214A1E]/12 bg-[#E8EFE4]/88 p-1.5 shadow-[0_12px_34px_-14px_rgba(33,74,30,0.28)] backdrop-blur-md md:flex"
+            className="pointer-events-auto hidden items-center gap-1 rounded-full border border-[#214A1E]/12 bg-[#E8EFE4]/88 p-1.5 shadow-[0_12px_34px_-14px_rgba(33,74,30,0.28)] backdrop-blur-md lg:flex"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeNav === item.id;
@@ -350,7 +497,7 @@ export function LandingContent({ siteName }: { siteName: string }) {
             })}
           </nav>
 
-          <div className="pointer-events-auto flex items-center gap-3">
+          <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
             <motion.div
               whileHover={{ scale: 1.08, y: -1 }}
               whileTap={{ scale: 0.94 }}
@@ -365,139 +512,216 @@ export function LandingContent({ siteName }: { siteName: string }) {
             >
               <LanguageSwitcher />
             </motion.div>
-            <MagneticWrap strength={0.18}>
-              <motion.div
-                whileHover={{ scale: 1.045, y: -1 }}
-                whileTap={{ scale: 0.96, y: 0 }}
-                transition={{ type: "spring", stiffness: 460, damping: 24 }}
-              >
-                <Link
-                  href="/login"
-                  className="group relative inline-flex h-10 items-center justify-center overflow-hidden rounded-full bg-[#214A1E] px-6 text-[13px] font-bold tracking-[-0.01em] text-[#E8EFE4] shadow-[0_12px_28px_-12px_rgba(33,74,30,0.55)] transition-colors duration-200 hover:bg-[#335C30]"
+            <div className="hidden md:block">
+              <MagneticWrap strength={0.18}>
+                <motion.div
+                  whileHover={{ scale: 1.045, y: -1 }}
+                  whileTap={{ scale: 0.96, y: 0 }}
+                  transition={{ type: "spring", stiffness: 460, damping: 24 }}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#E8EFE4]/25 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-full"
-                  />
-                  <span className="relative z-10 inline-flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#90B96D] transition-transform duration-300 group-hover:scale-125" />
-                    {t("signIn")}
-                  </span>
-                </Link>
-              </motion.div>
-            </MagneticWrap>
+                  <Link
+                    href="/login"
+                    className="group relative inline-flex h-10 items-center justify-center overflow-hidden rounded-full bg-[#214A1E] px-6 text-[13px] font-bold tracking-[-0.01em] text-[#E8EFE4] shadow-[0_12px_28px_-12px_rgba(33,74,30,0.55)] transition-colors duration-200 hover:bg-[#335C30]"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#E8EFE4]/25 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-full"
+                    />
+                    <span className="relative z-10 inline-flex items-center gap-1.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#90B96D] transition-transform duration-300 group-hover:scale-125" />
+                      {t("signIn")}
+                    </span>
+                  </Link>
+                </motion.div>
+              </MagneticWrap>
+            </div>
           </div>
         </div>
       </motion.header>
+
+      {/* Native-style Mobile & Tablet Floating Bottom Dock */}
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed inset-x-0 bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] z-40 flex justify-center px-3 lg:hidden"
+      >
+        <div className="flex w-full max-w-[380px] items-center justify-between gap-1 rounded-full border border-[#214A1E]/15 bg-[#E8EFE4]/92 p-1.5 shadow-[0_14px_34px_-10px_rgba(21,36,20,0.34)] backdrop-blur-xl dark:border-[#E8EFE4]/15 dark:bg-[#162215]/92">
+          {(
+            [
+              { id: "home", href: "#home", Icon: Home },
+              { id: "about", href: "#about", Icon: Compass },
+              { id: "roles", href: "#roles", Icon: Users },
+              { id: "highlights", href: "#highlights", Icon: Layers },
+            ] as const
+          ).map(({ id, href, Icon }) => {
+            const isActive = activeNav === id;
+            return (
+              <a
+                key={id}
+                href={href}
+                onClick={(e) => handleNavClick(e, id)}
+                className={cn(
+                  "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-full py-1.5 text-[10px] font-semibold transition-colors active:scale-95",
+                  isActive
+                    ? "text-[#E8EFE4] dark:text-[#122111]"
+                    : "text-[#214A1E]/80 dark:text-[#E8EFE4]/75"
+                )}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="mobile-home-dock-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-full bg-[#214A1E] dark:bg-[#90B96D]"
+                  />
+                )}
+                <Icon className="h-[17px] w-[17px]" strokeWidth={isActive ? 2.2 : 1.75} />
+                <span className="truncate leading-none">{navLabels[id]}</span>
+              </a>
+            );
+          })}
+        </div>
+      </nav>
 
       <CurtainRevealStage siteName={siteName} />
 
       <SmoothScroll>
         <div
           ref={containerRef}
-          className="relative z-10 flex min-h-screen flex-col transition-colors"
+          className="relative z-10 flex min-h-dvh flex-col transition-colors"
         >
           <main className="relative z-10 flex-1 bg-background">
-            {/* 1. CLEAN EDITORIAL MATCHA-SAGE HERO — Fits 100svh cleanly with bottom marquee strip visible */}
+            {/* 1. TRIAL FULL-BLEED CINEMATIC PHOTO HERO (easily revertible to sage + students cutout) */}
             <section
               id="home"
-              className="gsap-hero relative flex min-h-[calc(100svh-50px)] flex-col justify-end overflow-hidden bg-[#B6CBA5] pt-20 dark:bg-[#152214] sm:pt-24"
+              className="gsap-hero relative flex h-svh max-h-[980px] min-h-[580px] flex-col justify-center overflow-hidden bg-[#152414] pt-[calc(4.5rem+env(safe-area-inset-top,0px))] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:h-auto md:max-h-none md:min-h-[560px] md:py-24 lg:min-h-[calc(100svh-50px)] lg:py-20"
             >
-              {/* Subtle Architectural Watermark drifting horizontally on scroll */}
+              {/* Full-bleed Auto-Looping Carousel Background with Cross-Fade + Ken Burns Zoom */}
               <div
                 aria-hidden="true"
-                className="parallax-hero-bg-word pointer-events-none absolute -left-8 bottom-8 z-0 select-none whitespace-nowrap font-sans text-[clamp(5.5rem,18vw,17rem)] font-black leading-none tracking-[-0.05em] text-[#214A1E]/[0.06] will-change-transform dark:text-[#E8EFE4]/[0.04]"
+                className="parallax-hero-media pointer-events-none absolute inset-0 z-0 will-change-transform"
               >
-                SCHOOL PORTAL · SCHOOL PORTAL
+                <AnimatePresence mode="sync" initial={false}>
+                  <motion.div
+                    key={HERO_SLIDES[heroSlide].src}
+                    initial={{ opacity: 0, scale: 1.07 }}
+                    animate={{ opacity: 1, scale: 1.02 }}
+                    exit={{ opacity: 0 }}
+                    transition={{
+                      opacity: { duration: 1.1, ease: "easeInOut" },
+                      scale: { duration: 5.5, ease: "easeOut" },
+                    }}
+                    className="absolute inset-0"
+                  >
+                    <Image
+                      src={HERO_SLIDES[heroSlide].src}
+                      alt=""
+                      fill
+                      priority={heroSlide === 0}
+                      sizes="100vw"
+                      className={cn("object-cover", HERO_SLIDES[heroSlide].pos)}
+                    />
+                  </motion.div>
+                </AnimatePresence>
+                {/* Deep Forest left-to-right gradient: crisp readable left text, clear students on right */}
+                <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#0C1C0B]/92 via-[#152D14]/65 to-[#0C1C0B]/28" />
+                <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#0C1C0B]/75 via-transparent to-[#0C1C0B]/40" />
               </div>
 
-              <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-1 items-end gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
-                {/* Left Editorial Typography */}
-                <div className="parallax-hero-copy pb-10 text-left will-change-transform lg:col-span-6 lg:pb-16">
-                  <motion.p
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45, ease: EASE }}
-                    className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.22em] text-[#214A1E]/85 dark:text-[#90B96D]"
-                  >
-                    {bn
-                      ? "স্কুল ও কলেজ ম্যানেজমেন্ট সিস্টেম · ১ম–১২শ শ্রেণি"
-                      : "School & College Management System · Class 1–12"}
-                  </motion.p>
+              <div className="relative z-10 flex h-full w-full flex-col justify-between px-5 pt-4 pb-6 md:justify-center md:px-8 md:py-0">
+                <div className="mx-auto flex w-full max-w-[1280px] flex-1 flex-col justify-between md:flex-none">
+                  {/* Top / Main Headline Block — centered on Mobile, left-aligned on Tablet/Desktop */}
+                  <div className="parallax-hero-copy my-auto max-w-2xl text-center will-change-transform md:my-0 md:text-left">
+                    <h1 className="text-[36px] font-black leading-[1.06] tracking-[-0.035em] text-white sm:text-[48px] md:text-[56px] lg:text-[72px]">
+                      <span className="hero-title-line block drop-shadow-[0_4px_18px_rgba(0,0,0,0.35)]">
+                        {bn ? "সমন্বিত প্রাতিষ্ঠানিক" : "Unified Academic"}
+                      </span>
+                      <span className="hero-title-line relative mt-1.5 inline-block text-[#C9E2B3]">
+                        <span className="relative z-10 drop-shadow-[0_4px_18px_rgba(0,0,0,0.3)]">
+                          {bn ? "শিক্ষা ব্যবস্থাপনা।" : "Administration."}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="hero-highlight-bar absolute -bottom-0.5 left-0 right-0 z-0 h-[8px] origin-left rounded-full bg-[#90B96D]/45 sm:h-[11px] lg:h-[13px]"
+                        />
+                      </span>
+                    </h1>
 
-                  <motion.h1
-                    initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.55, delay: 0.05, ease: EASE }}
-                    className="mt-5 text-[42px] font-black leading-[1.08] tracking-[-0.03em] text-[#214A1E] sm:text-[58px] lg:text-[66px] dark:text-[#E8EFE4]"
-                  >
-                    {bn ? "সমন্বিত প্রাতিষ্ঠানিক" : "Unified Academic"}
-                    <br />
-                    <span className="text-white dark:text-[#90B96D]">
-                      {bn ? "শিক্ষা ব্যবস্থাপনা।" : "Administration."}
-                    </span>
-                  </motion.h1>
+                    <p className="hero-subtitle-reveal mx-auto mt-4 max-w-md text-[14.5px] font-medium leading-[1.6] text-[#E8EFE4]/92 sm:mt-6 sm:max-w-lg sm:text-[17px] sm:leading-[1.75] md:mx-0">
+                      <span className="sm:hidden">
+                        {bn
+                          ? "ভর্তি, উপস্থিতি, পরীক্ষা ও ফি—এক নিরাপদ ডিজিটাল প্ল্যাটফর্মে।"
+                          : "Admissions, attendance, exams & fees — unified in one secure platform."}
+                      </span>
+                      <span className="hidden sm:inline">
+                        {bn
+                          ? "১ম থেকে ১২শ শ্রেণি পর্যন্ত স্কুল ও কলেজের জন্য নির্মিত একটি নিরাপদ ডিজিটাল প্ল্যাটফর্ম—যেখানে ভর্তি, দৈনিক উপস্থিতি, পরীক্ষা, ফি হিসাব এবং যাচাইকৃত একাডেমিক রেকর্ড এক জায়গায় পরিচালিত হয়।"
+                          : "A secure digital platform built for Schools and Colleges from Class 1 to Class 12 — centralizing admissions, daily attendance, examinations, fee management, and verified academic records."}
+                      </span>
+                    </p>
 
-                  <motion.p
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.12, ease: EASE }}
-                    className="mt-6 max-w-md text-[15.5px] leading-[1.78] text-[#214A1E]/85 dark:text-[#E8EFE4]/80"
-                  >
-                    {bn
-                      ? "১ম থেকে ১২শ শ্রেণি পর্যন্ত স্কুল ও কলেজের জন্য নির্মিত একটি নিরাপদ ডিজিটাল প্ল্যাটফর্ম—যেখানে ভর্তি, দৈনিক উপস্থিতি, পরীক্ষা, ফি হিসাব এবং যাচাইকৃত একাডেমিক রেকর্ড এক জায়গায় পরিচালিত হয়।"
-                      : "A secure digital platform built for both Schools and Colleges from Class 1 to Class 12 — centralizing admissions, daily attendance, examinations, fee management, and verified academic records."}
-                  </motion.p>
-
-                  {/* Hairline Architectural Stat Row (zero circles, zero boxes) */}
-                  <motion.div
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2, ease: EASE }}
-                    className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-[#214A1E]/18 pt-6 dark:border-[#E8EFE4]/15"
-                  >
-                    {(bn
-                      ? [
-                          { value: "১–১২", label: "শ্রেণি সমর্থিত" },
-                          { value: "১০০%", label: "স্বতন্ত্র ডেটা নিরাপত্তা" },
-                          { value: "৬+", label: "প্রাতিষ্ঠানিক পোর্টাল" },
-                        ]
-                      : [
-                          { value: "1–12", label: "Classes Supported" },
-                          { value: "100%", label: "Tenant Isolation" },
-                          { value: "6+", label: "Institutional Roles" },
-                        ]
-                    ).map((stat) => (
-                      <div key={stat.label}>
-                        <div className="text-[24px] font-black tracking-tight text-[#214A1E] tabular-nums dark:text-[#E8EFE4]">
-                          {stat.value}
-                        </div>
-                        <div className="mt-0.5 text-[11.5px] font-semibold text-[#214A1E]/70 dark:text-[#A6B8A0]">
-                          {stat.label}
-                        </div>
-                      </div>
-                    ))}
-                  </motion.div>
-                </div>
-
-                {/* Right Seamless Cutout Image — Parallax depth on scroll */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.65, delay: 0.1, ease: EASE }}
-                  className="parallax-hero-media relative flex items-end justify-center will-change-transform lg:col-span-6 lg:justify-end"
-                >
-                  <div className="relative w-full max-w-[540px]">
-                    <Image
-                      src="/images/hero-students.png"
-                      alt="High school students holding books"
-                      width={914}
-                      height={717}
-                      priority
-                      className="block h-auto w-full object-contain drop-shadow-[0_24px_44px_rgba(33,74,30,0.16)]"
-                    />
+                    {/* Mobile-Only Centered CTA Button (moved from top nav) */}
+                    <div className="mt-7 flex justify-center md:hidden">
+                      <Link
+                        href="/login"
+                        className="group relative inline-flex h-12 items-center justify-center gap-2 overflow-hidden rounded-full bg-[#E8EFE4] px-9 text-[15px] font-black tracking-[-0.01em] text-[#183816] shadow-[0_14px_30px_-10px_rgba(0,0,0,0.45)] transition-transform active:scale-95"
+                      >
+                        <span className="h-2 w-2 rounded-full bg-[#214A1E]" />
+                        {t("signIn")}
+                      </Link>
+                    </div>
                   </div>
-                </motion.div>
+
+                  {/* Animated Count-Up Stats Row — anchored cleanly near the bottom on Mobile */}
+                  <div className="mx-auto mt-auto grid w-full max-w-md grid-cols-3 gap-4 border-t border-white/25 pt-5 text-center md:mx-0 md:mt-10 md:pt-6 md:text-left">
+                    <div className="hero-stat-item">
+                      <div className="text-[24px] font-black tracking-tight text-white tabular-nums sm:text-[28px]">
+                        <AnimatedStatValue prefix="1–" target={12} bn={bn} />
+                      </div>
+                      <div className="mt-0.5 text-[11.5px] font-semibold text-[#C9E2B3] sm:text-[12.5px]">
+                        {bn ? "শ্রেণি" : "Classes"}
+                      </div>
+                    </div>
+                    <div className="hero-stat-item">
+                      <div className="text-[24px] font-black tracking-tight text-white tabular-nums sm:text-[28px]">
+                        <AnimatedStatValue target={100} suffix="%" bn={bn} />
+                      </div>
+                      <div className="mt-0.5 text-[11.5px] font-semibold text-[#C9E2B3] sm:text-[12.5px]">
+                        {bn ? "নিরাপদ" : "Isolated"}
+                      </div>
+                    </div>
+                    <div className="hero-stat-item">
+                      <div className="text-[24px] font-black tracking-tight text-white tabular-nums sm:text-[28px]">
+                        <AnimatedStatValue target={6} suffix="+" bn={bn} />
+                      </div>
+                      <div className="mt-0.5 text-[11.5px] font-semibold text-[#C9E2B3] sm:text-[12.5px]">
+                        {bn ? "পোর্টাল" : "Portals"}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Minimal Carousel Slide Indicators (tap to switch) */}
+              <div
+                aria-label="Hero slide indicators"
+                className="absolute bottom-[calc(5.2rem+env(safe-area-inset-bottom,0px))] left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 lg:bottom-6 lg:left-auto lg:right-8 lg:translate-x-0"
+              >
+                {HERO_SLIDES.map((slide, idx) => {
+                  const active = idx === heroSlide;
+                  return (
+                    <button
+                      key={slide.src}
+                      type="button"
+                      onClick={() => setHeroSlide(idx)}
+                      aria-label={`Show slide ${idx + 1}`}
+                      className={cn(
+                        "h-2 rounded-full transition-all duration-300",
+                        active
+                          ? "w-7 bg-[#C9E2B3]"
+                          : "w-2 bg-white/45 hover:bg-white/75"
+                      )}
+                    />
+                  );
+                })}
               </div>
             </section>
 
@@ -559,19 +783,23 @@ export function LandingContent({ siteName }: { siteName: string }) {
                 01
               </span>
 
-              <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 py-28 sm:px-8 lg:py-36">
-                <p className="font-mono text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#335C30] dark:text-[#90B96D]">
+                  <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 py-12 sm:px-8 sm:py-24 lg:py-36">
+                <p className="gsap-eyebrow font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#335C30] sm:text-[11.5px] dark:text-[#90B96D]">
                   {bn ? "প্রাতিষ্ঠানিক লক্ষ্য" : "Institutional Mandate"}
                 </p>
-                <h2 className="mt-7 max-w-5xl text-[30px] font-black leading-[1.24] text-[#182317] sm:text-[44px] lg:text-[54px] dark:text-[#E8EFE4]">
-                  <ScrollScrubText
-                    text={
-                      bn
-                        ? "প্রাথমিক, মাধ্যমিক ও উচ্চ মাধ্যমিক পর্যায়ের শিক্ষা প্রতিষ্ঠানগুলোর ব্যবস্থাপনাকে আধুনিক করতে নির্মিত—১ম থেকে ১২শ শ্রেণি পর্যন্ত স্কুল ও কলেজ পরিচালনার একক, স্বচ্ছ ও নির্ভরযোগ্য প্ল্যাটফর্ম।"
-                        : "Designed to modernize educational governance across Primary, Secondary, and Higher Secondary institutions — uniting Schools and Colleges from Class 1 to Class 12 on one accountable platform."
-                    }
-                  />
-                </h2>
+                {/* Mobile & Tablet Visual Diagram */}
+                <div className="lg:hidden">
+                  <h2 className="mt-2.5 text-[24px] font-black leading-[1.18] text-[#182317] sm:text-[32px] dark:text-[#E8EFE4]">
+                    {bn
+                      ? "১ম–১২শ শ্রেণি, একটি নিরাপদ প্ল্যাটফর্ম।"
+                      : "Class 1–12, One Secure Platform."}
+                  </h2>
+                  <MobileVisionDiagram />
+                </div>
+                {/* Full-Width Horizontal S-Curve Flow Diagram (Desktop lg+) — replaces long paragraph */}
+                <div className="mt-8 hidden lg:block">
+                  <DesktopMandateGraphic />
+                </div>
               </div>
             </section>
 
@@ -586,24 +814,31 @@ export function LandingContent({ siteName }: { siteName: string }) {
               >
                 ROLES · PORTAL · ROLES
               </div>
-              <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 py-24 sm:px-8 lg:py-32">
-                <div className="mb-14 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 py-12 sm:px-8 sm:py-20 lg:py-32">
+                <div className="mb-8 flex flex-col justify-between gap-3 sm:mb-14 md:flex-row md:items-end">
                   <div>
-                    <span className="font-mono text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#335C30] dark:text-[#90B96D]">
+                    <span className="gsap-eyebrow inline-block font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#335C30] sm:text-[11.5px] dark:text-[#90B96D]">
                       {bn ? "প্রাতিষ্ঠানিক পরিচালনা" : "Institutional Governance"}
                     </span>
-                    <h2 className="mt-3 text-[36px] font-black leading-[1.12] text-[#214A1E] sm:text-[52px] dark:text-[#E8EFE4]">
+                    <h2 className="mt-2 text-[26px] font-black leading-[1.12] text-[#214A1E] sm:mt-3 sm:text-[44px] lg:text-[52px] dark:text-[#E8EFE4]">
                       {bn ? "নির্ধারিত পোর্টালসমূহ।" : "Dedicated Portals."}
                     </h2>
                   </div>
-                  <p className="max-w-xs text-[14.5px] leading-relaxed text-muted-foreground">
+                  <p className="max-w-xs text-[13px] leading-relaxed text-muted-foreground sm:text-[14.5px]">
                     {bn
-                      ? "স্কুল ও কলেজ শাখায় প্রতিটি রোলের দায়িত্ব জানতে যেকোনো রোলের ওপর মাউস রাখুন।"
-                      : "Hover over any role to review its operational responsibilities across School and College units."}
+                      ? "যেকোনো রোলে ট্যাপ করে দায়িত্ব দেখুন।"
+                      : "Tap any role to view responsibilities."}
                   </p>
                 </div>
 
-                <SplitRoleAccordion />
+                {/* Mobile & Tablet Interactive Role Map */}
+                <div className="lg:hidden">
+                  <MobileRolesDiagram />
+                </div>
+                {/* Desktop Editorial Accordion */}
+                <div className="hidden lg:block">
+                  <SplitRoleAccordion />
+                </div>
               </div>
             </section>
 
@@ -618,12 +853,12 @@ export function LandingContent({ siteName }: { siteName: string }) {
               >
                 TRUST · CLARITY · TRUST
               </div>
-              <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 py-24 sm:px-8 lg:py-32">
-                <div className="mb-16">
-                  <span className="font-mono text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#335C30] dark:text-[#90B96D]">
+              <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 py-12 sm:px-8 sm:py-20 lg:py-32">
+                <div className="mb-8 sm:mb-16">
+                  <span className="gsap-eyebrow inline-block font-mono text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#335C30] sm:text-[11.5px] dark:text-[#90B96D]">
                     {bn ? "মূল সক্ষমতাসমূহ" : "Core Capabilities"}
                   </span>
-                  <h2 className="mt-3 max-w-4xl text-[36px] font-black leading-[1.12] text-[#214A1E] sm:text-[54px] dark:text-[#E8EFE4]">
+                  <h2 className="mt-2 max-w-4xl text-[26px] font-black leading-[1.12] text-[#214A1E] sm:mt-3 sm:text-[44px] lg:text-[54px] dark:text-[#E8EFE4]">
                     {bn ? "স্কুল ও কলেজের জন্য নির্মিত।" : "Built for Schools & Colleges."}
                     <br />
                     <span className="text-[#90B96D]">
@@ -632,7 +867,13 @@ export function LandingContent({ siteName }: { siteName: string }) {
                   </h2>
                 </div>
 
-                <div className="divide-y divide-[#214A1E]/15 border-y border-[#214A1E]/15 dark:divide-[#E8EFE4]/15 dark:border-[#E8EFE4]/15">
+                {/* Mobile & Tablet Visual Workflow Pipeline */}
+                <div className="lg:hidden">
+                  <MobilePlatformDiagram />
+                </div>
+
+                {/* Desktop Hairline Capability Rows */}
+                <div className="hidden divide-y divide-[#214A1E]/15 border-y border-[#214A1E]/15 lg:block dark:divide-[#E8EFE4]/15 dark:border-[#E8EFE4]/15">
                   {(bn
                     ? [
                         {
@@ -693,16 +934,16 @@ export function LandingContent({ siteName }: { siteName: string }) {
                   ).map((item) => (
                     <div
                       key={item.num}
-                      className="parallax-typo-row grid grid-cols-1 gap-5 py-10 will-change-transform md:grid-cols-12 md:items-baseline md:py-12"
+                      className="parallax-typo-row grid grid-cols-1 gap-2.5 py-6 will-change-transform md:grid-cols-12 md:items-baseline md:gap-5 md:py-12"
                     >
-                      <span className="font-mono text-[13px] font-bold tracking-[0.2em] text-[#90B96D] md:col-span-2">
+                      <span className="font-mono text-[11.5px] font-bold tracking-[0.2em] text-[#90B96D] md:col-span-2 md:text-[13px]">
                         {item.num}
                       </span>
-                      <h3 className="text-[28px] font-black leading-[1.06] tracking-[-0.035em] text-[#214A1E] sm:text-[38px] md:col-span-5 dark:text-[#E8EFE4]">
+                      <h3 className="text-[21px] font-black leading-[1.12] tracking-[-0.03em] text-[#214A1E] sm:text-[32px] lg:text-[38px] md:col-span-5 dark:text-[#E8EFE4]">
                         {item.title}
                       </h3>
                       <div className="md:col-span-5">
-                        <p className="text-[15px] leading-[1.7] text-muted-foreground">
+                        <p className="line-clamp-2 text-[13.5px] leading-[1.6] text-muted-foreground sm:line-clamp-none sm:text-[15px] sm:leading-[1.7]">
                           {item.desc}
                         </p>
                         {item.href ? (
@@ -723,12 +964,12 @@ export function LandingContent({ siteName }: { siteName: string }) {
                   ))}
                 </div>
 
-                {/* Minimal Hairline 3-Step Onboarding Strip */}
-                <div className="parallax-steps-wrap relative mt-24">
-                  <div className="mb-10 text-[#214A1E]/25 dark:text-[#E8EFE4]/20">
+                {/* Desktop Hairline 3-Step Onboarding Strip */}
+                <div className="parallax-steps-wrap relative mt-24 hidden lg:block">
+                  <div className="mb-6 text-[#214A1E]/25 sm:mb-10 dark:text-[#E8EFE4]/20">
                     <ScrollDrawRail />
                   </div>
-                  <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-6 sm:gap-10 md:grid-cols-3">
                     {(bn
                       ? [
                           {
@@ -780,16 +1021,40 @@ export function LandingContent({ siteName }: { siteName: string }) {
                   </div>
                 </div>
               </div>
+
+              {/* Minimal Carousel Slide Indicators (tap to switch) */}
+              <div
+                aria-label="Hero slide indicators"
+                className="absolute bottom-[calc(5.2rem+env(safe-area-inset-bottom,0px))] left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 lg:bottom-6 lg:left-auto lg:right-8 lg:translate-x-0"
+              >
+                {HERO_SLIDES.map((slide, idx) => {
+                  const active = idx === heroSlide;
+                  return (
+                    <button
+                      key={slide.src}
+                      type="button"
+                      onClick={() => setHeroSlide(idx)}
+                      aria-label={`Show slide ${idx + 1}`}
+                      className={cn(
+                        "h-2 rounded-full transition-all duration-300",
+                        active
+                          ? "w-7 bg-[#C9E2B3]"
+                          : "w-2 bg-white/45 hover:bg-white/75"
+                      )}
+                    />
+                  );
+                })}
+              </div>
             </section>
 
             {/* 5. FULL-BLEED DEEP FOREST TYPOGRAPHIC CTA (No card container) */}
             <section className="parallax-cta-section overflow-hidden bg-[#214A1E] text-[#E8EFE4]">
-              <div className="mx-auto flex w-full max-w-[1280px] flex-col items-start justify-between gap-10 px-5 py-24 sm:px-8 lg:flex-row lg:items-end lg:py-32">
+              <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center justify-between gap-7 px-5 py-16 text-center sm:gap-10 sm:px-8 sm:py-24 lg:flex-row lg:items-end lg:py-32 lg:text-left">
                 <div className="parallax-cta-text max-w-3xl will-change-transform">
-                  <span className="font-mono text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#90B96D]">
+                  <span className="gsap-eyebrow inline-block font-mono text-[10.5px] font-bold uppercase tracking-[0.22em] text-[#90B96D] sm:text-[11.5px]">
                     {bn ? "প্রাতিষ্ঠানিক অ্যাক্সেস" : "Institutional Access"}
                   </span>
-                  <h2 className="mt-4 text-[40px] font-black leading-[1.12] text-white sm:text-[60px] lg:text-[70px]">
+                  <h2 className="mt-3 text-[28px] font-black leading-[1.16] tracking-[-0.025em] text-white sm:mt-4 sm:text-[48px] lg:text-[70px] lg:leading-[1.12]">
                     {bn ? "প্রতিটি স্কুল ও কলেজের জন্য" : "Digital governance for"}
                     <br />
                     <span className="text-[#90B96D]">
@@ -798,7 +1063,7 @@ export function LandingContent({ siteName }: { siteName: string }) {
                   </h2>
                 </div>
 
-                <div className="flex shrink-0 flex-wrap items-center gap-5">
+                <div className="flex shrink-0 items-center justify-center lg:justify-end">
                   <MagneticWrap strength={0.22}>
                     <motion.div
                       whileHover={{ scale: 1.045, y: -2 }}
@@ -807,7 +1072,7 @@ export function LandingContent({ siteName }: { siteName: string }) {
                     >
                       <Link
                         href="/login"
-                        className="inline-flex h-14 items-center justify-center rounded-full bg-[#E8EFE4] px-10 text-[15px] font-black tracking-[-0.01em] text-[#214A1E] transition-colors hover:bg-white"
+                        className="inline-flex h-12 items-center justify-center rounded-full bg-[#E8EFE4] px-8 text-[14px] font-black tracking-[-0.01em] text-[#214A1E] transition-colors hover:bg-white sm:h-14 sm:px-10 sm:text-[15px]"
                       >
                         {t("signInNow")}
                       </Link>

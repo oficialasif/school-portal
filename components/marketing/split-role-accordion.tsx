@@ -195,9 +195,9 @@ export function SplitRoleAccordion() {
                 e.stopPropagation();
                 setActiveId(item.id);
               }}
-              className="flex w-full items-baseline justify-between gap-4 py-7 text-left sm:py-9"
+              className="flex w-full items-baseline justify-between gap-3 py-5 text-left sm:gap-4 sm:py-9"
             >
-              <div className="flex items-baseline gap-6 sm:gap-12">
+              <div className="flex min-w-0 items-baseline gap-3 sm:gap-12">
                 <span
                   className={cn(
                     "font-mono text-[12px] font-bold tracking-[0.2em] transition-colors",
@@ -210,7 +210,7 @@ export function SplitRoleAccordion() {
                 </span>
                 <span
                   className={cn(
-                    "text-[34px] font-black leading-none transition-all duration-300 sm:text-[52px] lg:text-[64px]",
+                    "truncate text-[26px] font-black leading-none transition-all duration-300 sm:text-[52px] lg:text-[64px]",
                     locale === "en" && "tracking-[-0.04em]",
                     isOpen
                       ? "text-[#214A1E] dark:text-[#E8EFE4]"
@@ -243,20 +243,20 @@ export function SplitRoleAccordion() {
                   transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="grid grid-cols-1 gap-8 pb-10 pl-0 pt-2 sm:pl-[74px] lg:grid-cols-12 lg:items-end lg:pl-[92px]">
+                  <div className="grid grid-cols-1 gap-4 pb-6 pl-0 pt-1 sm:gap-8 sm:pb-10 sm:pl-[74px] sm:pt-2 lg:grid-cols-12 lg:items-end lg:pl-[92px]">
                     <div className="lg:col-span-8">
-                      <h3 className="max-w-2xl text-[22px] font-extrabold leading-[1.25] text-[#182317] sm:text-[28px] dark:text-white">
+                      <h3 className="max-w-2xl text-[17px] font-extrabold leading-[1.3] text-[#182317] sm:text-[26px] lg:text-[28px] dark:text-white">
                         {item.headline}
                       </h3>
-                      <p className="mt-3 min-h-[3.4em] max-w-xl text-[15px] leading-[1.75] text-[#4D5E4B] dark:text-[#A6B8A0]">
+                      <p className="mt-2 line-clamp-2 max-w-xl text-[13.5px] leading-[1.6] text-[#4D5E4B] sm:mt-3 sm:line-clamp-none sm:min-h-[3.4em] sm:text-[15px] sm:leading-[1.75] dark:text-[#A6B8A0]">
                         <TypewriterText key={`${item.id}-${locale}`} text={item.desc} />
                       </p>
-                      <p className="mt-5 font-mono text-[12px] font-semibold text-[#335C30] dark:text-[#90B96D]">
+                      <p className="mt-3 font-mono text-[11px] font-semibold text-[#335C30] sm:mt-5 sm:text-[12px] dark:text-[#90B96D]">
                         {item.highlights.join("  ·  ")}
                       </p>
                     </div>
 
-                    <div className="lg:col-span-4 lg:text-right">
+                    <div className="hidden sm:block lg:col-span-4 lg:text-right">
                       <span className="block font-mono text-[11px] font-semibold uppercase text-[#4D5E4B] dark:text-[#A6B8A0]">
                         {item.metricLabel}
                       </span>

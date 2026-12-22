@@ -1,18 +1,26 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
-import { Geist_Mono, Hind_Siliguri, Noto_Sans_Bengali, Plus_Jakarta_Sans } from "next/font/google";
+import { Geist_Mono, Hind_Siliguri, Noto_Sans_Bengali } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { CookieConsent } from "@/components/shared/cookie-consent";
 import { LanguageProvider, type Locale } from "@/lib/i18n/language-context";
+import { SITE_METADATA } from "@/lib/i18n/site-metadata";
 import { ThemeProvider, type ColorMode } from "@/components/shared/theme-provider";
 import { Toaster } from "@/components/shared/toast-provider";
 import { ensureSiteConfig } from "@/lib/db/context";
 import { themeToCssVars } from "@/lib/theme/presets";
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+const ibmPlexMono = localFont({
+  src: [
+    { path: "./fonts/IBMPlexMono-Regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/IBMPlexMono-Italic.ttf", weight: "400", style: "italic" },
+    { path: "./fonts/IBMPlexMono-Medium.ttf", weight: "500", style: "normal" },
+    { path: "./fonts/IBMPlexMono-SemiBold.ttf", weight: "600", style: "normal" },
+    { path: "./fonts/IBMPlexMono-Bold.ttf", weight: "700", style: "normal" },
+  ],
+  variable: "--font-ibm-plex-mono",
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -32,36 +40,72 @@ const notoBengali = Noto_Sans_Bengali({
   weight: ["400", "500", "600", "700"],
 });
 
+const shohidTahmidTamin = localFont({
+  src: [
+    {
+      path: "./fonts/ShohidTahmidTamin-Regular.ttf",
+      weight: "400 700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/ShohidTahmidTamin-Italic.ttf",
+      weight: "400 700",
+      style: "italic",
+    },
+  ],
+  variable: "--font-shohid-tahmid-tamin",
+  display: "swap",
+});
+
 const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(appUrl),
-  title: {
-    default: "SchoolPortal — Unified Multi-School Management Platform",
-    template: "%s | SchoolPortal",
-  },
-  description:
-    "A unified multi-school management platform where every institution operates through its own secure, isolated account—featuring a verified directory, online admissions, attendance, examinations, fee management, and guardian access.",
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
-  },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: "SchoolPortal",
-    title: "SchoolPortal — Unified Multi-School Management Platform",
-    description:
-      "Search verified institutions, apply online, and manage attendance, exams, fees, and guardian updates in one secure system.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "SchoolPortal — Unified Multi-School Management Platform",
-    description:
-      "Search verified institutions, apply online, and manage attendance, exams, fees, and guardian updates in one secure system.",
-  },
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F7FAF5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F170E" },
+  ],
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const cookieStore = await cookies();
+  const locale: Locale = cookieStore.get("sms_lang")?.value === "bn" ? "bn" : "en";
+  const meta = SITE_METADATA[locale];
+
+  return {
+    metadataBase: new URL(appUrl),
+    title: {
+      default: meta.title,
+      template: meta.template,
+    },
+    description: meta.description,
+    appleWebApp: {
+      capable: true,
+      title: meta.brand,
+      statusBarStyle: "default",
+    },
+    icons: {
+      icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+      shortcut: "/icon.svg",
+      apple: "/icon.svg",
+    },
+    openGraph: {
+      type: "website",
+      url: "/",
+      siteName: meta.brand,
+      title: meta.title,
+      description: meta.socialDescription,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.title,
+      description: meta.socialDescription,
+    },
+  };
+}
 
 export const dynamic = "force-dynamic";
 
@@ -90,7 +134,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={initialLocale}
       style={brandVars}
-      className={`${plusJakarta.variable} ${geistMono.variable} ${hindSiliguri.variable} ${notoBengali.variable} ${
+      className={`${ibmPlexMono.variable} ${geistMono.variable} ${hindSiliguri.variable} ${notoBengali.variable} ${shohidTahmidTamin.variable} ${
         initialMode === "dark" ? "dark " : ""
       }h-full antialiased`}
     >

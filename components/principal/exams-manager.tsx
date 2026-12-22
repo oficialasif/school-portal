@@ -71,6 +71,7 @@ export function ExamsManager({
         {exams.length === 0 ? (
           <div className="px-5 py-6 text-[13px] text-muted-foreground">No exams created yet</div>
         ) : (
+          <div className="overflow-x-auto scroll-contain">
           <table className="w-full text-left text-[13px]">
             <thead>
               <tr className="border-b border-border text-[12px] text-muted-foreground">
@@ -144,6 +145,7 @@ export function ExamsManager({
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </section>
     </div>

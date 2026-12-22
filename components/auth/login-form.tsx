@@ -176,7 +176,7 @@ export function LoginForm() {
           type="email"
           autoComplete="email"
           placeholder={activePortal.placeholder}
-          className="h-11 w-full rounded-xl border border-input bg-card px-3.5 text-[14px] text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring"
+          className="h-12 w-full rounded-xl border border-input bg-card px-3.5 text-[16px] text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring sm:h-11 sm:text-[14px]"
           {...register("email")}
         />
         {errors.email && (
@@ -195,7 +195,7 @@ export function LoginForm() {
             autoComplete="current-password"
             maxLength={PASSWORD_MAX_LENGTH}
             placeholder="••••••••"
-            className="h-11 w-full rounded-xl border border-input bg-card pl-3.5 pr-10 text-[14px] text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring"
+            className="h-12 w-full rounded-xl border border-input bg-card pl-3.5 pr-11 text-[16px] text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring sm:h-11 sm:pr-10 sm:text-[14px]"
             {...register("password")}
           />
           <button

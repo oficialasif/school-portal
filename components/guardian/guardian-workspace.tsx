@@ -115,28 +115,30 @@ export function GuardianWorkspace({
                   No published results yet
                 </div>
               ) : (
-                <table className="w-full text-left text-[13px]">
-                  <thead>
-                    <tr className="border-b border-border text-[12px] text-muted-foreground">
-                      <th className="px-5 py-2.5 font-normal">Subject</th>
-                      <th className="px-5 py-2.5 text-right font-normal">Marks</th>
-                      <th className="px-5 py-2.5 text-right font-normal">Grade</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-border">
-                    {child.results.map((r) => (
-                      <tr key={r.id}>
-                        <td className="px-5 py-3 font-medium text-foreground">{r.subject}</td>
-                        <td className="px-5 py-3 text-right font-mono tabular-nums">
-                          {r.obtained}/{r.maxMarks}
-                        </td>
-                        <td className="px-5 py-3 text-right font-mono text-muted-foreground">
-                          {r.grade}
-                        </td>
+                <div className="overflow-x-auto scroll-contain">
+                  <table className="w-full text-left text-[13px]">
+                    <thead>
+                      <tr className="border-b border-border text-[12px] text-muted-foreground">
+                        <th className="px-5 py-2.5 font-normal">Subject</th>
+                        <th className="px-5 py-2.5 text-right font-normal">Marks</th>
+                        <th className="px-5 py-2.5 text-right font-normal">Grade</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {child.results.map((r) => (
+                        <tr key={r.id}>
+                          <td className="px-5 py-3 font-medium text-foreground">{r.subject}</td>
+                          <td className="px-5 py-3 text-right font-mono tabular-nums">
+                            {r.obtained}/{r.maxMarks}
+                          </td>
+                          <td className="px-5 py-3 text-right font-mono text-muted-foreground">
+                            {r.grade}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               )}
             </div>
 

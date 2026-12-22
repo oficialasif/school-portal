@@ -96,42 +96,44 @@ export default async function StudentReportCardPage() {
               No published results available yet
             </div>
           ) : (
-            <table className="w-full text-left text-[13px]">
-              <thead>
-                <tr className="border-b border-border bg-muted/40 text-[12px] text-muted-foreground">
-                  <th className="px-4 py-2.5 font-normal">Subject</th>
-                  <th className="px-4 py-2.5 font-normal">Exam</th>
-                  <th className="px-4 py-2.5 text-right font-normal">Marks</th>
-                  <th className="px-4 py-2.5 text-right font-normal">Grade</th>
-                  <th className="px-4 py-2.5 text-right font-normal">GPA</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {enrollment.marks.map((m) => (
-                  <tr key={m.id}>
-                    <td className="px-4 py-2.5 font-medium text-foreground">{m.subject.name}</td>
-                    <td className="px-4 py-2.5 text-muted-foreground">{m.exam.name}</td>
-                    <td className="px-4 py-2.5 text-right font-mono tabular-nums">
-                      {m.obtained}/{m.maxMarks}
-                    </td>
-                    <td className="px-4 py-2.5 text-right font-mono">{m.grade}</td>
-                    <td className="px-4 py-2.5 text-right font-mono tabular-nums">
-                      {m.gpa.toFixed(2)}
-                    </td>
+            <div className="overflow-x-auto scroll-contain">
+              <table className="w-full text-left text-[13px]">
+                <thead>
+                  <tr className="border-b border-border bg-muted/40 text-[12px] text-muted-foreground">
+                    <th className="px-4 py-2.5 font-normal">Subject</th>
+                    <th className="px-4 py-2.5 font-normal">Exam</th>
+                    <th className="px-4 py-2.5 text-right font-normal">Marks</th>
+                    <th className="px-4 py-2.5 text-right font-normal">Grade</th>
+                    <th className="px-4 py-2.5 text-right font-normal">GPA</th>
                   </tr>
-                ))}
-              </tbody>
-              <tfoot>
-                <tr className="border-t border-border bg-muted/30 font-medium">
-                  <td colSpan={2} className="px-4 py-2.5 text-foreground">Summary</td>
-                  <td className="px-4 py-2.5 text-right font-mono tabular-nums">
-                    {totalObtained}/{totalMax}
-                  </td>
-                  <td className="px-4 py-2.5 text-right font-mono">—</td>
-                  <td className="px-4 py-2.5 text-right font-mono tabular-nums">{avgGpa}</td>
-                </tr>
-              </tfoot>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-border">
+                  {enrollment.marks.map((m) => (
+                    <tr key={m.id}>
+                      <td className="px-4 py-2.5 font-medium text-foreground">{m.subject.name}</td>
+                      <td className="px-4 py-2.5 text-muted-foreground">{m.exam.name}</td>
+                      <td className="px-4 py-2.5 text-right font-mono tabular-nums">
+                        {m.obtained}/{m.maxMarks}
+                      </td>
+                      <td className="px-4 py-2.5 text-right font-mono">{m.grade}</td>
+                      <td className="px-4 py-2.5 text-right font-mono tabular-nums">
+                        {m.gpa.toFixed(2)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot>
+                  <tr className="border-t border-border bg-muted/30 font-medium">
+                    <td colSpan={2} className="px-4 py-2.5 text-foreground">Summary</td>
+                    <td className="px-4 py-2.5 text-right font-mono tabular-nums">
+                      {totalObtained}/{totalMax}
+                    </td>
+                    <td className="px-4 py-2.5 text-right font-mono">—</td>
+                    <td className="px-4 py-2.5 text-right font-mono tabular-nums">{avgGpa}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
           )}
         </div>
 

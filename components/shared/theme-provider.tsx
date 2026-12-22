@@ -33,6 +33,16 @@ function applyDarkClass(next: ColorMode) {
   } else {
     root.classList.remove("dark");
   }
+  const color = next === "dark" ? "#0F170E" : "#F7FAF5";
+  const metas = document.querySelectorAll('meta[name="theme-color"]');
+  if (metas.length > 0) {
+    metas.forEach((m) => m.setAttribute("content", color));
+  } else {
+    const meta = document.createElement("meta");
+    meta.name = "theme-color";
+    meta.content = color;
+    document.head.appendChild(meta);
+  }
 }
 
 function persistThemeCookie(next: ColorMode) {

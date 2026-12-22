@@ -11,12 +11,12 @@ export function StatCard({
 }) {
   return (
     <div className="rounded-xl border border-border bg-card px-5 py-4">
-      <div className="text-[12px] text-muted-foreground">{label}</div>
-      <div className="mt-1.5 font-mono text-[26px] font-medium leading-none tracking-tight text-foreground tabular-nums">
+      <div className="text-[13px] font-semibold text-muted-foreground">{label}</div>
+      <div className="mt-1.5 font-sans text-[28px] font-extrabold leading-none tracking-[-0.03em] text-foreground tabular-nums">
         <OdometerNumber value={value} />
       </div>
       {meta && (
-        <div className="mt-2 font-mono text-[11px] text-muted-foreground">{meta}</div>
+        <div className="mt-2 font-mono text-[12px] font-medium text-muted-foreground">{meta}</div>
       )}
     </div>
   );

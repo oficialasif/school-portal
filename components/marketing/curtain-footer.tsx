@@ -8,6 +8,7 @@ import { ArrowRight, BriefcaseBusiness, Check, Copy, Mail } from "lucide-react";
 import { BrandWordmark } from "@/components/shared/brand-wordmark";
 import { Link000, Link001 } from "@/components/ui/skiper-ui/skiper40";
 import { useLanguage } from "@/lib/i18n/language-context";
+import { toast } from "@/components/shared/toast-provider";
 
 export function CurtainRevealStage({ siteName }: { siteName: string }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -40,6 +41,36 @@ export function CurtainRevealStage({ siteName }: { siteName: string }) {
         scaleY: gsap.quickTo(el, "scaleY", { duration: 0.4, ease: "power3.out" }),
       };
     });
+
+    // Gravity drop-in reveal when user scrolls down to the footer curtain spacer
+    let hasDropped = false;
+    const runDropIn = () => {
+      if (hasDropped) return;
+      hasDropped = true;
+      gsap.fromTo(
+        els,
+        { y: -110, opacity: 0, rotation: (i) => (i % 2 === 0 ? -12 : 12) },
+        {
+          y: 0,
+          opacity: 1,
+          rotation: 0,
+          duration: 0.72,
+          stagger: 0.045,
+          ease: "bounce.out",
+          overwrite: "auto",
+        }
+      );
+    };
+
+    const handleRevealScroll = () => {
+      const distFromBottom =
+        document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+      if (distFromBottom < 360) {
+        runDropIn();
+      }
+    };
+    window.addEventListener("scroll", handleRevealScroll, { passive: true });
+    handleRevealScroll();
 
     const resetAll = () => {
       for (let i = 0; i < controllers.length; i += 1) {
@@ -106,6 +137,7 @@ export function CurtainRevealStage({ siteName }: { siteName: string }) {
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseout", handleMouseLeave);
+      window.removeEventListener("scroll", handleRevealScroll);
     };
   }, [giantLabel]);
 
@@ -113,7 +145,7 @@ export function CurtainRevealStage({ siteName }: { siteName: string }) {
     <div
       ref={stageRef}
       aria-hidden="true"
-      className="fixed inset-x-0 bottom-0 z-0 flex h-[280px] w-full flex-col items-center justify-center overflow-hidden bg-[#152414] px-4 sm:h-[340px] lg:h-[390px]"
+      className="fixed inset-x-0 bottom-0 z-0 flex h-[230px] w-full flex-col items-center justify-center overflow-hidden bg-[#152414] px-3 pb-16 sm:h-[340px] sm:px-4 sm:pb-0 lg:h-[390px]"
     >
       {/* Pure Kinetic Typography — Extra Bold, Larger, Magnetic Breakable Letters */}
       <div className="relative z-10 flex w-full max-w-[1440px] flex-col items-center text-center">
@@ -134,7 +166,7 @@ export function CurtainRevealStage({ siteName }: { siteName: string }) {
                   WebkitTextStroke: isOrange ? "3px #90B96D" : "3px rgba(232,239,228,0.96)",
                   paintOrder: "stroke fill",
                 }}
-                className={`inline-block origin-center cursor-default px-[0.02em] font-sans text-[clamp(2.5rem,9.9vw,10.2rem)] font-black leading-[0.8] tracking-[-0.04em] will-change-transform ${
+                className={`inline-block origin-center cursor-default px-[0.02em] font-sans text-[clamp(2rem,8.8vw,10.2rem)] font-black leading-[0.8] tracking-[-0.04em] will-change-transform ${
                   isOrange ? "text-[#90B96D]" : "text-[#E8EFE4]"
                 }`}
               >
@@ -158,6 +190,7 @@ export function CurtainFooter({
   const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [newsletterError, setNewsletterError] = useState<string | null>(null);
   const [emailCopied, setEmailCopied] = useState(false);
 
   const CONTACT_EMAIL = "contact@schoolportal.edu.bd";
@@ -175,39 +208,48 @@ export function CurtainFooter({
       document.body.removeChild(input);
     }
     setEmailCopied(true);
+    toast.success("Email address copied to clipboard");
     window.setTimeout(() => setEmailCopied(false), 2000);
   };
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !email.includes("@")) return;
+    const cleaned = email.trim();
+    if (!cleaned || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)) {
+      const msg = "Please enter a valid email address.";
+      setNewsletterError(msg);
+      toast.error(msg);
+      return;
+    }
+    setNewsletterError(null);
     setSubscribed(true);
     setEmail("");
+    toast.success("Subscribed! You'll receive platform updates.");
   };
 
   return (
     <>
       {/* MAIN FOOTER — opaque z-20 sheet that slides up over the fixed reveal stage */}
       <footer className="relative z-20 border-t border-border bg-[#E8EFE4] shadow-[0_32px_70px_-16px_rgba(21,36,20,0.65)] dark:bg-[#121D11]">
-        <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-12 lg:py-16">
+        <div className="mx-auto grid w-full max-w-[1280px] grid-cols-2 gap-x-6 gap-y-7 px-4 py-8 sm:gap-8 sm:px-8 sm:py-14 lg:grid-cols-12 lg:gap-10 lg:py-16">
           {/* Brand & Contact */}
-          <div className="lg:col-span-4">
+          <div className="col-span-2 lg:col-span-4">
             <Link href="/" className="inline-flex items-center">
               <BrandWordmark siteName={siteName} />
             </Link>
-            <p className="mt-3.5 max-w-sm text-[13.5px] leading-[1.7] text-muted-foreground">
+            <p className="mt-3 hidden max-w-sm text-[13.5px] leading-[1.7] text-muted-foreground sm:block">
               {t("footerDesc")}
             </p>
-            <div className="mt-6">
-              <span className="block font-mono text-[10.5px] uppercase tracking-[0.2em] text-muted-foreground">
+            <div className="mt-4 sm:mt-6">
+              <span className="hidden font-mono text-[10.5px] uppercase tracking-[0.2em] text-muted-foreground sm:block">
                 Contact
               </span>
-              <div className="mt-2 flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2 sm:mt-2 sm:gap-2.5">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="inline-flex items-center gap-2 text-[14px] font-semibold tracking-tight text-foreground transition-colors hover:text-[#214A1E] dark:hover:text-[#90B96D]"
+                  className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold tracking-tight text-foreground transition-colors hover:text-[#214A1E] sm:gap-2 sm:text-[14px] dark:hover:text-[#90B96D]"
                 >
-                  <Mail className="h-4 w-4 text-[#214A1E] dark:text-[#90B96D]" strokeWidth={1.9} />
+                  <Mail className="h-3.5 w-3.5 text-[#214A1E] sm:h-4 sm:w-4 dark:text-[#90B96D]" strokeWidth={1.9} />
                   <span>{CONTACT_EMAIL}</span>
                 </a>
                 <button
@@ -315,15 +357,16 @@ export function CurtainFooter({
             </ul>
           </div>
 
-          {/* Newsletter — Pure Editorial Typography (no card box) */}
-          <div className="lg:col-span-4">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#214A1E] dark:text-[#90B96D]">
+          {/* Newsletter — Clean & compact on mobile, editorial on desktop */}
+          <div className="col-span-2 border-t border-border/60 pt-5 sm:border-t-0 sm:pt-0 lg:col-span-4">
+            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#214A1E] sm:text-[10.5px] sm:tracking-[0.22em] dark:text-[#90B96D]">
               Newsletter
             </span>
-            <h3 className="mt-2 text-[22px] font-extrabold leading-[1.2] tracking-[-0.025em] text-foreground">
-              Stay ahead with platform updates.
+            <h3 className="mt-1 text-[17px] font-extrabold leading-[1.2] tracking-[-0.02em] text-foreground sm:mt-2 sm:text-[22px] sm:tracking-[-0.025em]">
+              <span className="sm:hidden">Get platform updates.</span>
+              <span className="hidden sm:inline">Stay ahead with platform updates.</span>
             </h3>
-            <p className="mt-2 max-w-sm text-[13px] leading-[1.65] text-muted-foreground">
+            <p className="mt-2 hidden max-w-sm text-[13px] leading-[1.65] text-muted-foreground sm:block">
               Receive admission cycle notices, feature releases, and institutional updates—sent
               only when it matters.
             </p>
@@ -340,46 +383,55 @@ export function CurtainFooter({
             ) : (
               <form
                 onSubmit={handleSubscribe}
-                className="mt-5 flex items-center gap-2 border-b border-foreground/25 pb-2 transition-colors focus-within:border-[#214A1E] dark:focus-within:border-[#90B96D]"
+                noValidate
+                className="mt-5"
               >
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email address"
-                  aria-label="Newsletter email"
-                  className="h-9 flex-1 bg-transparent text-[13.5px] text-foreground placeholder:text-muted-foreground focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  aria-label="Subscribe to newsletter"
-                  className="group inline-flex h-9 shrink-0 items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-[#214A1E] dark:hover:text-[#90B96D]"
-                >
-                  <span>Subscribe</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-                </button>
+                <div className="flex items-center gap-2 border-b border-foreground/25 pb-2 transition-colors focus-within:border-[#214A1E] dark:focus-within:border-[#90B96D]">
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (newsletterError) setNewsletterError(null);
+                    }}
+                    placeholder="Enter your email address"
+                    aria-label="Newsletter email"
+                    className="h-10 flex-1 bg-transparent text-[14.5px] text-foreground placeholder:text-muted-foreground focus:outline-none sm:h-9 sm:text-[13.5px]"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Subscribe to newsletter"
+                    className="group inline-flex h-10 shrink-0 items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-[#214A1E] dark:hover:text-[#90B96D] sm:h-9"
+                  >
+                    <span>Subscribe</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                  </button>
+                </div>
+                {newsletterError && (
+                  <p role="alert" className="mt-2 text-[12.5px] font-medium text-destructive">
+                    {newsletterError}
+                  </p>
+                )}
               </form>
             )}
           </div>
         </div>
 
-        {/* Bottom Copyright Bar */}
+        {/* Bottom Copyright Bar — ultra-clean single horizontal line */}
         <div className="border-t border-border/80">
-          <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-3 px-5 py-4 text-[12px] text-muted-foreground sm:px-8">
-            <div className="flex flex-wrap items-center gap-3">
-              <span>
-                © {new Date().getFullYear()} {siteName}. {t("rightsReserved")}
-              </span>
+          <div className="mx-auto flex w-full max-w-[1280px] flex-nowrap items-center justify-between gap-2 px-4 py-3.5 text-[11px] text-muted-foreground sm:px-8 sm:py-4 sm:text-[12px]">
+            <div className="min-w-0 truncate whitespace-nowrap font-medium">
+              © 2027 {siteName}
             </div>
 
-            <div className="flex items-center gap-2">
-              <span>{t("developedBy")}</span>
+            <div className="flex shrink-0 items-center gap-1 whitespace-nowrap sm:gap-1.5">
+              <span>Developer:</span>
               <Link001
                 href="https://oficialasif.vercel.app"
-                className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:text-[#214A1E] dark:hover:text-[#90B96D]"
+                className="inline-flex items-center gap-1 font-bold text-foreground hover:text-[#214A1E] dark:hover:text-[#90B96D] sm:gap-1.5"
               >
-                <BriefcaseBusiness className="h-3.5 w-3.5 text-[#214A1E] dark:text-[#90B96D]" strokeWidth={2} />
+                <BriefcaseBusiness className="h-3 w-3 text-[#214A1E] dark:text-[#90B96D] sm:h-3.5 sm:w-3.5" strokeWidth={2} />
                 <span>Asif Mahmud</span>
               </Link001>
             </div>
@@ -388,7 +440,7 @@ export function CurtainFooter({
       </footer>
 
       {/* TRANSPARENT CURTAIN SPACER — scrolling down pulls the main footer up to reveal the fixed stage */}
-      <div aria-hidden="true" className="h-[280px] w-full sm:h-[340px] lg:h-[390px]" />
+      <div aria-hidden="true" className="h-[230px] w-full sm:h-[340px] lg:h-[390px]" />
 
       {includeRevealStage && <CurtainRevealStage siteName={siteName} />}
     </>

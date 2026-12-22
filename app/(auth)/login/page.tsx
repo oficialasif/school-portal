@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ensureSiteConfig } from "@/lib/db/context";
 import { LoginForm } from "@/components/auth/login-form";
 import { BrandWordmark } from "@/components/shared/brand-wordmark";
 import { LanguageSwitcher } from "@/lib/i18n/language-context";
 import { ThemeToggle } from "@/components/shared/theme-provider";
+
+export const metadata: Metadata = {
+  title: "Sign In",
+  description:
+    "Sign in securely to your School Portal workspace as Admin, Principal, Teacher, Accountant, Student, or Guardian.",
+};
 
 export const dynamic = "force-dynamic";
 
@@ -12,12 +19,7 @@ export default async function LoginPage() {
   const siteName = siteConfig?.siteName ?? "School Portal";
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-between overflow-hidden bg-gradient-to-b from-[#E8EFE4] via-[#EFF4EC] to-background px-5 py-8 sm:px-8 dark:from-[#161c1b] dark:via-[#121716] dark:to-background">
-      {/* Subtle top-right toggles */}
-      <div className="fixed right-5 top-5 z-20 flex items-center gap-2">
-        <ThemeToggle />
-        <LanguageSwitcher />
-      </div>
+    <main className="dashboard-typography relative flex min-h-dvh flex-col items-center justify-between overflow-hidden bg-gradient-to-b from-[#E8EFE4] via-[#EFF4EC] to-background px-4 py-6 pt-[calc(1rem+env(safe-area-inset-top,0px))] pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] sm:px-8 sm:py-8 dark:from-[#161c1b] dark:via-[#121716] dark:to-background">
       {/* Subtle decorative ambient blobs */}
       <div
         aria-hidden="true"
@@ -28,11 +30,15 @@ export default async function LoginPage() {
         className="pointer-events-none absolute bottom-0 right-1/4 h-[260px] w-[420px] rounded-full bg-[#90B96D]/[0.08] blur-3xl"
       />
 
-      {/* Centered Brand Wordmark matching Home Page */}
-      <header className="relative z-10 flex w-full justify-center pt-2">
-        <Link href="/" className="inline-flex items-center">
-          <BrandWordmark siteName={siteName} className="text-[22px]" />
+      {/* Brand Wordmark + Theme/Language Toggles (clean side-by-side on mobile, centered logo on desktop) */}
+      <header className="relative z-10 flex w-full items-center justify-between gap-2 pt-1 sm:justify-center sm:pt-2">
+        <Link href="/" className="inline-flex shrink-0 items-center">
+          <BrandWordmark siteName={siteName} iconSize={30} className="sm:text-[22px]" />
         </Link>
+        <div className="flex shrink-0 items-center gap-1.5 sm:fixed sm:right-5 sm:top-[calc(1.25rem+env(safe-area-inset-top,0px))] sm:z-20 sm:gap-2">
+          <ThemeToggle />
+          <LanguageSwitcher />
+        </div>
       </header>
 
       {/* Centered Sign In Form */}

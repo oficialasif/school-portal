@@ -1,216 +1,274 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
-const SESSION_KEY = "hsms_text_cutout_revealed_v5";
+const SESSION_KEY = "hsms_liquid_word_loader_v1";
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const COLLAB_CURSORS = [
+  {
+    name: "Principal",
+    color: "#90B96D",
+    textColor: "#122111",
+    keyframesX: ["-34%", "-18%", "-8%", "4%", "-22%", "60%"],
+    keyframesY: ["32px", "-28px", "18px", "-24px", "10px", "-120px"],
+  },
+  {
+    name: "Teacher",
+    color: "#E8EFE4",
+    textColor: "#183816",
+    keyframesX: ["36%", "12%", "-6%", "18%", "34%", "80%"],
+    keyframesY: ["-30px", "26px", "-16px", "20px", "-8px", "-140px"],
+  },
+  {
+    name: "Student",
+    color: "#5EA39E",
+    textColor: "#FFFFFF",
+    keyframesX: ["-4%", "24%", "8%", "-16%", "10%", "-70%"],
+    keyframesY: ["48px", "-12px", "30px", "-32px", "18px", "120px"],
+  },
+] as const;
+
+function CursorArrow({ color }: { color: string }) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      className="drop-shadow-[0_2px_6px_rgba(0,0,0,0.35)]"
+      aria-hidden="true"
+    >
+      <path
+        d="M5 3L19 10.5L12.2 12.6L9.5 19.5L5 3Z"
+        fill={color}
+        stroke="#0F1B0E"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 /**
- * Horizontal Bold Word-Bounce + Last-Word Cutout Zoom Reveal Preloader.
- * 1. Displays "SCHOOL PORTAL" horizontally on a single bold line.
- * 2. Each word bounces/jumps into place one by one ("lafay asbe").
- * 3. Smoothly opens as an SVG mask cutout and zooms straight out of the LAST word
- *    into the main screen (zero fade-out).
+ * Liquid Word Loader Preloader (built with Framer Motion):
+ * - Bold `SCHOOL PORTAL` typography filled by a rising animated liquid SVG wave
+ * - Collaborative role cursors (`Principal`, `Teacher`, `Student`) gliding smoothly across the word
+ * - Smooth numeric progress counter (0% -> 100%)
+ * - Crisp upward curtain slide exit across mobile, tablet & desktop
  */
 export function LogoCutoutReveal({ siteName }: { siteName: string }) {
-  const [visible, setVisible] = useState(false);
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const htmlWordRef = useRef<HTMLDivElement>(null);
-  const maskTextGroupRef = useRef<SVGGElement>(null);
-  const maskCircleRef = useRef<SVGCircleElement>(null);
+  const [phase, setPhase] = useState<"idle" | "loading" | "exit" | "done">("idle");
+  const [progress, setProgress] = useState(0);
 
   const displayText = (siteName || "SCHOOL PORTAL").trim().toUpperCase();
-  const words = displayText.split(/\s+/).filter(Boolean);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
-
-    try {
-      if (window.sessionStorage.getItem(SESSION_KEY) === "1") return;
-      window.sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      // Continue if sessionStorage is unavailable
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPhase("done");
+      return;
     }
 
-    setVisible(true);
+    try {
+      if (window.sessionStorage.getItem(SESSION_KEY) === "1") {
+        setPhase("done");
+        return;
+      }
+      window.sessionStorage.setItem(SESSION_KEY, "1");
+    } catch {
+      // Ignore storage errors
+    }
+
+    setPhase("loading");
   }, []);
 
   useEffect(() => {
-    if (!visible) return;
-
-    const overlay = overlayRef.current;
-    const htmlWord = htmlWordRef.current;
-    const maskTextGroup = maskTextGroupRef.current;
-    const maskCircle = maskCircleRef.current;
-    if (!overlay || !htmlWord || !maskTextGroup || !maskCircle) return;
+    if (phase !== "loading") return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const ctx = gsap.context(() => {
-      const bounceWords = htmlWord.querySelectorAll(".bounce-word");
+    const duration = 2100;
+    const start = performance.now();
+    let rafId = 0;
 
-      gsap.set(bounceWords, {
-        y: 80,
-        scale: 0.88,
-        opacity: 0,
-        transformOrigin: "50% 100%",
-      });
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 2.4);
+      setProgress(Math.round(eased * 100));
 
-      // Aim zoom origin straight at the center of the LAST word on the horizontal line
-      gsap.set(maskTextGroup, {
-        opacity: 0,
-        scale: 1,
-        transformOrigin: "995px 450px",
-      });
-      gsap.set(maskCircle, { attr: { r: 0 } });
+      if (t < 1) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        window.setTimeout(() => {
+          setPhase("exit");
+        }, 180);
+      }
+    };
 
-      const tl = gsap.timeline({
-        onComplete: () => {
-          document.body.style.overflow = prevOverflow;
-          setVisible(false);
-        },
-      });
-
-      // 1. Word-by-word lively bounce-in ("ekta ekta kore lafay asbe")
-      tl.to(
-        bounceWords,
-        {
-          y: 0,
-          scale: 1,
-          opacity: 1,
-          duration: 0.62,
-          stagger: 0.22,
-          ease: "back.out(2.1)",
-        },
-        0.08
-      )
-        // Subtle extra hop settle on each word for playful premium feel
-        .to(
-          bounceWords,
-          {
-            y: -10,
-            duration: 0.14,
-            stagger: 0.22,
-            yoyo: true,
-            repeat: 1,
-            ease: "power1.inOut",
-          },
-          0.32
-        )
-        // 2. Seamlessly switch into the pure transparent cutout window
-        .set(maskTextGroup, { opacity: 1 }, "+=0.18")
-        .to(
-          htmlWord,
-          {
-            opacity: 0,
-            duration: 0.2,
-            ease: "power2.in",
-          },
-          "<"
-        )
-        // 3. Smoothly zoom directly through the LAST word into the main screen (zero fade-out)
-        .to(
-          maskTextGroup,
-          {
-            scale: 78,
-            duration: 1.05,
-            ease: "expo.inOut",
-          },
-          "+=0.06"
-        )
-        // Ensures the final frame clears 100% cleanly past any inner letter gap
-        .to(
-          maskCircle,
-          {
-            attr: { r: 1200 },
-            duration: 0.42,
-            ease: "power3.in",
-          },
-          "-=0.4"
-        );
-    }, overlayRef);
+    rafId = requestAnimationFrame(tick);
 
     return () => {
+      cancelAnimationFrame(rafId);
       document.body.style.overflow = prevOverflow;
-      ctx.revert();
     };
-  }, [visible]);
+  }, [phase]);
 
-  if (!visible) return null;
+  if (phase === "idle" || phase === "done") return null;
 
   return (
-    <div
-      ref={overlayRef}
-      aria-hidden="true"
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden pointer-events-none"
+    <AnimatePresence
+      onExitComplete={() => {
+        document.body.style.overflow = "";
+        setPhase("done");
+      }}
     >
-      {/* Fullscreen Deep Forest Curtain with Horizontal Bold Text Cutout */}
-      <svg
-        className="absolute inset-0 h-full w-full"
-        viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMid slice"
-        fill="none"
-      >
-        <defs>
-          <mask id="hsms-horizontal-text-mask">
-            <rect width="1440" height="900" fill="white" />
-            <g ref={maskTextGroupRef}>
+      {phase === "loading" && (
+        <motion.div
+          key="liquid-word-loader"
+          role="status"
+          aria-label="Loading School Portal"
+          initial={{ y: 0 }}
+          exit={{ y: "-100%" }}
+          transition={{ duration: 0.72, ease: EASE }}
+          className="fixed inset-0 z-[120] flex flex-col items-center justify-center overflow-hidden bg-[#122411] px-4 select-none"
+        >
+          {/* Subtle ambient radial matcha glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute h-[340px] w-[340px] rounded-full bg-[#90B96D]/12 blur-3xl sm:h-[520px] sm:w-[520px]"
+          />
+
+          {/* Center Liquid Word Stage */}
+          <div className="relative flex w-full max-w-[960px] flex-col items-center justify-center">
+            {/* Animated SVG Liquid Wave Fill clipped inside crisp bold typography */}
+            <svg
+              viewBox="0 0 1000 180"
+              className="relative z-10 h-auto w-full max-w-[920px] overflow-visible"
+              aria-hidden="true"
+            >
+              <defs>
+                <clipPath id="liquid-word-clip">
+                  <text
+                    x="500"
+                    y="108"
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fontSize="112"
+                    fontWeight="900"
+                    letterSpacing="-0.03em"
+                    style={{
+                      fontFamily: "var(--font-sans), system-ui, sans-serif",
+                    }}
+                  >
+                    {displayText}
+                  </text>
+                </clipPath>
+                <linearGradient id="liquid-fill-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#C9E2B3" />
+                  <stop offset="45%" stopColor="#90B96D" />
+                  <stop offset="100%" stopColor="#5E9144" />
+                </linearGradient>
+              </defs>
+
+              {/* Ghost Outlined Base Text */}
               <text
-                x="720"
-                y="450"
+                x="500"
+                y="108"
                 textAnchor="middle"
-                dominantBaseline="central"
-                fontSize="148"
+                dominantBaseline="middle"
+                fontSize="112"
                 fontWeight="900"
-                letterSpacing="-0.04em"
-                stroke="black"
-                strokeWidth="8"
-                strokeLinejoin="round"
+                letterSpacing="-0.03em"
+                fill="rgba(232, 239, 228, 0.12)"
+                stroke="rgba(201, 226, 179, 0.3)"
+                strokeWidth="1.5"
                 style={{
                   fontFamily: "var(--font-sans), system-ui, sans-serif",
-                  paintOrder: "stroke fill",
                 }}
-                fill="black"
               >
                 {displayText}
               </text>
-            </g>
-            <circle ref={maskCircleRef} cx="995" cy="450" r="0" fill="black" />
-          </mask>
-        </defs>
 
-        <rect
-          width="1440"
-          height="900"
-          fill="#214A1E"
-          mask="url(#hsms-horizontal-text-mask)"
-        />
-      </svg>
+              {/* Rising Liquid Wave clipped inside the word letters */}
+              <g clipPath="url(#liquid-word-clip)">
+                <motion.g
+                  initial={{ y: 175 }}
+                  animate={{ y: 175 - (progress / 100) * 185 }}
+                  transition={{ ease: "linear", duration: 0.08 }}
+                >
+                  {/* Back translucent wave */}
+                  <motion.path
+                    d="M -200 18 Q -100 0, 0 18 T 200 18 T 400 18 T 600 18 T 800 18 T 1000 18 T 1200 18 T 1400 18 L 1400 280 L -200 280 Z"
+                    fill="#E8EFE4"
+                    fillOpacity="0.35"
+                    animate={{ x: [0, -200] }}
+                    transition={{ duration: 1.6, repeat: Infinity, ease: "linear" }}
+                  />
+                  {/* Front lush matcha liquid wave */}
+                  <motion.path
+                    d="M -200 22 Q -100 40, 0 22 T 200 22 T 400 22 T 600 22 T 800 22 T 1000 22 T 1200 22 T 1400 22 L 1400 280 L -200 280 Z"
+                    fill="url(#liquid-fill-grad)"
+                    animate={{ x: [-200, 0] }}
+                    transition={{ duration: 1.25, repeat: Infinity, ease: "linear" }}
+                  />
+                </motion.g>
+              </g>
+            </svg>
 
-      {/* Single Horizontal Bold Line — Words bounce in one by one */}
-      <div
-        ref={htmlWordRef}
-        className="relative z-10 flex w-full max-w-[1440px] select-none items-center justify-center gap-[0.26em] whitespace-nowrap px-6 font-sans font-black leading-none tracking-[-0.04em]"
-        style={{ fontSize: "clamp(2.4rem, 9.8vw, 9.2rem)" }}
-      >
-        {words.map((word, idx) => (
-          <span
-            key={`${word}-${idx}`}
-            className="bounce-word inline-block will-change-transform"
-            style={{
-              color: idx === words.length - 1 ? "#90B96D" : "#E8EFE4",
-            }}
-          >
-            {word}
-          </span>
-        ))}
-      </div>
-    </div>
+            {/* Collaborative Animated Cursors gliding across the word */}
+            <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+              {COLLAB_CURSORS.map((cursor, idx) => (
+                <motion.div
+                  key={cursor.name}
+                  initial={{ opacity: 0, scale: 0.7 }}
+                  animate={{
+                    opacity: [0, 1, 1, 1, 1, 0],
+                    scale: [0.7, 1, 1, 1, 0.95, 0.8],
+                    x: [...cursor.keyframesX],
+                    y: [...cursor.keyframesY],
+                  }}
+                  transition={{
+                    duration: 2.2,
+                    delay: idx * 0.12,
+                    ease: EASE,
+                    times: [0, 0.15, 0.4, 0.65, 0.88, 1],
+                  }}
+                  className="absolute flex items-start gap-1"
+                >
+                  <CursorArrow color={cursor.color} />
+                  <span
+                    className="mt-2.5 rounded-full px-2 py-0.5 font-mono text-[10px] font-bold shadow-md sm:text-[11px]"
+                    style={{
+                      backgroundColor: cursor.color,
+                      color: cursor.textColor,
+                    }}
+                  >
+                    {cursor.name}
+                  </span>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Crisp Bottom Progress Counter */}
+          <div className="relative z-10 mt-8 flex w-full max-w-[260px] flex-col items-center gap-2.5 sm:mt-10 sm:max-w-[320px]">
+            <div className="h-[3px] w-full overflow-hidden rounded-full bg-white/15">
+              <motion.div
+                className="h-full rounded-full bg-[#C9E2B3]"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+            <div className="flex w-full items-center justify-between font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C9E2B3]/85">
+              <span>Loading</span>
+              <span className="tabular-nums text-white">{progress}%</span>
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

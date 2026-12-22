@@ -56,15 +56,18 @@ export function BrandWordmark({
   className,
   iconSize = 34,
   hideText = false,
+  variant = "default",
 }: {
   siteName: string;
   className?: string;
   iconSize?: number;
   hideText?: boolean;
+  variant?: "default" | "light";
 }) {
   const words = (siteName || "School Portal").trim().split(/\s+/);
   const firstWord = words[0] ?? "SCHOOL";
   const restWords = words.slice(1).join(" ");
+  const isLight = variant === "light";
 
   return (
     <span
@@ -79,10 +82,24 @@ export function BrandWordmark({
       />
       {!hideText && (
         <span className="inline-flex flex-col leading-none">
-          <span className="inline-flex items-baseline gap-1 text-[18px] font-black uppercase tracking-[-0.04em]">
-            <span className="text-[#214A1E]">{firstWord}</span>
+          <span className="inline-flex items-baseline gap-1 text-[15px] font-black uppercase tracking-[-0.04em] sm:text-[18px]">
+            <span
+              className={cn(
+                "transition-colors duration-300",
+                isLight ? "text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]" : "text-[#214A1E] dark:text-[#E8EFE4]"
+              )}
+            >
+              {firstWord}
+            </span>
             {restWords && (
-              <span className="font-semibold text-[#335C30]">{restWords}</span>
+              <span
+                className={cn(
+                  "font-semibold transition-colors duration-300",
+                  isLight ? "text-[#C9E2B3] drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]" : "text-[#335C30] dark:text-[#90B96D]"
+                )}
+              >
+                {restWords}
+              </span>
             )}
             <span className="ml-0.5 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#90B96D]" />
           </span>

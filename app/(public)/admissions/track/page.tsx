@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ensureSiteConfig } from "@/lib/db/context";
 import { PublicHeader } from "@/components/directory/public-header";
 import { TrackApplicationForm } from "@/components/admissions/track-application-form";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
+
+export const metadata: Metadata = {
+  title: "Track Admission Application",
+  description:
+    "Check your online school admission application status using your tracking code and guardian phone number.",
+};
 
 export const dynamic = "force-dynamic";
 
@@ -24,8 +31,8 @@ export default async function TrackAdmissionPage({
     <>
       <PublicHeader siteName={siteName} />
       <SmoothScroll>
-        <div className="flex min-h-screen flex-col bg-background pt-[72px] text-foreground">
-          <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-10 sm:px-8 lg:py-14">
+        <div className="dashboard-typography flex min-h-dvh flex-col bg-background pt-[calc(4.5rem+env(safe-area-inset-top,0px))] text-foreground">
+          <main className="mx-auto w-full max-w-2xl flex-1 px-4 py-8 pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))] sm:px-8 sm:py-10 lg:py-14">
           <Link
             href={backHref}
             className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground"

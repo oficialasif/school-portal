@@ -25,11 +25,11 @@ export function VerifyLookupForm({ initialCode = "" }: { initialCode?: string })
         value={code}
         onChange={(e) => setCode(e.target.value)}
         placeholder="DOC-2026-XXXXXXXX"
-        className="h-11 flex-1 rounded-xl border border-border bg-background px-4 font-mono text-[14px] uppercase text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring"
+        className="h-12 w-full rounded-xl border border-border bg-background px-4 font-mono text-[16px] uppercase text-foreground placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring sm:h-11 sm:flex-1 sm:text-[14px]"
       />
       <button
         type="submit"
-        className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-[#90B96D] px-6 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#12a17b]"
+        className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[#214A1E] px-6 text-[14px] font-bold text-[#E8EFE4] transition-colors hover:bg-[#335C30] sm:h-11 sm:text-[13.5px]"
       >
         <ShieldCheck className="h-4 w-4" />
         Verify Document

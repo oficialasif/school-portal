@@ -105,10 +105,10 @@ export function ThemeSettingsForm({ initial }: { initial: SiteThemesInput }) {
         <div className="flex items-center gap-2">
           <Palette className="h-4 w-4 text-primary" strokeWidth={1.75} />
           <div>
-            <h2 className="text-[14px] font-semibold text-foreground">
+            <h2 className="text-[16px] font-bold text-foreground">
               {t("globalThemePresets")}
             </h2>
-            <p className="text-[12px] text-muted-foreground">
+            <p className="text-[13.5px] font-medium text-muted-foreground">
               Pick a preset or fine-tune colors below. Applies site-wide unless a portal has its own override.
             </p>
           </div>
@@ -189,10 +189,10 @@ export function ThemeSettingsForm({ initial }: { initial: SiteThemesInput }) {
 
       <section className="rounded-xl border border-border bg-card p-5 space-y-4">
         <div>
-          <h2 className="text-[14px] font-semibold text-foreground">
+          <h2 className="text-[16px] font-bold text-foreground">
             {t("perPortalThemes")}
           </h2>
-          <p className="mt-0.5 text-[12px] text-muted-foreground">
+          <p className="mt-0.5 text-[13.5px] font-medium text-muted-foreground">
             Assign a distinct theme preset to each portal independently.
           </p>
         </div>

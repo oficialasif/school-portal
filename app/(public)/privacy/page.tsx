@@ -1,10 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "How School Portal protects student, guardian, staff, and institutional data with strict tenant isolation.",
+};
 
 export default function PrivacyPage() {
   return (
     <SmoothScroll>
-      <main className="mx-auto min-h-screen w-full max-w-2xl px-6 py-12 sm:py-16">
+      <main className="dashboard-typography mx-auto min-h-dvh w-full max-w-2xl px-4 py-10 pt-[calc(2rem+env(safe-area-inset-top,0px))] pb-[calc(2.5rem+env(safe-area-inset-bottom,0px))] sm:px-6 sm:py-16">
         <Link href="/" className="text-[13px] text-muted-foreground hover:text-foreground">
           ← Back
         </Link>

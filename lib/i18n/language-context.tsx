@@ -1,8 +1,9 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { SITE_METADATA, type Locale } from "./site-metadata";
 
-export type Locale = "en" | "bn";
+export type { Locale };
 
 const LANG_COOKIE = "sms_lang";
 
@@ -453,6 +454,22 @@ const LanguageContext = createContext<LanguageContextValue>({
   t: (key) => DICT.en[key] ?? key,
 });
 
+function syncDocumentTitle(next: Locale) {
+  const target = SITE_METADATA[next];
+  const other = SITE_METADATA[next === "en" ? "bn" : "en"];
+  const current = document.title;
+
+  if (!current || current === target.title || current === other.title) {
+    document.title = target.title;
+    return;
+  }
+
+  const otherSuffix = ` | ${other.brand}`;
+  if (current.endsWith(otherSuffix)) {
+    document.title = `${current.slice(0, -otherSuffix.length)} | ${target.brand}`;
+  }
+}
+
 export function LanguageProvider({
   initialLocale = "en",
   children,
@@ -464,11 +481,13 @@ export function LanguageProvider({
 
   useEffect(() => {
     document.documentElement.lang = locale;
+    syncDocumentTitle(locale);
   }, [locale]);
 
   const setLocale = (next: Locale) => {
     setLocaleState(next);
     document.documentElement.lang = next;
+    syncDocumentTitle(next);
     const secure = window.location.protocol === "https:" ? "; Secure" : "";
     document.cookie = `${LANG_COOKIE}=${next}; Path=/; Max-Age=${60 * 60 * 24 * 365}; SameSite=Lax${secure}`;
   };

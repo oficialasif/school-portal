@@ -18,13 +18,35 @@ export interface SchoolAuthenticatedContext extends AuthenticatedContext {
   schoolId: string;
 }
 
+function isTransientDbError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const err = error as { code?: string; message?: string; cause?: { code?: string } };
+  const msg = err.message ?? "";
+  return (
+    err.code === "P1017" ||
+    err.code === "P1001" ||
+    err.code === "ECONNRESET" ||
+    err.cause?.code === "P1017" ||
+    err.cause?.code === "ECONNRESET" ||
+    msg.includes("Failed to get session") ||
+    msg.includes("Server has closed the connection")
+  );
+}
+
 /**
  * Fetches the active Better Auth session and verifies the user record is still active in Postgres.
+ * Retries once on transient serverless Postgres connection drops (e.g. Neon P1017).
  */
 export async function getCurrentUser(): Promise<AuthenticatedContext | null> {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const reqHeaders = await headers();
+  let session: Awaited<ReturnType<typeof auth.api.getSession>> = null;
+
+  try {
+    session = await auth.api.getSession({ headers: reqHeaders });
+  } catch (error) {
+    if (!isTransientDbError(error)) throw error;
+    session = await auth.api.getSession({ headers: reqHeaders });
+  }
 
   if (!session?.user?.id) return null;
 

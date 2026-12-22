@@ -50,9 +50,9 @@ export function PublicHeader({ siteName }: { siteName: string }) {
         opacity: navVisible ? 1 : 0,
       }}
       transition={{ duration: 0.32, ease: EASE }}
-      className="pointer-events-none fixed inset-x-0 top-4 z-40 px-4 sm:px-8"
+      className="pointer-events-none fixed inset-x-0 top-[calc(0.75rem+env(safe-area-inset-top,0px))] z-40 px-3 sm:top-4 sm:px-8"
     >
-      <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-3">
+      <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-2 sm:gap-3">
         <motion.div
           whileHover={{ y: -1, scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
@@ -66,7 +66,7 @@ export function PublicHeader({ siteName }: { siteName: string }) {
 
         <nav
           aria-label="Primary"
-          className="pointer-events-auto hidden items-center gap-1 rounded-full border border-[#214A1E]/12 bg-[#E8EFE4]/88 p-1.5 shadow-[0_12px_34px_-14px_rgba(33,74,30,0.28)] backdrop-blur-md md:flex"
+          className="pointer-events-auto hidden items-center gap-1 rounded-full border border-[#214A1E]/12 bg-[#E8EFE4]/88 p-1.5 shadow-[0_12px_34px_-14px_rgba(33,74,30,0.28)] backdrop-blur-md lg:flex"
         >
           {navItems.map((item) => (
             <Link000
@@ -79,7 +79,7 @@ export function PublicHeader({ siteName }: { siteName: string }) {
           ))}
         </nav>
 
-        <div className="pointer-events-auto flex items-center gap-3">
+        <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 sm:gap-3">
           <motion.div
             whileHover={{ scale: 1.08, y: -1 }}
             whileTap={{ scale: 0.94 }}
@@ -102,7 +102,7 @@ export function PublicHeader({ siteName }: { siteName: string }) {
             >
               <Link
                 href="/login"
-                className="group relative inline-flex h-10 items-center justify-center overflow-hidden rounded-full bg-[#214A1E] px-6 text-[13px] font-bold tracking-[-0.01em] text-[#E8EFE4] shadow-[0_12px_28px_-12px_rgba(33,74,30,0.55)] transition-colors duration-200 hover:bg-[#335C30]"
+                className="group relative inline-flex h-9 items-center justify-center overflow-hidden rounded-full bg-[#214A1E] px-4 text-[12px] font-bold tracking-[-0.01em] text-[#E8EFE4] shadow-[0_12px_28px_-12px_rgba(33,74,30,0.55)] transition-colors duration-200 hover:bg-[#335C30] sm:h-10 sm:px-6 sm:text-[13px]"
               >
                 <span
                   aria-hidden="true"

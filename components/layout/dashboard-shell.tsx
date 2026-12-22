@@ -150,13 +150,20 @@ export function DashboardShell({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
 
   const role = detectRole(pathname);
   const currentPortal = PORTALS.find((p) => p.role === role) ?? PORTALS[0];
   const navItems = NAV_BY_ROLE[role];
+
+  // For the native-style mobile bottom tab bar:
+  // Roles with <= 4 items show all directly; Principal shows 4 core items + "More" drawer trigger.
+  const hasMoreTab = navItems.length > 4;
+  const mobileTabItems = hasMoreTab
+    ? [navItems[0], navItems[3], navItems[1], navItems[7]].filter(Boolean)
+    : navItems;
 
   // Resolve per-portal theme preset if Admin assigned one; otherwise fall back to global theme
   const assignedPreset = getPresetById(portalThemes[role]);
@@ -174,9 +181,9 @@ export function DashboardShell({
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between p-4">
+    <div className="flex h-full flex-col justify-between overflow-y-auto p-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] scroll-contain">
       <div>
-        <div className="flex h-10 items-center justify-between px-2">
+        <div className="flex h-11 items-center justify-between px-2">
           <Link href="/portal" className="inline-flex items-center">
             <BrandWordmark siteName={siteName} className="text-[17px]" />
           </Link>
@@ -184,13 +191,13 @@ export function DashboardShell({
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close navigation"
-            className="text-muted-foreground hover:text-foreground lg:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground lg:hidden"
           >
-            <X className="h-4 w-4" strokeWidth={1.5} />
+            <X className="h-5 w-5" strokeWidth={1.75} />
           </button>
         </div>
 
-        <nav className="mt-6 flex flex-col gap-1" aria-label="Primary navigation">
+        <nav className="mt-5 flex flex-col gap-1" aria-label="Primary navigation">
           {navItems.map((item) => {
             const Icon = ICONS[item.icon];
             const active =
@@ -201,20 +208,20 @@ export function DashboardShell({
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
-                  "relative flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[14px] transition-colors",
+                  "relative flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] transition-colors lg:h-10 lg:gap-2.5 lg:rounded-lg lg:px-2.5 lg:text-[14.5px]",
                   active
-                    ? "font-medium text-sidebar-accent-foreground"
-                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+                    ? "font-bold text-sidebar-accent-foreground"
+                    : "font-medium text-foreground/75 hover:bg-muted/70 hover:text-foreground"
                 )}
               >
                 {active && (
                   <motion.span
                     layoutId={`sidebar-active-${role}`}
                     transition={{ duration: 0.2, ease: EASE }}
-                    className="absolute inset-0 -z-10 rounded-lg bg-sidebar-accent"
+                    className="absolute inset-0 -z-10 rounded-xl bg-sidebar-accent lg:rounded-lg"
                   />
                 )}
-                <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+                <Icon className="h-[18px] w-[18px] shrink-0 lg:h-4 lg:w-4" strokeWidth={1.6} />
                 <span className="truncate">{t(item.label)}</span>
               </Link>
             );
@@ -248,9 +255,9 @@ export function DashboardShell({
   );
 
   return (
-    <div style={activeThemeVars} className="flex min-h-screen bg-background">
+    <div style={activeThemeVars} className="dashboard-typography flex min-h-dvh bg-background">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 border-r border-sidebar-border bg-sidebar lg:block print:hidden">
+      <aside className="sticky top-0 hidden h-dvh w-[248px] shrink-0 border-r border-sidebar-border bg-sidebar lg:block print:hidden">
         {sidebarContent}
       </aside>
 
@@ -264,14 +271,14 @@ export function DashboardShell({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 z-40 bg-black/25 lg:hidden"
+              className="fixed inset-0 z-40 bg-black/35 backdrop-blur-[2px] lg:hidden"
             />
             <motion.aside
-              initial={{ x: -260 }}
+              initial={{ x: "-100%" }}
               animate={{ x: 0 }}
-              exit={{ x: -260 }}
-              transition={{ duration: 0.24, ease: EASE }}
-              className="fixed inset-y-0 left-0 z-50 w-[260px] border-r border-sidebar-border bg-sidebar lg:hidden"
+              exit={{ x: "-100%" }}
+              transition={{ duration: 0.26, ease: EASE }}
+              className="fixed inset-y-0 left-0 z-50 h-dvh w-[min(280px,84vw)] border-r border-sidebar-border bg-sidebar pt-[env(safe-area-inset-top,0px)] shadow-2xl lg:hidden"
             >
               {sidebarContent}
             </motion.aside>
@@ -281,27 +288,27 @@ export function DashboardShell({
 
       {/* Main area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-background/90 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 flex min-h-14 items-center justify-between gap-2 border-b border-border bg-background/92 px-3 pt-[env(safe-area-inset-top,0px)] backdrop-blur-xl sm:px-6 lg:px-8 print:hidden">
+          <div className="flex min-w-0 items-center gap-2.5">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation"
-              className="text-muted-foreground hover:text-foreground lg:hidden"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-foreground active:bg-muted lg:hidden"
             >
-              <Menu className="h-5 w-5" strokeWidth={1.5} />
+              <Menu className="h-5 w-5" strokeWidth={1.75} />
             </button>
-            <span className="text-[14px] font-medium text-foreground">
+            <span className="truncate text-[16px] font-bold tracking-[-0.015em] text-foreground">
               {currentPortal.label}
             </span>
           </div>
 
-          <div className="flex items-center gap-2.5 print:hidden">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
             <NotificationBell />
             <ThemeToggle />
             <LanguageSwitcher />
             {devPreview && (
-              <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+              <span className="hidden items-center gap-1.5 rounded-md border border-border bg-card px-2 py-0.5 font-mono text-[11px] text-muted-foreground sm:inline-flex">
                 <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                 Dev mode
               </span>
@@ -312,9 +319,63 @@ export function DashboardShell({
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-3.5 py-5 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] sm:px-6 sm:py-6 lg:px-8 lg:pb-8">
           {children}
         </main>
+
+        {/* Native-style Mobile Bottom Tab Bar */}
+        <nav
+          aria-label="Bottom navigation"
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-border/80 bg-card/92 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-8px_24px_-12px_rgba(21,36,20,0.16)] backdrop-blur-xl lg:hidden print:hidden"
+        >
+          <div className="mx-auto flex h-16 max-w-lg items-stretch justify-around px-1">
+            {mobileTabItems.map((item) => {
+              const Icon = ICONS[item.icon];
+              const active = !item.href.includes("#") && pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 transition-colors active:scale-95",
+                    active
+                      ? "text-primary"
+                      : "text-muted-foreground"
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "flex h-7 w-12 items-center justify-center rounded-full transition-colors",
+                      active && "bg-primary/12"
+                    )}
+                  >
+                    <Icon className="h-[19px] w-[19px]" strokeWidth={active ? 2.2 : 1.7} />
+                  </span>
+                  <span className={cn("max-w-full truncate text-[11.5px] leading-none", active ? "font-bold" : "font-semibold")}>
+                    {t(item.label)}
+                  </span>
+                </Link>
+              );
+            })}
+            {hasMoreTab && (
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                className={cn(
+                  "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 transition-colors active:scale-95",
+                  mobileOpen ? "text-primary" : "text-muted-foreground"
+                )}
+              >
+                <span className="flex h-7 w-12 items-center justify-center rounded-full">
+                  <Menu className="h-[19px] w-[19px]" strokeWidth={1.75} />
+                </span>
+                <span className="max-w-full truncate text-[10.5px] font-medium leading-none">
+                  {locale === "bn" ? "আরও" : "More"}
+                </span>
+              </button>
+            )}
+          </div>
+        </nav>
       </div>
     </div>
   );
