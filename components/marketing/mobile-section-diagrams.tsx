@@ -1,8 +1,8 @@
 ﻿"use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowUpRight,
   BookOpen,
@@ -331,6 +331,37 @@ export function MobileRolesDiagram() {
 
   const [activeId, setActiveId] = useState(roles[0].id);
   const activeRole = roles.find((r) => r.id === activeId) ?? roles[0];
+  const scrollWrapRef = useRef<HTMLDivElement>(null);
+
+  // Scroll-driven animation: center hub stays anchored while petals glide inward & lock
+  const { scrollYProgress } = useScroll({
+    target: scrollWrapRef,
+    offset: ["start 92%", "center 52%"],
+  });
+
+  const hubScale = useTransform(scrollYProgress, [0, 1], [0.9, 1]);
+  const legendOpacity = useTransform(scrollYProgress, [0.45, 0.95], [0, 1]);
+  const legendY = useTransform(scrollYProgress, [0.45, 0.95], [14, 0]);
+
+  // Individual radial offsets so each wedge slides cleanly from outside toward center on scroll
+  const w0x = useTransform(scrollYProgress, [0, 1], [28, 0]);
+  const w0y = useTransform(scrollYProgress, [0, 1], [-46, 0]);
+  const w1x = useTransform(scrollYProgress, [0, 1], [54, 0]);
+  const w1y = useTransform(scrollYProgress, [0, 1], [12, 0]);
+  const w2x = useTransform(scrollYProgress, [0, 1], [32, 0]);
+  const w2y = useTransform(scrollYProgress, [0, 1], [48, 0]);
+  const w3x = useTransform(scrollYProgress, [0, 1], [-36, 0]);
+  const w3y = useTransform(scrollYProgress, [0, 1], [48, 0]);
+  const w4x = useTransform(scrollYProgress, [0, 1], [-54, 0]);
+  const w4y = useTransform(scrollYProgress, [0, 1], [-18, 0]);
+  const wedgeOffsets = [
+    { x: w0x, y: w0y },
+    { x: w1x, y: w1y },
+    { x: w2x, y: w2y },
+    { x: w3x, y: w3y },
+    { x: w4x, y: w4y },
+  ];
+  const wedgeOpacity = useTransform(scrollYProgress, [0, 0.75], [0.3, 1]);
 
   const CX = 160;
   const CY = 160;
@@ -340,7 +371,10 @@ export function MobileRolesDiagram() {
   const GAP = 7;
 
   return (
-    <div className="mx-auto flex w-full max-w-[380px] flex-col items-center">
+    <div
+      ref={scrollWrapRef}
+      className="mx-auto flex w-full max-w-[380px] flex-col items-center"
+    >
       <div className="relative aspect-square w-full max-w-[320px] sm:max-w-[360px]">
         <svg viewBox="0 0 320 320" className="h-full w-full overflow-visible">
           <defs>
@@ -363,30 +397,36 @@ export function MobileRolesDiagram() {
             );
 
             return (
-              <path
+              <motion.path
                 key={role.id}
                 d={d}
                 fill={role.color}
-                opacity={isActive ? 1 : 0.84}
                 stroke={role.color}
                 strokeWidth="12"
                 strokeLinejoin="round"
+                style={{
+                  x: wedgeOffsets[idx].x,
+                  y: wedgeOffsets[idx].y,
+                  opacity: isActive ? wedgeOpacity : 0.84,
+                }}
                 onClick={() => setActiveId(role.id)}
-                className="cursor-pointer transition-all duration-300"
+                className="cursor-pointer transition-all duration-200"
               />
             );
           })}
 
-          <circle cx={CX} cy={CY} r="76" className="fill-card" filter="url(#hub-shadow)" />
-          <circle
-            cx={CX}
-            cy={CY}
-            r="70"
-            fill="none"
-            stroke={activeRole.color}
-            strokeOpacity="0.18"
-            strokeWidth="2"
-          />
+          <motion.g style={{ scale: hubScale, transformOrigin: "160px 160px" }}>
+            <circle cx={CX} cy={CY} r="76" className="fill-card" filter="url(#hub-shadow)" />
+            <circle
+              cx={CX}
+              cy={CY}
+              r="70"
+              fill="none"
+              stroke={activeRole.color}
+              strokeOpacity="0.18"
+              strokeWidth="2"
+            />
+          </motion.g>
         </svg>
 
         {roles.map((role, idx) => {
@@ -395,7 +435,7 @@ export function MobileRolesDiagram() {
           const isActive = role.id === activeId;
           const pos = polarToCartesian(CX, CY, isActive ? 120 : 118, midDeg);
           return (
-            <button
+            <motion.button
               key={role.id}
               type="button"
               aria-label={role.label}
@@ -403,6 +443,9 @@ export function MobileRolesDiagram() {
               style={{
                 left: `${(pos.x / 320) * 100}%`,
                 top: `${(pos.y / 320) * 100}%`,
+                x: wedgeOffsets[idx].x,
+                y: wedgeOffsets[idx].y,
+                opacity: wedgeOpacity,
               }}
               className="absolute flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-white transition-transform active:scale-90"
             >
@@ -410,11 +453,14 @@ export function MobileRolesDiagram() {
                 className={isActive ? "h-7 w-7" : "h-6 w-6"}
                 strokeWidth={isActive ? 2.2 : 1.9}
               />
-            </button>
+            </motion.button>
           );
         })}
 
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <motion.div
+          style={{ scale: hubScale }}
+          className="pointer-events-none absolute inset-0 flex items-center justify-center"
+        >
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={`${activeRole.id}-${locale}`}
@@ -438,10 +484,13 @@ export function MobileRolesDiagram() {
               </span>
             </motion.div>
           </AnimatePresence>
-        </div>
+        </motion.div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+      <motion.div
+        style={{ opacity: legendOpacity, y: legendY }}
+        className="mt-4 flex flex-wrap items-center justify-center gap-2"
+      >
         {roles.map((role) => {
           const isActive = role.id === activeId;
           return (
@@ -464,7 +513,7 @@ export function MobileRolesDiagram() {
             </button>
           );
         })}
-      </div>
+      </motion.div>
     </div>
   );
 }

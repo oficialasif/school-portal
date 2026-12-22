@@ -216,21 +216,7 @@ export function LandingContent({ siteName }: { siteName: string }) {
             clearProps: "transform",
           },
           "-=0.25"
-        )
-        .from(
-          ".hero-students-frame",
-          { y: 24, opacity: 0, scale: 0.97, duration: 0.7, ease: "power3.out" },
-          0.12
         );
-
-      // Gentle ambient float micro-animation on the hero students image
-      gsap.to(".hero-students-float", {
-        y: -7,
-        duration: 3.2,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
 
       // Subtle scroll-triggered micro-reveal for section eyebrows
       gsap.utils.toArray<HTMLElement>(".gsap-eyebrow").forEach((el) => {
@@ -247,39 +233,67 @@ export function LandingContent({ siteName }: { siteName: string }) {
         });
       });
 
-      // 1. Multi-layer Hero Parallax
-      gsap.to(".parallax-hero-bg-word", {
-        xPercent: -12,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".gsap-hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.6,
-        },
+      // Remove dead legacy student-cutout tweens; add clean responsive parallax via matchMedia
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 768px)", () => {
+        gsap.to(".parallax-hero-copy", {
+          yPercent: -14,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".gsap-hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.55,
+          },
+        });
+
+        // Subtle bounded parallax so the photo never reveals an empty top/bottom edge
+        gsap.fromTo(
+          ".parallax-hero-media",
+          { yPercent: -3, scale: 1.02 },
+          {
+            yPercent: 6,
+            scale: 1.07,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".gsap-hero",
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.65,
+            },
+          }
+        );
       });
 
-      gsap.to(".parallax-hero-copy", {
-        yPercent: -18,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".gsap-hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.55,
-        },
-      });
+      mm.add("(max-width: 767px)", () => {
+        // Gentle, silky mobile parallax (no giant gap or jarring jump on touch scroll)
+        gsap.to(".parallax-hero-copy", {
+          y: -28,
+          opacity: 0.85,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".gsap-hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.35,
+          },
+        });
 
-      gsap.to(".parallax-hero-media", {
-        yPercent: 14,
-        scale: 1.045,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".gsap-hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.7,
-        },
+        gsap.fromTo(
+          ".parallax-hero-media",
+          { yPercent: -2 },
+          {
+            yPercent: 4,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".gsap-hero",
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.4,
+            },
+          }
+        );
       });
 
       // 2. Scroll-linked horizontal kinetic marquee strip
@@ -594,10 +608,10 @@ export function LandingContent({ siteName }: { siteName: string }) {
               id="home"
               className="gsap-hero relative flex h-svh max-h-[980px] min-h-[580px] flex-col justify-center overflow-hidden bg-[#152414] pt-[calc(4.5rem+env(safe-area-inset-top,0px))] pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:h-auto md:max-h-none md:min-h-[560px] md:py-24 lg:min-h-[calc(100svh-50px)] lg:py-20"
             >
-              {/* Full-bleed Auto-Looping Carousel Background with Cross-Fade + Ken Burns Zoom */}
+              {/* Full-bleed Auto-Looping Carousel Background with Overscan Bleed (never exposes top/bottom edge on parallax) */}
               <div
                 aria-hidden="true"
-                className="parallax-hero-media pointer-events-none absolute inset-0 z-0 will-change-transform"
+                className="parallax-hero-media pointer-events-none absolute -inset-y-[8%] inset-x-0 z-0 will-change-transform"
               >
                 <AnimatePresence mode="sync" initial={false}>
                   <motion.div

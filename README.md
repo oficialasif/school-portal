@@ -1,19 +1,19 @@
 <div align="center">
 
 <!-- Animated Waving Header Banner -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:FF6B35,50:FF8A5C,100:16B88D&height=210&section=header&text=School%20Portal&fontSize=58&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Smart%20School%20%E2%80%A2%20Simple%20%E2%80%A2%20Organized&descAlignY=58&descSize=20" alt="School Portal Banner" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:214A1E,50:335C30,100:90B96D&height=210&section=header&text=School%20Portal&fontSize=58&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Bangladesh's%20Best%20Academic%20Management&descAlignY=58&descSize=20" alt="School Portal Banner" />
 
 <!-- Animated Typing Tagline -->
 <a href="https://oficialasif.vercel.app">
-  <img src="https://readme-typing-svg.demolab.com?font=Plus+Jakarta+Sans&weight=700&size=22&duration=2800&pause=900&color=FF6B35&center=true&vCenter=true&width=640&lines=Everything+Your+High+School+Needs+in+One+Place;Attendance+%E2%80%A2+Exams+%E2%80%A2+Fees+%E2%80%A2+Guardians;Fast%2C+Private+%26+Easy+to+Use+in+Bangla+%26+English" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=IBM+Plex+Mono&weight=700&size=20&duration=2800&pause=900&color=214A1E&center=true&vCenter=true&width=640&lines=Everything+Your+School+%26+College+Needs+in+One+Place;Attendance+%E2%80%A2+Exams+%E2%80%A2+Fees+%E2%80%A2+Guardians;Mobile-Native+%E2%80%A2+Fast+%E2%80%A2+Bangla+%26+English" alt="Typing SVG" />
 </a>
 
 <br />
 
 <!-- Colorful Status Badges -->
-![Status](https://img.shields.io/badge/Status-Under%20Development%20(Phase%201)-FF6B35?style=for-the-badge&logo=rocket&logoColor=white)
-![Language](https://img.shields.io/badge/Language-Bangla%20%26%20English-16B88D?style=for-the-badge&logo=googletranslate&logoColor=white)
-![Theme](https://img.shields.io/badge/Theme-Light%20%26%20Dark%20Mode-121518?style=for-the-badge&logo=sparkles&logoColor=FF6B35)
+![Status](https://img.shields.io/badge/Status-v2%20Active%20Development-214A1E?style=for-the-badge&logo=rocket&logoColor=white)
+![Language](https://img.shields.io/badge/Language-Bangla%20%26%20English-90B96D?style=for-the-badge&logo=googletranslate&logoColor=152414)
+![Theme](https://img.shields.io/badge/Theme-Light%20%26%20Dark%20Mode-152414?style=for-the-badge&logo=sparkles&logoColor=C9E2B3)
 
 </div>
 
@@ -86,7 +86,9 @@ No more scattered registers, confusing spreadsheets, or missed updates — every
 | 🎭 **Custom Themes** | Beautiful color presets that can be tailored for each workspace |
 | 🔒 **Privacy First** | Invite-only accounts with mandatory first-login password change |
 | 🖨️ **Print Ready** | Clean layouts ready for report cards and payment receipts |
-| 📱 **Responsive Design** | Works smoothly on desktop, tablet, and mobile screens |
+| 📱 **Mobile-Native App Feel** | Bottom tab bar, Spotlight search overlay, PWA manifest, and safe-area insets |
+| ✨ **Liquid Word Loader & Diagrams** | Framer Motion liquid wave preloader, interactive S-Curve, Ring, and Wavy Petal infographics |
+| 🔤 **Custom Typography** | Local `IBM Plex Mono` (English) and `ShohidTahmidTamin` (Bangla) fonts |
 
 </div>
 
@@ -94,23 +96,23 @@ No more scattered registers, confusing spreadsheets, or missed updates — every
 
 ## 🚦 Project Status
 
-> **Phase 1 — Under Development**  
-> Core school, academic, attendance, exam, fee, guardian, student, and customization experiences are actively being refined and tested.
+> **v2 — Active Refinement & Mobile-Native Experience**  
+> Core multi-school, academic, attendance, exam, fee, guardian, and student workflows are live and actively refined—now featuring responsive mobile-native navigation, interactive visual diagrams, scroll-driven animations, auto-looping hero carousel, dynamic Bangla/English page titles, custom 404, and hardened database session handling.
 
 ---
 
 <div align="center">
 
 <!-- Developer Portfolio & Credit -->
-### 👨‍💻 Developed by
+### 👨‍💻 Developer
 
 <a href="https://oficialasif.vercel.app" target="_blank">
-  <img src="https://img.shields.io/badge/Asif%20Mahmud-Visit%20Portfolio-FF6B35?style=for-the-badge&logo=vercel&logoColor=white" alt="Asif Mahmud Portfolio" />
+  <img src="https://img.shields.io/badge/Asif%20Mahmud-Visit%20Portfolio-214A1E?style=for-the-badge&logo=vercel&logoColor=white" alt="Asif Mahmud Portfolio" />
 </a>
 
-**© 2026 School Portal · Asif Mahmud. All rights reserved.**
+**© 2027 School Portal · Developer: Asif Mahmud.**
 
 <!-- Animated Waving Footer -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:16B88D,50:FF8A5C,100:FF6B35&height=120&section=footer" alt="Footer Wave" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:90B96D,50:335C30,100:214A1E&height=120&section=footer" alt="Footer Wave" />
 
 </div>
