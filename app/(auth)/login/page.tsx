@@ -12,7 +12,7 @@ export default async function LoginPage() {
   const siteName = siteConfig?.siteName ?? "School Portal";
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-between overflow-hidden bg-gradient-to-b from-[#FFF3EC] via-[#FFF8F4] to-background px-5 py-8 sm:px-8 dark:from-[#161c1b] dark:via-[#121716] dark:to-background">
+    <main className="relative flex min-h-screen flex-col items-center justify-between overflow-hidden bg-gradient-to-b from-[#E8EFE4] via-[#EFF4EC] to-background px-5 py-8 sm:px-8 dark:from-[#161c1b] dark:via-[#121716] dark:to-background">
       {/* Subtle top-right toggles */}
       <div className="fixed right-5 top-5 z-20 flex items-center gap-2">
         <ThemeToggle />
@@ -21,11 +21,11 @@ export default async function LoginPage() {
       {/* Subtle decorative ambient blobs */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 h-[360px] w-[680px] -translate-x-1/2 rounded-full bg-[#FF6B35]/[0.08] blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/2 h-[360px] w-[680px] -translate-x-1/2 rounded-full bg-[#214A1E]/[0.08] blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-1/4 h-[260px] w-[420px] rounded-full bg-[#16B88D]/[0.08] blur-3xl"
+        className="pointer-events-none absolute bottom-0 right-1/4 h-[260px] w-[420px] rounded-full bg-[#90B96D]/[0.08] blur-3xl"
       />
 
       {/* Centered Brand Wordmark matching Home Page */}

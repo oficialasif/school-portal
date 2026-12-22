@@ -257,7 +257,7 @@ export function AcademicV2Manager({
                 key={g.id}
                 className="inline-flex items-center gap-2 rounded-full border border-border bg-background px-3.5 py-1.5 text-[12.5px] font-medium text-foreground"
               >
-                <span className="font-mono text-[11px] font-bold text-[#16B88D]">{g.code}</span>
+                <span className="font-mono text-[11px] font-bold text-[#90B96D]">{g.code}</span>
                 {g.name}
                 {g.nameBn ? ` (${g.nameBn})` : ""}
                 <button

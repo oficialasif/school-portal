@@ -1,57 +1,122 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { BrandWordmark } from "@/components/shared/brand-wordmark";
 import { Link000 } from "@/components/ui/skiper-ui/skiper40";
 import { LanguageSwitcher, useLanguage } from "@/lib/i18n/language-context";
-import { ThemeToggle } from "@/components/shared/theme-provider";
 import { NavbarSchoolSearch } from "@/components/shared/navbar-school-search";
 import { MagneticWrap } from "@/components/shared/gsap-effects";
 
-const NAV_LINKS = [
-  { href: "/#home", labelKey: "home" },
-  { href: "/#about", labelKey: "about" },
-  { href: "/#features", labelKey: "features" },
-  { href: "/#security", labelKey: "security" },
-  { href: "/#how-it-works", labelKey: "howItWorks" },
-];
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function PublicHeader({ siteName }: { siteName: string }) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
+  const [navVisible, setNavVisible] = useState(true);
+  const navItems = [
+    { href: "/#home", label: locale === "bn" ? "হোম" : "Home" },
+    { href: "/#about", label: locale === "bn" ? "লক্ষ্য" : "Vision" },
+    { href: "/#roles", label: locale === "bn" ? "পোর্টালসমূহ" : "Roles" },
+    { href: "/#highlights", label: locale === "bn" ? "প্ল্যাটফর্ম" : "Platform" },
+  ];
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    let lastScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      const delta = scrollY - lastScrollY;
+      if (scrollY < 80) {
+        setNavVisible(true);
+      } else if (delta > 4) {
+        setNavVisible(false);
+      } else if (delta < -4) {
+        setNavVisible(true);
+      }
+      lastScrollY = scrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-[#FFF3EC]/95 backdrop-blur-md dark:bg-[#101413]/95">
-      <div className="mx-auto flex h-[72px] w-full max-w-[1280px] items-center justify-between px-5 sm:px-8">
-        <Link href="/" className="inline-flex items-center">
-          <BrandWordmark siteName={siteName} />
-        </Link>
+    <motion.header
+      initial={false}
+      animate={{
+        y: navVisible ? 0 : -110,
+        opacity: navVisible ? 1 : 0,
+      }}
+      transition={{ duration: 0.32, ease: EASE }}
+      className="pointer-events-none fixed inset-x-0 top-4 z-40 px-4 sm:px-8"
+    >
+      <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-3">
+        <motion.div
+          whileHover={{ y: -1, scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+          transition={{ type: "spring", stiffness: 420, damping: 24 }}
+          className="pointer-events-auto"
+        >
+          <Link href="/" className="inline-flex items-center">
+            <BrandWordmark siteName={siteName} iconSize={32} />
+          </Link>
+        </motion.div>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((item) => (
+        <nav
+          aria-label="Primary"
+          className="pointer-events-auto hidden items-center gap-1 rounded-full border border-[#214A1E]/12 bg-[#E8EFE4]/88 p-1.5 shadow-[0_12px_34px_-14px_rgba(33,74,30,0.28)] backdrop-blur-md md:flex"
+        >
+          {navItems.map((item) => (
             <Link000
               key={item.href}
               href={item.href}
-              className="flex items-center gap-1.5 text-[14px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="relative rounded-full px-4 py-1.5 text-[13px] font-semibold text-[#214A1E] transition-colors hover:bg-[#214A1E]/10 hover:text-[#152414]"
             >
-              {t(item.labelKey)}
+              {item.label}
             </Link000>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
-          <NavbarSchoolSearch />
-          <ThemeToggle />
-          <LanguageSwitcher />
+        <div className="pointer-events-auto flex items-center gap-3">
+          <motion.div
+            whileHover={{ scale: 1.08, y: -1 }}
+            whileTap={{ scale: 0.94 }}
+            transition={{ type: "spring", stiffness: 460, damping: 24 }}
+          >
+            <NavbarSchoolSearch />
+          </motion.div>
+          <motion.div
+            whileHover={{ scale: 1.06, y: -1 }}
+            whileTap={{ scale: 0.94 }}
+            transition={{ type: "spring", stiffness: 460, damping: 24 }}
+          >
+            <LanguageSwitcher />
+          </motion.div>
           <MagneticWrap strength={0.18}>
-            <Link
-              href="/login"
-              className="inline-flex h-10 items-center justify-center rounded-full bg-[#121518] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#1f2429] dark:bg-primary dark:text-primary-foreground"
+            <motion.div
+              whileHover={{ scale: 1.045, y: -1 }}
+              whileTap={{ scale: 0.96, y: 0 }}
+              transition={{ type: "spring", stiffness: 460, damping: 24 }}
             >
-              {t("signIn")}
-            </Link>
+              <Link
+                href="/login"
+                className="group relative inline-flex h-10 items-center justify-center overflow-hidden rounded-full bg-[#214A1E] px-6 text-[13px] font-bold tracking-[-0.01em] text-[#E8EFE4] shadow-[0_12px_28px_-12px_rgba(33,74,30,0.55)] transition-colors duration-200 hover:bg-[#335C30]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#E8EFE4]/25 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-full"
+                />
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#90B96D] transition-transform duration-300 group-hover:scale-125" />
+                  {t("signIn")}
+                </span>
+              </Link>
+            </motion.div>
           </MagneticWrap>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }

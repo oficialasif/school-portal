@@ -190,7 +190,7 @@ export function ScrollDrawRail({ className = "" }: { className?: string }) {
  */
 export function AnimatedProgressBar({
   percent,
-  colorClass = "bg-[#16B88D]",
+  colorClass = "bg-[#90B96D]",
   trackClass = "h-1.5 w-16 overflow-hidden rounded-full bg-muted",
 }: {
   percent: number;
@@ -241,7 +241,7 @@ export function AnimatedProgressBar({
  */
 export function DrawCheckmark({
   size = 34,
-  className = "text-[#16B88D]",
+  className = "text-[#90B96D]",
 }: {
   size?: number;
   className?: string;

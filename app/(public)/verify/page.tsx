@@ -15,7 +15,7 @@ export default async function VerifyHomePage() {
       <SmoothScroll>
         <div className="flex min-h-screen flex-col bg-background pt-[72px] text-foreground">
           <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-14 sm:px-8">
-          <span className="inline-block -rotate-1 rounded-full bg-[#16B88D] px-3.5 py-1 text-[11.5px] font-semibold text-white">
+          <span className="inline-block -rotate-1 rounded-full bg-[#90B96D] px-3.5 py-1 text-[11.5px] font-semibold text-white">
             Anti-Forgery Verification
           </span>
           <h1 className="mt-4 text-[30px] font-extrabold tracking-tight text-foreground sm:text-[38px]">

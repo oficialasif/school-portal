@@ -161,7 +161,7 @@ export function DirectoryFilters({
         <MagneticWrap strength={0.16} className="w-full md:col-span-1">
           <button
             type="submit"
-            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#FF6B35] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#e55a27]"
+            className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-[#214A1E] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#e55a27]"
           >
             <SlidersHorizontal className="h-4 w-4" strokeWidth={2} />
             <span className="md:hidden">{t("dirApplyFilters")}</span>
@@ -178,7 +178,7 @@ export function DirectoryFilters({
               setVerified(e.target.checked);
               pushFilters({ verified: e.target.checked });
             }}
-            className="h-4 w-4 rounded border-border accent-[#16B88D]"
+            className="h-4 w-4 rounded border-border accent-[#90B96D]"
           />
           {t("dirVerifiedOnly")}
         </label>
@@ -187,7 +187,7 @@ export function DirectoryFilters({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#FF6B35] hover:underline"
+            className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#214A1E] hover:underline"
           >
             <X className="h-3.5 w-3.5" />
             {t("dirReset")}

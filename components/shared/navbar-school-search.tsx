@@ -182,7 +182,7 @@ export function NavbarSchoolSearch() {
             whileHover={{ scale: 1.07 }}
             whileTap={{ scale: 0.94 }}
             transition={{ duration: 0.2, ease: EASE }}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:border-[#FF6B35]/50 hover:text-[#FF6B35]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:border-[#214A1E]/50 hover:text-[#214A1E]"
           >
             <Search className="h-4 w-4" strokeWidth={1.85} />
           </motion.button>
@@ -194,12 +194,12 @@ export function NavbarSchoolSearch() {
             animate={{ width: 250, opacity: 1 }}
             exit={{ width: 34, opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="flex h-9 items-center gap-2 overflow-hidden rounded-full border border-[#FF6B35]/45 bg-card px-3 shadow-[0_8px_24px_-12px_rgba(255,107,53,0.35)]"
+            className="flex h-9 items-center gap-2 overflow-hidden rounded-full border border-[#214A1E]/45 bg-card px-3 shadow-[0_8px_24px_-12px_rgba(255,107,53,0.35)]"
           >
             {loading ? (
-              <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#FF6B35]" />
+              <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-[#214A1E]" />
             ) : (
-              <Search className="h-3.5 w-3.5 shrink-0 text-[#FF6B35]" strokeWidth={2} />
+              <Search className="h-3.5 w-3.5 shrink-0 text-[#214A1E]" strokeWidth={2} />
             )}
             <input
               ref={(node) => {
@@ -243,7 +243,7 @@ export function NavbarSchoolSearch() {
           >
             {loading && results.length === 0 ? (
               <div className="flex items-center gap-2 px-4 py-5 text-[12.5px] text-muted-foreground">
-                <Loader2 className="h-4 w-4 animate-spin text-[#FF6B35]" />
+                <Loader2 className="h-4 w-4 animate-spin text-[#214A1E]" />
                 Searching institutions...
               </div>
             ) : results.length > 0 ? (
@@ -264,16 +264,16 @@ export function NavbarSchoolSearch() {
                         onClick={handleSelect}
                         className="group flex items-start gap-3 px-4 py-3 transition-colors hover:bg-muted/70"
                       >
-                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FFF0E9] text-[#FF6B35] transition-transform duration-200 group-hover:scale-105 dark:bg-[#FF6B35]/15">
+                        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#FFF0E9] text-[#214A1E] transition-transform duration-200 group-hover:scale-105 dark:bg-[#214A1E]/15">
                           <Building2 className="h-4 w-4" strokeWidth={1.85} />
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1.5">
-                            <span className="truncate text-[13px] font-semibold text-foreground transition-colors group-hover:text-[#FF6B35]">
+                            <span className="truncate text-[13px] font-semibold text-foreground transition-colors group-hover:text-[#214A1E]">
                               {school.name}
                             </span>
                             {school.isVerified && (
-                              <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#16B88D]" />
+                              <BadgeCheck className="h-3.5 w-3.5 shrink-0 text-[#90B96D]" />
                             )}
                           </div>
                           <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground">
@@ -290,7 +290,7 @@ export function NavbarSchoolSearch() {
                             )}
                           </div>
                         </div>
-                        <ArrowRight className="mt-2 h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#FF6B35] group-hover:opacity-100" />
+                        <ArrowRight className="mt-2 h-3.5 w-3.5 shrink-0 text-muted-foreground opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#214A1E] group-hover:opacity-100" />
                       </Link>
                     </motion.li>
                   );

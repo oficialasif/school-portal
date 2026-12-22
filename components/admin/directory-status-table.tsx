@@ -96,7 +96,7 @@ export function DirectoryStatusTable({ schools }: { schools: DirectorySchoolRow[
                         }
                         className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors ${
                           school.isPublicListed
-                            ? "bg-[#E6F8F3] text-[#0F8D6C] dark:bg-[#16B88D]/20 dark:text-[#30E3CA]"
+                            ? "bg-[#E8EFE4] text-[#214A1E] dark:bg-[#90B96D]/20 dark:text-[#30E3CA]"
                             : "bg-muted text-muted-foreground hover:text-foreground"
                         }`}
                       >
@@ -115,7 +115,7 @@ export function DirectoryStatusTable({ schools }: { schools: DirectorySchoolRow[
                         onClick={() => toggle(school.id, { isVerified: !school.isVerified })}
                         className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors ${
                           school.isVerified
-                            ? "bg-[#16B88D] text-white"
+                            ? "bg-[#90B96D] text-white"
                             : "bg-muted text-muted-foreground hover:text-foreground"
                         }`}
                       >
@@ -128,7 +128,7 @@ export function DirectoryStatusTable({ schools }: { schools: DirectorySchoolRow[
                         <Link
                           href={`/schools/${school.slug}`}
                           target="_blank"
-                          className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#FF6B35] hover:underline"
+                          className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#214A1E] hover:underline"
                         >
                           View
                           <ExternalLink className="h-3 w-3" />

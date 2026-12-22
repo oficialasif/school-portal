@@ -113,11 +113,11 @@ export function CurtainRevealStage({ siteName }: { siteName: string }) {
     <div
       ref={stageRef}
       aria-hidden="true"
-      className="fixed inset-x-0 bottom-0 z-0 flex h-[280px] w-full flex-col items-center justify-center overflow-hidden bg-[#0D1110] px-4 sm:h-[340px] lg:h-[390px]"
+      className="fixed inset-x-0 bottom-0 z-0 flex h-[280px] w-full flex-col items-center justify-center overflow-hidden bg-[#152414] px-4 sm:h-[340px] lg:h-[390px]"
     >
       {/* Pure Kinetic Typography — Extra Bold, Larger, Magnetic Breakable Letters */}
       <div className="relative z-10 flex w-full max-w-[1440px] flex-col items-center text-center">
-        <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.44em] text-white/40 sm:text-[11px]">
+        <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.44em] text-[#E8EFE4]/45 sm:text-[11px]">
           Unified Education Platform
         </p>
 
@@ -131,11 +131,11 @@ export function CurtainRevealStage({ siteName }: { siteName: string }) {
                   letterRefs.current[idx] = el;
                 }}
                 style={{
-                  WebkitTextStroke: isOrange ? "3px #FF6B35" : "3px rgba(255,255,255,0.96)",
+                  WebkitTextStroke: isOrange ? "3px #90B96D" : "3px rgba(232,239,228,0.96)",
                   paintOrder: "stroke fill",
                 }}
                 className={`inline-block origin-center cursor-default px-[0.02em] font-sans text-[clamp(2.5rem,9.9vw,10.2rem)] font-black leading-[0.8] tracking-[-0.04em] will-change-transform ${
-                  isOrange ? "text-[#FF6B35]" : "text-white"
+                  isOrange ? "text-[#90B96D]" : "text-[#E8EFE4]"
                 }`}
               >
                 {char}
@@ -188,7 +188,7 @@ export function CurtainFooter({
   return (
     <>
       {/* MAIN FOOTER — opaque z-20 sheet that slides up over the fixed reveal stage */}
-      <footer className="relative z-20 border-t border-border bg-[#FFF8F4] shadow-[0_32px_70px_-16px_rgba(0,0,0,0.75)] dark:bg-[#111615]">
+      <footer className="relative z-20 border-t border-border bg-[#E8EFE4] shadow-[0_32px_70px_-16px_rgba(21,36,20,0.65)] dark:bg-[#121D11]">
         <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-10 px-5 py-14 sm:grid-cols-2 sm:px-8 lg:grid-cols-12 lg:py-16">
           {/* Brand & Contact */}
           <div className="lg:col-span-4">
@@ -205,9 +205,9 @@ export function CurtainFooter({
               <div className="mt-2 flex flex-wrap items-center gap-2.5">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
-                  className="inline-flex items-center gap-2 text-[14px] font-semibold tracking-tight text-foreground transition-colors hover:text-[#FF6B35]"
+                  className="inline-flex items-center gap-2 text-[14px] font-semibold tracking-tight text-foreground transition-colors hover:text-[#214A1E] dark:hover:text-[#90B96D]"
                 >
-                  <Mail className="h-4 w-4 text-[#FF6B35]" strokeWidth={1.9} />
+                  <Mail className="h-4 w-4 text-[#214A1E] dark:text-[#90B96D]" strokeWidth={1.9} />
                   <span>{CONTACT_EMAIL}</span>
                 </a>
                 <button
@@ -216,7 +216,7 @@ export function CurtainFooter({
                   aria-label="Copy contact email"
                   className={`relative inline-flex h-7 items-center gap-1.5 overflow-hidden rounded-full border px-2.5 text-[11px] font-semibold transition-colors ${
                     emailCopied
-                      ? "border-[#16B88D]/50 bg-[#E6F8F3] text-[#0F8D6C] dark:bg-[#16B88D]/20 dark:text-[#30E3CA]"
+                      ? "border-[#214A1E]/40 bg-[#B6CBA5]/45 text-[#214A1E] dark:border-[#90B96D]/40 dark:bg-[#90B96D]/20 dark:text-[#E8EFE4]"
                       : "border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground"
                   }`}
                 >
@@ -259,23 +259,23 @@ export function CurtainFooter({
             </div>
             <ul className="mt-3.5 space-y-2.5 text-[13px] text-muted-foreground">
               <li>
-                <Link000 href="#about" className="w-fit hover:text-foreground">
-                  {t("about")}
+                <Link000 href="/#home" className="w-fit hover:text-foreground">
+                  Home
                 </Link000>
               </li>
               <li>
-                <Link000 href="#features" className="w-fit hover:text-foreground">
-                  {t("features")}
+                <Link000 href="/#about" className="w-fit hover:text-foreground">
+                  Vision
                 </Link000>
               </li>
               <li>
-                <Link000 href="#security" className="w-fit hover:text-foreground">
-                  {t("security")}
+                <Link000 href="/#roles" className="w-fit hover:text-foreground">
+                  Roles
                 </Link000>
               </li>
               <li>
-                <Link000 href="#how-it-works" className="w-fit hover:text-foreground">
-                  {t("howItWorks")}
+                <Link000 href="/#highlights" className="w-fit hover:text-foreground">
+                  Platform
                 </Link000>
               </li>
             </ul>
@@ -317,7 +317,7 @@ export function CurtainFooter({
 
           {/* Newsletter — Pure Editorial Typography (no card box) */}
           <div className="lg:col-span-4">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#FF6B35]">
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-[#214A1E] dark:text-[#90B96D]">
               Newsletter
             </span>
             <h3 className="mt-2 text-[22px] font-extrabold leading-[1.2] tracking-[-0.025em] text-foreground">
@@ -332,7 +332,7 @@ export function CurtainFooter({
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-[#0F8D6C] dark:text-[#30E3CA]"
+                className="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-[#214A1E] dark:text-[#90B96D]"
               >
                 <Check className="h-4 w-4 shrink-0" strokeWidth={2.5} />
                 <span>You&apos;re subscribed. Thank you!</span>
@@ -340,7 +340,7 @@ export function CurtainFooter({
             ) : (
               <form
                 onSubmit={handleSubscribe}
-                className="mt-5 flex items-center gap-2 border-b border-foreground/25 pb-2 transition-colors focus-within:border-[#FF6B35]"
+                className="mt-5 flex items-center gap-2 border-b border-foreground/25 pb-2 transition-colors focus-within:border-[#214A1E] dark:focus-within:border-[#90B96D]"
               >
                 <input
                   type="email"
@@ -354,7 +354,7 @@ export function CurtainFooter({
                 <button
                   type="submit"
                   aria-label="Subscribe to newsletter"
-                  className="group inline-flex h-9 shrink-0 items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-[#FF6B35]"
+                  className="group inline-flex h-9 shrink-0 items-center gap-1.5 text-[12.5px] font-bold uppercase tracking-[0.08em] text-foreground transition-colors hover:text-[#214A1E] dark:hover:text-[#90B96D]"
                 >
                   <span>Subscribe</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
@@ -377,9 +377,9 @@ export function CurtainFooter({
               <span>{t("developedBy")}</span>
               <Link001
                 href="https://oficialasif.vercel.app"
-                className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:text-[#FF6B35]"
+                className="inline-flex items-center gap-1.5 font-semibold text-foreground hover:text-[#214A1E] dark:hover:text-[#90B96D]"
               >
-                <BriefcaseBusiness className="h-3.5 w-3.5 text-[#FF6B35]" strokeWidth={2} />
+                <BriefcaseBusiness className="h-3.5 w-3.5 text-[#214A1E] dark:text-[#90B96D]" strokeWidth={2} />
                 <span>Asif Mahmud</span>
               </Link001>
             </div>

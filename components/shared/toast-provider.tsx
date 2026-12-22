@@ -65,7 +65,7 @@ export function Toaster() {
             className="pointer-events-auto flex items-start gap-2.5 rounded-xl border border-border bg-card px-4 py-3 text-[13px] text-foreground shadow-lg"
           >
             {item.kind === "success" && (
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#16B88D]" strokeWidth={2} />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#90B96D]" strokeWidth={2} />
             )}
             {item.kind === "error" && (
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" strokeWidth={2} />

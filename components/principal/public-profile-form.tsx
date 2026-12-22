@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ExternalLink, Loader2, Plus, Trash2 } from "lucide-react";
+import { ExternalLink, Loader2, Plus, Trash2, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/shared/toast-provider";
 import { BANGLADESH_DISTRICTS, BANGLADESH_DIVISIONS } from "@/lib/constants/bangladesh";
@@ -32,6 +32,7 @@ interface SchoolProfileData {
   aboutBn: string | null;
   principalName: string | null;
   principalMessage: string | null;
+  logoUrl: string | null;
   isPublicListed: boolean;
   isVerified: boolean;
 }
@@ -79,6 +80,8 @@ export function PublicProfileForm({
   );
   const [principalName, setPrincipalName] = useState(school.principalName ?? "");
   const [principalMessage, setPrincipalMessage] = useState(school.principalMessage ?? "");
+  const [logoUrl, setLogoUrl] = useState(school.logoUrl ?? "");
+  const [uploadingLogo, setUploadingLogo] = useState(false);
   const [about, setAbout] = useState(school.about ?? "");
   const [aboutBn, setAboutBn] = useState(school.aboutBn ?? "");
   const [isPublicListed, setIsPublicListed] = useState(school.isPublicListed);
@@ -125,6 +128,7 @@ export function PublicProfileForm({
       aboutBn,
       principalName,
       principalMessage,
+      logoUrl,
       isPublicListed,
     });
     setBusy(false);
@@ -136,6 +140,26 @@ export function PublicProfileForm({
 
     toast.success("Public profile saved");
     router.refresh();
+  };
+
+  const handleLogoUpload = async (file: File) => {
+    setUploadingLogo(true);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const data = (await res.json()) as { url?: string; error?: string };
+      if (!res.ok || !data.url) {
+        toast.error(data.error ?? "Upload unavailable — paste an image URL link instead.");
+        return;
+      }
+      setLogoUrl(data.url);
+      toast.success("Photo uploaded! Click Save Public Profile to apply.");
+    } catch {
+      toast.error("Upload failed. Paste an image URL link instead.");
+    } finally {
+      setUploadingLogo(false);
+    }
   };
 
   const handleAddResult = async (e: React.FormEvent) => {
@@ -215,9 +239,58 @@ export function PublicProfileForm({
             type="checkbox"
             checked={isPublicListed}
             onChange={(e) => setIsPublicListed(e.target.checked)}
-            className="h-4 w-4 accent-[#16B88D]"
+            className="h-4 w-4 accent-[#90B96D]"
           />
         </label>
+
+        {/* Institution Logo / Profile Photo (File Upload OR URL Link) */}
+        <div className="flex flex-col gap-4 rounded-xl border border-border bg-background p-4 sm:flex-row sm:items-center">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-border bg-[#E8EFE4] text-[#214A1E]">
+            {logoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={logoUrl} alt={school.name} className="h-full w-full object-cover" />
+            ) : (
+              <Upload className="h-6 w-6 opacity-60" />
+            )}
+          </div>
+          <div className="flex-1 space-y-2">
+            <div>
+              <div className="text-[13px] font-semibold text-foreground">
+                School Profile Photo / Logo
+              </div>
+              <p className="text-[11.5px] text-muted-foreground">
+                Paste a direct image link (https://...) or upload a PNG/JPG/WebP file.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                type="url"
+                value={logoUrl}
+                onChange={(e) => setLogoUrl(e.target.value)}
+                placeholder="https://example.com/school-logo.png"
+                className={`${inputClass} flex-1 min-w-[200px]`}
+              />
+              <label className="inline-flex h-9 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-[12px] font-semibold text-foreground hover:border-primary/40">
+                {uploadingLogo ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Upload className="h-3.5 w-3.5" />
+                )}
+                {uploadingLogo ? "Uploading..." : "Upload File"}
+                <input
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  className="hidden"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    if (f) handleLogoUpload(f);
+                    e.target.value = "";
+                  }}
+                />
+              </label>
+            </div>
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <div className="space-y-1.5">
@@ -340,7 +413,7 @@ export function PublicProfileForm({
                     onClick={() => toggleLevel(lvl.value)}
                     className={`rounded-full border px-3.5 py-1 text-[12px] font-semibold transition-colors ${
                       active
-                        ? "border-[#16B88D] bg-[#16B88D] text-white"
+                        ? "border-[#90B96D] bg-[#90B96D] text-white"
                         : "border-border bg-background text-muted-foreground hover:text-foreground"
                     }`}
                   >

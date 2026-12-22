@@ -5,36 +5,38 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ==========================================================================
-   SINGLE SOURCE OF TRUTH — BRAND COLOR THEME
-   Change only these 4 values to retheme the entire application.
+   SINGLE SOURCE OF TRUTH — BRAND COLOR THEME (Matcha & Deep Forest Palette)
+   Derived from colors/figma-colors.json
    ========================================================================== */
 :root {
-  --brand-soft: #FFF3EC;     /* Warm peach tint / active highlight surface */
-  --brand-bright: #16B88D;   /* Vibrant emerald secondary accent */
-  --brand-primary: #FF6B35;  /* Coral orange primary actions & links */
-  --brand-deep: #121518;     /* Deep charcoal ink / strong chrome anchor */
+  --brand-soft: #E8EFE4;     /* Mist cream-green tint / active highlight surface */
+  --brand-sage: #B6CBA5;     /* Soft botanical sage editorial hero canvas */
+  --brand-bright: #90B96D;   /* Matcha leaf secondary accent */
+  --brand-primary: #214A1E;  /* Deep forest green primary actions & anchor */
+  --brand-mid: #335C30;      /* Mid forest hover & subtle elevation tone */
+  --brand-deep: #152414;     /* Deep pine charcoal ink */
 
   /* Semantic tokens derived from brand + crisp neutral surfaces */
-  --background: #FAFAFB;
-  --foreground: var(--brand-deep);
-  --card: #ffffff;
-  --card-foreground: var(--brand-deep);
-  --popover: #ffffff;
-  --popover-foreground: var(--brand-deep);
+  --background: #F7FAF5;
+  --foreground: #182317;
+  --card: #FFFFFF;
+  --card-foreground: #182317;
+  --popover: #FFFFFF;
+  --popover-foreground: #182317;
   --primary: var(--brand-primary);
-  --primary-foreground: #ffffff;
+  --primary-foreground: #FFFFFF;
   --secondary: var(--brand-soft);
-  --secondary-foreground: var(--brand-deep);
-  --muted: #f4f3f2;
-  --muted-foreground: #5B646D;
+  --secondary-foreground: var(--brand-primary);
+  --muted: #EDF2EA;
+  --muted-foreground: #4D5E4B;
   --accent: var(--brand-soft);
-  --accent-foreground: var(--brand-deep);
+  --accent-foreground: var(--brand-primary);
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
-  --border: rgba(18, 21, 24, 0.1);
-  --input: rgba(18, 21, 24, 0.14);
+  --border: rgba(33, 74, 30, 0.12);
+  --input: rgba(33, 74, 30, 0.18);
   --ring: var(--brand-primary);
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 
   /* Motion token */
   --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
@@ -42,78 +44,80 @@
   /* Charts */
   --chart-1: var(--brand-primary);
   --chart-2: var(--brand-bright);
-  --chart-3: var(--brand-deep);
-  --chart-4: #6fa3a0;
+  --chart-3: var(--brand-mid);
+  --chart-4: var(--brand-sage);
   --chart-5: var(--brand-soft);
 
   /* Sidebar */
-  --sidebar: #FFF8F4;
-  --sidebar-foreground: var(--brand-deep);
+  --sidebar: #EFF4EC;
+  --sidebar-foreground: #182317;
   --sidebar-primary: var(--brand-primary);
-  --sidebar-primary-foreground: #ffffff;
+  --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: var(--brand-soft);
-  --sidebar-accent-foreground: var(--brand-deep);
-  --sidebar-border: rgba(18, 21, 24, 0.08);
+  --sidebar-accent-foreground: var(--brand-primary);
+  --sidebar-border: rgba(33, 74, 30, 0.1);
   --sidebar-ring: var(--brand-primary);
 
   /* Semantic status */
-  --status-positive: #15803d;
+  --status-positive: #214A1E;
   --status-warning: #b45309;
   --status-negative: #dc2626;
 }
 
 .dark {
-  --background: #101413;
-  --foreground: #edf2f1;
-  --card: #161c1b;
-  --card-foreground: #edf2f1;
-  --popover: #161c1b;
-  --popover-foreground: #edf2f1;
+  --background: #0F170E;
+  --foreground: #E8EFE4;
+  --card: #162215;
+  --card-foreground: #E8EFE4;
+  --popover: #162215;
+  --popover-foreground: #E8EFE4;
   --primary: var(--brand-bright);
-  --primary-foreground: #0d1615;
-  --secondary: rgba(48, 227, 202, 0.12);
+  --primary-foreground: #122111;
+  --secondary: rgba(144, 185, 109, 0.14);
   --secondary-foreground: var(--brand-soft);
-  --muted: #1e2625;
-  --muted-foreground: #96a5a2;
-  --accent: rgba(48, 227, 202, 0.12);
+  --muted: #1D2B1B;
+  --muted-foreground: #A6B8A0;
+  --accent: rgba(144, 185, 109, 0.14);
   --accent-foreground: var(--brand-soft);
   --destructive: #e5484d;
   --destructive-foreground: #ffffff;
-  --border: rgba(228, 249, 245, 0.1);
-  --input: rgba(228, 249, 245, 0.14);
+  --border: rgba(232, 239, 228, 0.12);
+  --input: rgba(232, 239, 228, 0.16);
   --ring: var(--brand-bright);
 
   --chart-1: var(--brand-bright);
-  --chart-2: var(--brand-primary);
+  --chart-2: var(--brand-sage);
   --chart-3: var(--brand-soft);
-  --chart-4: #5f7f7b;
-  --chart-5: var(--brand-deep);
+  --chart-4: var(--brand-mid);
+  --chart-5: var(--brand-primary);
 
-  --sidebar: #0c100f;
-  --sidebar-foreground: #edf2f1;
+  --sidebar: #0B120B;
+  --sidebar-foreground: #E8EFE4;
   --sidebar-primary: var(--brand-bright);
-  --sidebar-primary-foreground: #0d1615;
-  --sidebar-accent: rgba(48, 227, 202, 0.12);
+  --sidebar-primary-foreground: #122111;
+  --sidebar-accent: rgba(144, 185, 109, 0.14);
   --sidebar-accent-foreground: var(--brand-soft);
-  --sidebar-border: rgba(228, 249, 245, 0.08);
+  --sidebar-border: rgba(232, 239, 228, 0.08);
   --sidebar-ring: var(--brand-bright);
 
-  --status-positive: #4cc38a;
+  --status-positive: #90B96D;
   --status-warning: #eab308;
   --status-negative: #e5484d;
 }
 
 @theme inline {
   --color-brand-soft: var(--brand-soft);
+  --color-brand-sage: var(--brand-sage);
   --color-brand-bright: var(--brand-bright);
   --color-brand-primary: var(--brand-primary);
+  --color-brand-mid: var(--brand-mid);
   --color-brand-deep: var(--brand-deep);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-plus-jakarta-sans), var(--font-noto-bengali), system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), var(--font-hind-siliguri), var(--font-noto-bengali), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
-  --font-heading: var(--font-plus-jakarta-sans), var(--font-noto-bengali), system-ui, sans-serif;
+  --font-heading: var(--font-plus-jakarta-sans), var(--font-hind-siliguri), var(--font-noto-bengali), system-ui, sans-serif;
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -194,6 +198,29 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+}
+
+/* Clear, razor-sharp Bengali typography when Bangla locale is active */
+html[lang="bn"],
+html[lang="bn"] body {
+  font-family: var(--font-hind-siliguri), var(--font-noto-bengali), var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+
+html[lang="bn"] h1,
+html[lang="bn"] h2,
+html[lang="bn"] h3,
+html[lang="bn"] h4 {
+  letter-spacing: 0 !important;
+  line-height: 1.24 !important;
+}
+
+html[lang="bn"] p,
+html[lang="bn"] span,
+html[lang="bn"] a,
+html[lang="bn"] button {
+  letter-spacing: 0;
 }
 
 /* Circular wipe transition for Dark / Light mode toggle */

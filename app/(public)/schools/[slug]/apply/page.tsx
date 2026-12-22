@@ -44,7 +44,7 @@ export default async function SchoolApplyPage({
           </Link>
 
           <div className="mt-6">
-            <span className="inline-block -rotate-1 rounded-full bg-[#16B88D] px-3 py-1 text-[11px] font-semibold text-white">
+            <span className="inline-block -rotate-1 rounded-full bg-[#90B96D] px-3 py-1 text-[11px] font-semibold text-white">
               Online Admission
             </span>
             <h1 className="mt-3 text-[28px] font-extrabold tracking-tight text-foreground sm:text-[34px]">
@@ -52,7 +52,7 @@ export default async function SchoolApplyPage({
             </h1>
             <p className="mt-2 text-[14px] text-muted-foreground">
               Complete the form below carefully. Your tracking code can be used anytime on the{" "}
-              <Link href="/admissions/track" className="font-semibold text-[#FF6B35] hover:underline">
+              <Link href="/admissions/track" className="font-semibold text-[#214A1E] hover:underline">
                 status tracker
               </Link>
               .

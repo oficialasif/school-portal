@@ -34,6 +34,24 @@ const submitApplicationSchema = z.object({
   guardianName: z.string().trim().min(2, "Enter guardian name").max(120),
   guardianPhone: z.string().trim().min(7, "Enter a valid phone number").max(25),
   guardianEmail: z.string().trim().email("Enter a valid email").optional().or(z.literal("")),
+  documentUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .optional()
+    .or(z.literal(""))
+    .refine(
+      (val) => {
+        if (!val) return true;
+        try {
+          const parsed = new URL(val);
+          return parsed.protocol === "https:" || parsed.protocol === "http:";
+        } catch {
+          return false;
+        }
+      },
+      { message: "Document link must start with https:// or http://" }
+    ),
 });
 
 export async function submitAdmissionApplicationAction(
@@ -108,6 +126,7 @@ export async function submitAdmissionApplicationAction(
       guardianName: d.guardianName,
       guardianPhone: normalizedPhone,
       guardianEmail: d.guardianEmail || null,
+      documentUrl: d.documentUrl || null,
       status: "SUBMITTED",
     },
     select: { id: true, trackingCode: true },
@@ -162,6 +181,7 @@ export async function trackAdmissionApplicationAction(input: {
       studentName: true,
       status: true,
       reviewNote: true,
+      documentUrl: true,
       feePaid: true,
       createdAt: true,
       reviewedAt: true,
@@ -170,6 +190,7 @@ export async function trackAdmissionApplicationAction(input: {
         select: {
           title: true,
           feePaisa: true,
+          requirements: true,
           schoolClass: { select: { name: true } },
           session: { select: { name: true } },
         },
@@ -191,6 +212,8 @@ export async function trackAdmissionApplicationAction(input: {
       studentName: app.studentName,
       status: app.status,
       reviewNote: app.reviewNote,
+      documentUrl: app.documentUrl,
+      requirements: app.cycle.requirements,
       feePaid: app.feePaid,
       submittedAt: app.createdAt.toISOString().slice(0, 10),
       reviewedAt: app.reviewedAt?.toISOString().slice(0, 10) ?? null,

@@ -108,7 +108,7 @@ export function LoginForm() {
               }}
               className={cn(
                 "group relative flex cursor-pointer flex-col items-center gap-1.5 py-2.5 text-[11px] font-semibold transition-colors",
-                active ? "text-[#FF6B35]" : "text-muted-foreground hover:text-foreground"
+                active ? "text-[#214A1E]" : "text-muted-foreground hover:text-foreground"
               )}
             >
               {/* Soft gliding background halo */}
@@ -117,7 +117,7 @@ export function LoginForm() {
                   layoutId="login-portal-halo"
                   transition={{ type: "spring", stiffness: 400, damping: 32 }}
                   aria-hidden="true"
-                  className="absolute inset-x-1 inset-y-0.5 rounded-xl bg-[#FF6B35]/[0.08]"
+                  className="absolute inset-x-1 inset-y-0.5 rounded-xl bg-[#214A1E]/[0.08]"
                 />
               )}
 
@@ -133,7 +133,7 @@ export function LoginForm() {
                   className={cn(
                     "h-5 w-5 transition-colors",
                     active
-                      ? "text-[#FF6B35]"
+                      ? "text-[#214A1E]"
                       : "text-muted-foreground group-hover:text-foreground"
                   )}
                   strokeWidth={active ? 2.1 : 1.6}
@@ -148,7 +148,7 @@ export function LoginForm() {
                   layoutId="login-portal-underline"
                   transition={{ type: "spring", stiffness: 440, damping: 30 }}
                   aria-hidden="true"
-                  className="absolute bottom-0.5 h-[2.5px] w-7 rounded-full bg-[#FF6B35]"
+                  className="absolute bottom-0.5 h-[2.5px] w-7 rounded-full bg-[#214A1E]"
                 />
               )}
             </button>

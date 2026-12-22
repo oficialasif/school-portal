@@ -48,6 +48,7 @@ const publicProfileSchema = z.object({
   aboutBn: z.string().trim().max(1500).optional().or(z.literal("")),
   principalName: z.string().trim().max(100).optional().or(z.literal("")),
   principalMessage: z.string().trim().max(800).optional().or(z.literal("")),
+  logoUrl: optionalUrlSchema,
   isPublicListed: z.boolean(),
 });
 
@@ -80,6 +81,7 @@ export async function updateSchoolPublicProfileAction(input: PublicProfileInput)
       aboutBn: data.aboutBn || null,
       principalName: data.principalName || null,
       principalMessage: data.principalMessage || null,
+      logoUrl: data.logoUrl || null,
       isPublicListed: data.isPublicListed,
     },
     select: { id: true, slug: true },

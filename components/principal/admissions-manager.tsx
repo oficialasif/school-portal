@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, Eye, EyeOff, Loader2, Plus, UserPlus } from "lucide-react";
+import { CheckCircle2, ExternalLink, Eye, EyeOff, FileText, Loader2, Plus, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/shared/toast-provider";
 import {
@@ -50,6 +50,7 @@ interface ApplicationRow {
   guardianName: string;
   guardianPhone: string;
   guardianEmail: string | null;
+  documentUrl: string | null;
   status: AdmissionStatus;
   reviewNote: string | null;
   feePaid: boolean;
@@ -67,9 +68,9 @@ const STATUS_STYLE: Record<AdmissionStatus, string> = {
   SUBMITTED: "bg-muted text-foreground",
   UNDER_REVIEW: "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300",
   SHORTLISTED: "bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300",
-  APPROVED: "bg-[#E6F8F3] text-[#0F8D6C] dark:bg-[#16B88D]/20 dark:text-[#30E3CA]",
+  APPROVED: "bg-[#E8EFE4] text-[#214A1E] dark:bg-[#90B96D]/20 dark:text-[#30E3CA]",
   REJECTED: "bg-destructive/15 text-destructive",
-  ENROLLED: "bg-[#16B88D] text-white",
+  ENROLLED: "bg-[#90B96D] text-white",
 };
 
 export function AdmissionsManager({
@@ -88,6 +89,7 @@ export function AdmissionsManager({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [selectedSectionByApp, setSelectedSectionByApp] = useState<Record<string, string>>({});
+  const [noteByApp, setNoteByApp] = useState<Record<string, string>>({});
 
   // Cycle form state
   const [title, setTitle] = useState("");
@@ -161,7 +163,12 @@ export function AdmissionsManager({
     status: Exclude<AdmissionStatus, "ENROLLED">
   ) => {
     setBusyId(applicationId);
-    const res = await reviewAdmissionApplicationAction({ applicationId, status });
+    const reviewNote = noteByApp[applicationId]?.trim() || undefined;
+    const res = await reviewAdmissionApplicationAction({
+      applicationId,
+      status,
+      reviewNote,
+    });
     setBusyId(null);
     if (!res.ok) {
       toast.error(res.error ?? "Failed to update status");
@@ -334,7 +341,7 @@ export function AdmissionsManager({
                         onClick={() => handleToggleCycle(c)}
                         className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11.5px] font-semibold ${
                           c.isPublished
-                            ? "bg-[#E6F8F3] text-[#0F8D6C] dark:bg-[#16B88D]/20 dark:text-[#30E3CA]"
+                            ? "bg-[#E8EFE4] text-[#214A1E] dark:bg-[#90B96D]/20 dark:text-[#30E3CA]"
                             : "bg-muted text-muted-foreground"
                         }`}
                       >
@@ -408,6 +415,18 @@ export function AdmissionsManager({
                             {app.previousResult ? ` (${app.previousResult})` : ""}
                           </div>
                         )}
+                        {app.documentUrl && (
+                          <a
+                            href={app.documentUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-1 inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#214A1E] hover:underline"
+                          >
+                            <FileText className="h-3 w-3" />
+                            View Document
+                            <ExternalLink className="h-2.5 w-2.5" />
+                          </a>
+                        )}
                       </td>
                       <td className="py-3 pr-3">
                         <div className="font-medium text-foreground">
@@ -432,7 +451,7 @@ export function AdmissionsManager({
                       </td>
                       <td className="py-3 text-right">
                         {app.status === "ENROLLED" ? (
-                          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#16B88D]">
+                          <span className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#90B96D]">
                             <CheckCircle2 className="h-4 w-4" />
                             Enrolled
                           </span>
@@ -470,31 +489,52 @@ export function AdmissionsManager({
                             </Button>
                           </div>
                         ) : (
-                          <div className="inline-flex flex-wrap justify-end gap-1.5">
-                            <button
-                              type="button"
-                              disabled={isBusy}
-                              onClick={() => handleReview(app.id, "SHORTLISTED")}
-                              className="rounded-lg border border-border px-2.5 py-1 text-[11.5px] font-semibold hover:bg-muted"
-                            >
-                              Shortlist
-                            </button>
-                            <button
-                              type="button"
-                              disabled={isBusy}
-                              onClick={() => handleReview(app.id, "APPROVED")}
-                              className="rounded-lg bg-[#16B88D] px-2.5 py-1 text-[11.5px] font-semibold text-white hover:bg-[#12a17b]"
-                            >
-                              Approve
-                            </button>
-                            <button
-                              type="button"
-                              disabled={isBusy}
-                              onClick={() => handleReview(app.id, "REJECTED")}
-                              className="rounded-lg border border-destructive/30 px-2.5 py-1 text-[11.5px] font-semibold text-destructive hover:bg-destructive/10"
-                            >
-                              Reject
-                            </button>
+                          <div className="flex flex-col items-end gap-1.5">
+                            <input
+                              value={noteByApp[app.id] ?? app.reviewNote ?? ""}
+                              onChange={(e) =>
+                                setNoteByApp((prev) => ({
+                                  ...prev,
+                                  [app.id]: e.target.value,
+                                }))
+                              }
+                              placeholder="Optional note for applicant..."
+                              className="h-7 w-48 rounded-lg border border-input bg-background px-2 text-[11px] text-foreground placeholder:text-muted-foreground"
+                            />
+                            <div className="inline-flex flex-wrap justify-end gap-1.5">
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                onClick={() => handleReview(app.id, "UNDER_REVIEW")}
+                                className="rounded-lg border border-border px-2.5 py-1 text-[11.5px] font-semibold hover:bg-muted"
+                              >
+                                Review
+                              </button>
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                onClick={() => handleReview(app.id, "SHORTLISTED")}
+                                className="rounded-lg border border-border px-2.5 py-1 text-[11.5px] font-semibold hover:bg-muted"
+                              >
+                                Shortlist
+                              </button>
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                onClick={() => handleReview(app.id, "APPROVED")}
+                                className="rounded-lg bg-[#214A1E] px-2.5 py-1 text-[11.5px] font-semibold text-[#E8EFE4] hover:bg-[#335C30]"
+                              >
+                                Approve
+                              </button>
+                              <button
+                                type="button"
+                                disabled={isBusy}
+                                onClick={() => handleReview(app.id, "REJECTED")}
+                                className="rounded-lg border border-destructive/30 px-2.5 py-1 text-[11.5px] font-semibold text-destructive hover:bg-destructive/10"
+                              >
+                                Reject
+                              </button>
+                            </div>
                           </div>
                         )}
                       </td>

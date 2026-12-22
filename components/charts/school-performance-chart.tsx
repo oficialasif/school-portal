@@ -48,8 +48,8 @@ export function SchoolPerformanceChart({ data }: { data: ChartPoint[] }) {
             }}
           />
           <Legend wrapperStyle={{ fontSize: "12px" }} />
-          <Bar dataKey="passed" name="Passed" fill="#16B88D" radius={[6, 6, 0, 0]} />
-          <Bar dataKey="failed" name="Failed" fill="#FF6B35" radius={[6, 6, 0, 0]} />
+          <Bar dataKey="passed" name="Passed" fill="#90B96D" radius={[6, 6, 0, 0]} />
+          <Bar dataKey="failed" name="Failed" fill="#214A1E" radius={[6, 6, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>

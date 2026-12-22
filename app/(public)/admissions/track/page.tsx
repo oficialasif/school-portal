@@ -14,6 +14,9 @@ export default async function TrackAdmissionPage({
 }) {
   const sp = await searchParams;
   const initialCode = typeof sp.code === "string" ? sp.code : "";
+  const schoolSlug = typeof sp.school === "string" ? sp.school.trim() : "";
+  const backHref = schoolSlug ? `/schools/${encodeURIComponent(schoolSlug)}` : "/";
+  const backLabel = schoolSlug ? "Back to school profile" : "Back to home";
   const siteConfig = await ensureSiteConfig().catch(() => null);
   const siteName = siteConfig?.siteName ?? "School Portal";
 
@@ -24,15 +27,15 @@ export default async function TrackAdmissionPage({
         <div className="flex min-h-screen flex-col bg-background pt-[72px] text-foreground">
           <main className="mx-auto w-full max-w-2xl flex-1 px-5 py-10 sm:px-8 lg:py-14">
           <Link
-            href="/"
+            href={backHref}
             className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to home
+            {backLabel}
           </Link>
 
           <div className="mt-6">
-            <span className="inline-block -rotate-1 rounded-full bg-[#FF6B35] px-3 py-1 text-[11px] font-semibold text-white">
+            <span className="inline-block -rotate-1 rounded-full bg-[#214A1E] px-3 py-1 text-[11px] font-semibold text-white">
               Status Tracker
             </span>
             <h1 className="mt-3 text-[28px] font-extrabold tracking-tight text-foreground sm:text-[34px]">

@@ -18,7 +18,7 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "linear-gradient(135deg, #121518 0%, #161c1b 60%, #0d1110 100%)",
+          background: "linear-gradient(135deg, #182317 0%, #161c1b 60%, #0d1110 100%)",
           padding: "64px 72px",
           color: "#ffffff",
           fontFamily: "sans-serif",
@@ -32,7 +32,7 @@ export default function OpenGraphImage() {
               width: "64px",
               height: "64px",
               borderRadius: "16px",
-              background: "linear-gradient(135deg, #FF6B35 0%, #16B88D 100%)",
+              background: "linear-gradient(135deg, #214A1E 0%, #90B96D 100%)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -55,7 +55,7 @@ export default function OpenGraphImage() {
               alignSelf: "flex-start",
               padding: "8px 18px",
               borderRadius: "999px",
-              background: "#FF6B35",
+              background: "#214A1E",
               fontSize: "18px",
               fontWeight: 700,
             }}
@@ -91,7 +91,7 @@ export default function OpenGraphImage() {
           }}
         >
           <div>Isolated Accounts • Zero Student PII Publicly • Verified Directory</div>
-          <div style={{ color: "#16B88D", fontWeight: 700 }}>Asia/Dhaka • BDT</div>
+          <div style={{ color: "#90B96D", fontWeight: 700 }}>Asia/Dhaka • BDT</div>
         </div>
       </div>
     ),

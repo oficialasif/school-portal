@@ -97,6 +97,7 @@ export async function getPrincipalAdmissionsData(schoolId: string) {
         guardianName: true,
         guardianPhone: true,
         guardianEmail: true,
+        documentUrl: true,
         status: true,
         reviewNote: true,
         feePaid: true,

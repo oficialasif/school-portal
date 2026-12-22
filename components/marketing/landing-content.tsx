@@ -6,39 +6,19 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
-import {
-  AnimatePresence,
-  motion,
-  useScroll,
-  useSpring,
-} from "framer-motion";
-import {
-  ArrowRight,
-  BookOpen,
-  Building2,
-  CalendarCheck2,
-  ChevronRight,
-  FileCheck2,
-  GraduationCap,
-  KeyRound,
-  Layers,
-  Lock,
-  ReceiptText,
-  ShieldCheck,
-  Target,
-  UserCheck,
-  Users,
-  Wallet,
-} from "lucide-react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { Link000 } from "@/components/ui/skiper-ui/skiper40";
-import { CurtainFooter, CurtainRevealStage } from "@/components/marketing/curtain-footer";
+import {
+  CurtainFooter,
+  CurtainRevealStage,
+} from "@/components/marketing/curtain-footer";
+import { SplitRoleAccordion } from "@/components/marketing/split-role-accordion";
+import { LogoCutoutReveal } from "@/components/shared/logo-cutout-reveal";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
 import { BrandWordmark } from "@/components/shared/brand-wordmark";
 import { LanguageSwitcher, useLanguage } from "@/lib/i18n/language-context";
-import { ThemeToggle } from "@/components/shared/theme-provider";
 import { NavbarSchoolSearch } from "@/components/shared/navbar-school-search";
-import { OdometerNumber } from "@/components/shared/odometer-number";
-import { TextDecode } from "@/components/shared/text-decode";
 import {
   MagneticWrap,
   ScrollDrawRail,
@@ -48,194 +28,53 @@ import { cn } from "@/lib/utils";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-type FeatureCategory = "All" | "Academics" | "Exams" | "Finance" | "Security";
+type NavSectionId = "home" | "about" | "roles" | "highlights";
 
-const CATEGORIES: { id: FeatureCategory; key: string }[] = [
-  { id: "All", key: "catAll" },
-  { id: "Academics", key: "catAcademics" },
-  { id: "Exams", key: "catExams" },
-  { id: "Finance", key: "catFinance" },
-  { id: "Security", key: "catSecurity" },
-];
-
-const FEATURES = [
-  {
-    category: "Academics" as const,
-    icon: CalendarCheck2,
-    tone: "emerald" as const,
-    titleKey: "feat1Title",
-    descKey: "feat1Desc",
-    tagKey: "feat1Tag",
-  },
-  {
-    category: "Exams" as const,
-    icon: FileCheck2,
-    tone: "coral" as const,
-    titleKey: "feat2Title",
-    descKey: "feat2Desc",
-    tagKey: "feat2Tag",
-  },
-  {
-    category: "Finance" as const,
-    icon: ReceiptText,
-    tone: "emerald" as const,
-    titleKey: "feat3Title",
-    descKey: "feat3Desc",
-    tagKey: "feat3Tag",
-  },
-  {
-    category: "Academics" as const,
-    icon: Users,
-    tone: "coral" as const,
-    titleKey: "feat4Title",
-    descKey: "feat4Desc",
-    tagKey: "feat4Tag",
-  },
-  {
-    category: "Security" as const,
-    icon: KeyRound,
-    tone: "emerald" as const,
-    titleKey: "feat5Title",
-    descKey: "feat5Desc",
-    tagKey: "feat5Tag",
-  },
-  {
-    category: "Academics" as const,
-    icon: BookOpen,
-    tone: "coral" as const,
-    titleKey: "feat6Title",
-    descKey: "feat6Desc",
-    tagKey: "feat6Tag",
-  },
-];
-
-const ONBOARDING_STEPS = [
-  {
-    step: "01",
-    accent: "bg-[#FF6B35] text-white",
-    titleKey: "step1Title",
-    descKey: "step1Desc",
-  },
-  {
-    step: "02",
-    accent: "bg-[#16B88D] text-white",
-    titleKey: "step2Title",
-    descKey: "step2Desc",
-  },
-  {
-    step: "03",
-    accent: "bg-[#121518] text-white dark:bg-primary",
-    titleKey: "step3Title",
-    descKey: "step3Desc",
-  },
-];
-
-const PURPOSE_CARDS = [
-  {
-    icon: Target,
-    tone: "coral" as const,
-    titleKey: "purpose1Title",
-    descKey: "purpose1Desc",
-  },
-  {
-    icon: Building2,
-    tone: "emerald" as const,
-    titleKey: "purpose2Title",
-    descKey: "purpose2Desc",
-  },
-  {
-    icon: Layers,
-    tone: "coral" as const,
-    titleKey: "purpose3Title",
-    descKey: "purpose3Desc",
-  },
-];
-
-const ROADMAP_STAGES = [
-  {
-    code: "01",
-    active: false,
-    titleKey: "stagePrimaryTitle",
-    descKey: "stagePrimaryDesc",
-    statusKey: "statusUpcoming",
-  },
-  {
-    code: "02",
-    active: true,
-    titleKey: "stageSecondaryTitle",
-    descKey: "stageSecondaryDesc",
-    statusKey: "statusActive",
-  },
-  {
-    code: "03",
-    active: false,
-    titleKey: "stageCollegeTitle",
-    descKey: "stageCollegeDesc",
-    statusKey: "statusUpcoming",
-  },
-];
-
-const ROLE_BENEFITS = [
-  {
-    icon: ShieldCheck,
-    tone: "emerald" as const,
-    titleKey: "ben1Title",
-    descKey: "ben1Desc",
-  },
-  {
-    icon: GraduationCap,
-    tone: "coral" as const,
-    titleKey: "ben2Title",
-    descKey: "ben2Desc",
-  },
-  {
-    icon: Wallet,
-    tone: "emerald" as const,
-    titleKey: "ben3Title",
-    descKey: "ben3Desc",
-  },
-  {
-    icon: UserCheck,
-    tone: "coral" as const,
-    titleKey: "ben4Title",
-    descKey: "ben4Desc",
-  },
-];
-
-const SECURITY_PILLARS = [
-  { labelKey: "sec1Label", descKey: "sec1Desc" },
-  { labelKey: "sec2Label", descKey: "sec2Desc" },
-  { labelKey: "sec3Label", descKey: "sec3Desc" },
-  { labelKey: "sec4Label", descKey: "sec4Desc" },
-];
-
-type NavSectionId = "home" | "about" | "features" | "security" | "how-it-works";
-
-const NAV_ITEMS: { id: NavSectionId; href: string; labelKey: string }[] = [
-  { id: "home", href: "#home", labelKey: "home" },
-  { id: "about", href: "#about", labelKey: "about" },
-  { id: "features", href: "#features", labelKey: "features" },
-  { id: "security", href: "#security", labelKey: "security" },
-  { id: "how-it-works", href: "#how-it-works", labelKey: "howItWorks" },
+const NAV_ITEMS: { id: NavSectionId; href: string; label: string }[] = [
+  { id: "home", href: "#home", label: "Home" },
+  { id: "about", href: "#about", label: "Vision" },
+  { id: "roles", href: "#roles", label: "Roles" },
+  { id: "highlights", href: "#highlights", label: "Platform" },
 ];
 
 export function LandingContent({ siteName }: { siteName: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { t } = useLanguage();
-  const [selectedCategory, setSelectedCategory] = useState<FeatureCategory>("All");
+  const { locale, t } = useLanguage();
+  const bn = locale === "bn";
   const [activeNav, setActiveNav] = useState<NavSectionId>("home");
+  const navLabels: Record<NavSectionId, string> = {
+    home: bn ? "হোম" : "Home",
+    about: bn ? "লক্ষ্য" : "Vision",
+    roles: bn ? "পোর্টালসমূহ" : "Roles",
+    highlights: bn ? "প্ল্যাটফর্ম" : "Platform",
+  };
+  const [navVisible, setNavVisible] = useState(true);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const sectionIds: NavSectionId[] = ["about", "features", "security", "how-it-works"];
+    const sectionIds: NavSectionId[] = ["about", "roles", "highlights"];
+    let lastScrollY = window.scrollY;
+
     const handleScroll = () => {
       const scrollY = window.scrollY;
+      const delta = scrollY - lastScrollY;
+
+      if (scrollY < 80) {
+        setNavVisible(true);
+      } else if (delta > 4) {
+        // Scrolling down → hide navbar
+        setNavVisible(false);
+      } else if (delta < -4) {
+        // Scrolling up → show navbar
+        setNavVisible(true);
+      }
+      lastScrollY = scrollY;
+
       if (scrollY < 180) {
         setActiveNav("home");
         return;
       }
-
       const viewportAnchor = scrollY + window.innerHeight * 0.3;
       let current: NavSectionId = "home";
       for (const id of sectionIds) {
@@ -259,23 +98,15 @@ export function LandingContent({ siteName }: { siteName: string }) {
     restDelta: 0.001,
   });
 
-  const filteredFeatures =
-    selectedCategory === "All"
-      ? FEATURES
-      : FEATURES.filter((f) => f.category === selectedCategory);
-
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
-      gsap.to(".gsap-shape-emerald", {
-        y: -18,
-        rotation: -6,
+      // 1. Multi-layer Hero Parallax
+      gsap.to(".parallax-hero-bg-word", {
+        xPercent: -12,
         ease: "none",
         scrollTrigger: {
           trigger: ".gsap-hero",
@@ -285,17 +116,151 @@ export function LandingContent({ siteName }: { siteName: string }) {
         },
       });
 
-      gsap.to(".gsap-shape-coral", {
-        y: 14,
-        rotation: 8,
+      gsap.to(".parallax-hero-copy", {
+        yPercent: -18,
         ease: "none",
         scrollTrigger: {
           trigger: ".gsap-hero",
           start: "top top",
           end: "bottom top",
-          scrub: 0.6,
+          scrub: 0.55,
         },
       });
+
+      gsap.to(".parallax-hero-media", {
+        yPercent: 14,
+        scale: 1.045,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".gsap-hero",
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.7,
+        },
+      });
+
+      // 2. Scroll-linked horizontal kinetic marquee strip
+      gsap.fromTo(
+        ".parallax-marquee-track",
+        { xPercent: 0 },
+        {
+          xPercent: -24,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".parallax-marquee-strip",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.55,
+          },
+        }
+      );
+
+      // 3. Philosophy background ghost numeral parallax
+      gsap.fromTo(
+        ".parallax-ghost-num",
+        { y: 70 },
+        {
+          y: -70,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#about",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.7,
+          },
+        }
+      );
+
+      // 4. Giant section watermarks drifting horizontally on scroll
+      gsap.to(".parallax-roles-bg-word", {
+        xPercent: 10,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#roles",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.7,
+        },
+      });
+
+      gsap.to(".parallax-trust-bg-word", {
+        xPercent: -10,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#highlights",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.7,
+        },
+      });
+
+      // Staggered editorial role rows parallax drift
+      gsap.from(".parallax-role-row", {
+        y: 34,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: "#roles",
+          start: "top 80%",
+          once: true,
+        },
+      });
+
+      // 5. Cardless typographic feature rows counter-parallax
+      gsap.utils.toArray<HTMLElement>(".parallax-typo-row").forEach((row, i) => {
+        gsap.fromTo(
+          row,
+          { y: i % 2 === 0 ? 32 : 52 },
+          {
+            y: i % 2 === 0 ? -18 : -28,
+            ease: "none",
+            scrollTrigger: {
+              trigger: row,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.65,
+            },
+          }
+        );
+      });
+
+      // 6. Staggered reveal + subtle depth for 3-step onboarding items
+      gsap.utils.toArray<HTMLElement>(".parallax-step-card").forEach((card, i) => {
+        gsap.fromTo(
+          card,
+          { y: 36 + i * 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: ".parallax-steps-wrap",
+              start: "top 85%",
+              once: true,
+            },
+          }
+        );
+      });
+
+      // 7. Full-bleed CTA display headline drift
+      gsap.fromTo(
+        ".parallax-cta-text",
+        { xPercent: -4, y: 26 },
+        {
+          xPercent: 0,
+          y: -14,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".parallax-cta-section",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        }
+      );
     }, containerRef);
 
     return () => ctx.revert();
@@ -322,19 +287,42 @@ export function LandingContent({ siteName }: { siteName: string }) {
 
   return (
     <>
-      {/* Fixed elements MUST live outside ScrollSmoother's #smooth-content */}
+      {/* First-visit GSAP Graduation Cap Logo Cutout Reveal */}
+      <LogoCutoutReveal siteName={siteName} />
+
+      {/* Top Scroll Progress Bar */}
       <motion.div
         style={{ scaleX }}
         aria-hidden="true"
-        className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left bg-[#FF6B35]"
+        className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left bg-[#214A1E] dark:bg-[#90B96D]"
       />
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-border bg-[#FFF3EC]/95 backdrop-blur-md dark:bg-[#101413]/95">
-        <div className="mx-auto flex h-[72px] w-full max-w-[1280px] items-center justify-between px-5 sm:px-8">
-          <Link href="/" className="inline-flex items-center">
-            <BrandWordmark siteName={siteName} />
-          </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+      {/* Floating Pill Navbar — hides on scroll down, shows on scroll up */}
+      <motion.header
+        initial={false}
+        animate={{
+          y: navVisible ? 0 : -110,
+          opacity: navVisible ? 1 : 0,
+        }}
+        transition={{ duration: 0.32, ease: EASE }}
+        className="pointer-events-none fixed inset-x-0 top-4 z-40 px-4 sm:px-8"
+      >
+        <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-3">
+          <motion.div
+            whileHover={{ y: -1, scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ type: "spring", stiffness: 420, damping: 24 }}
+            className="pointer-events-auto"
+          >
+            <Link href="/" className="inline-flex items-center">
+              <BrandWordmark siteName={siteName} iconSize={32} />
+            </Link>
+          </motion.div>
+
+          <nav
+            aria-label="Primary"
+            className="pointer-events-auto hidden items-center gap-1 rounded-full border border-[#214A1E]/12 bg-[#E8EFE4]/88 p-1.5 shadow-[0_12px_34px_-14px_rgba(33,74,30,0.28)] backdrop-blur-md md:flex"
+          >
             {NAV_ITEMS.map((item) => {
               const isActive = activeNav === item.id;
               return (
@@ -343,40 +331,65 @@ export function LandingContent({ siteName }: { siteName: string }) {
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item.id)}
                   className={cn(
-                    "flex items-center gap-1.5 text-[14px] transition-colors",
+                    "relative rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors",
                     isActive
-                      ? "font-semibold text-[#FF6B35]"
-                      : "font-medium text-muted-foreground hover:text-foreground"
+                      ? "text-[#E8EFE4]"
+                      : "text-[#214A1E] hover:text-[#152414]"
                   )}
                 >
                   {isActive && (
                     <motion.span
-                      layoutId="home-nav-active-dot"
-                      transition={{ type: "spring", stiffness: 420, damping: 30 }}
-                      className="h-1.5 w-1.5 rounded-full bg-[#FF6B35]"
+                      layoutId="home-nav-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 -z-10 rounded-full bg-[#214A1E]"
                     />
                   )}
-                  {t(item.labelKey)}
+                  {navLabels[item.id]}
                 </Link000>
               );
             })}
           </nav>
 
-          <div className="flex items-center gap-2.5">
-            <NavbarSchoolSearch />
-            <ThemeToggle />
-            <LanguageSwitcher />
+          <div className="pointer-events-auto flex items-center gap-3">
+            <motion.div
+              whileHover={{ scale: 1.08, y: -1 }}
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: "spring", stiffness: 460, damping: 24 }}
+            >
+              <NavbarSchoolSearch />
+            </motion.div>
+            <motion.div
+              whileHover={{ scale: 1.06, y: -1 }}
+              whileTap={{ scale: 0.94 }}
+              transition={{ type: "spring", stiffness: 460, damping: 24 }}
+            >
+              <LanguageSwitcher />
+            </motion.div>
             <MagneticWrap strength={0.18}>
-              <Link
-                href="/login"
-                className="inline-flex h-10 items-center justify-center rounded-full bg-[#121518] px-6 text-[13px] font-semibold text-white transition-colors hover:bg-[#1f2429] dark:bg-primary dark:text-primary-foreground"
+              <motion.div
+                whileHover={{ scale: 1.045, y: -1 }}
+                whileTap={{ scale: 0.96, y: 0 }}
+                transition={{ type: "spring", stiffness: 460, damping: 24 }}
               >
-                {t("signIn")}
-              </Link>
+                <Link
+                  href="/login"
+                  className="group relative inline-flex h-10 items-center justify-center overflow-hidden rounded-full bg-[#214A1E] px-6 text-[13px] font-bold tracking-[-0.01em] text-[#E8EFE4] shadow-[0_12px_28px_-12px_rgba(33,74,30,0.55)] transition-colors duration-200 hover:bg-[#335C30]"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#E8EFE4]/25 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-full"
+                  />
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#90B96D] transition-transform duration-300 group-hover:scale-125" />
+                    {t("signIn")}
+                  </span>
+                </Link>
+              </motion.div>
             </MagneticWrap>
           </div>
         </div>
-      </header>
+      </motion.header>
+
       <CurtainRevealStage siteName={siteName} />
 
       <SmoothScroll>
@@ -384,562 +397,430 @@ export function LandingContent({ siteName }: { siteName: string }) {
           ref={containerRef}
           className="relative z-10 flex min-h-screen flex-col transition-colors"
         >
-        <main className="relative z-10 flex-1 bg-background pt-[72px]">
-          {/* HERO SECTION */}
-          <section id="home" className="gsap-hero relative overflow-hidden bg-gradient-to-b from-[#FFF3EC] via-[#FFF6F1] to-background dark:from-[#161c1b] dark:via-[#121716] dark:to-background">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute left-[46%] top-20 hidden h-2.5 w-2.5 rounded-full bg-[#FF6B35] lg:block"
-            />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute right-[24%] top-12 hidden h-3.5 w-3.5 rounded-full bg-[#16B88D] lg:block"
-            />
-
-            <div className="relative mx-auto grid w-full max-w-[1280px] grid-cols-1 items-end gap-10 px-5 pt-12 sm:px-8 lg:grid-cols-12 lg:pt-16">
-              {/* Left Copy (clean — Sign In Now & How it Works buttons removed as requested) */}
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: EASE }}
-                className="pb-12 lg:col-span-6 lg:pb-24"
+          <main className="relative z-10 flex-1 bg-background">
+            {/* 1. CLEAN EDITORIAL MATCHA-SAGE HERO — Fits 100svh cleanly with bottom marquee strip visible */}
+            <section
+              id="home"
+              className="gsap-hero relative flex min-h-[calc(100svh-50px)] flex-col justify-end overflow-hidden bg-[#B6CBA5] pt-20 dark:bg-[#152214] sm:pt-24"
+            >
+              {/* Subtle Architectural Watermark drifting horizontally on scroll */}
+              <div
+                aria-hidden="true"
+                className="parallax-hero-bg-word pointer-events-none absolute -left-8 bottom-8 z-0 select-none whitespace-nowrap font-sans text-[clamp(5.5rem,18vw,17rem)] font-black leading-none tracking-[-0.05em] text-[#214A1E]/[0.06] will-change-transform dark:text-[#E8EFE4]/[0.04]"
               >
-                <span className="inline-block -rotate-3 rounded-full bg-[#FF6B35] px-4 py-1.5 text-[12px] font-semibold tracking-wide text-white shadow-sm">
-                  {t("heroBadge")}
-                </span>
+                SCHOOL PORTAL · SCHOOL PORTAL
+              </div>
 
-                <h1 className="mt-5 text-[42px] font-extrabold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-[56px] lg:text-[62px]">
-                  {t("heroLine1")}
-                  <br />
-                  {t("heroLine2")}
-                  <br />
-                  <span className="text-[#FF6B35]">
-                    <TextDecode text={t("heroLine3")} />
-                  </span>
-                </h1>
+              <div className="relative z-10 mx-auto grid w-full max-w-[1280px] grid-cols-1 items-end gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
+                {/* Left Editorial Typography */}
+                <div className="parallax-hero-copy pb-10 text-left will-change-transform lg:col-span-6 lg:pb-16">
+                  <motion.p
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.45, ease: EASE }}
+                    className="font-mono text-[11.5px] font-semibold uppercase tracking-[0.22em] text-[#214A1E]/85 dark:text-[#90B96D]"
+                  >
+                    {bn
+                      ? "স্কুল ও কলেজ ম্যানেজমেন্ট সিস্টেম · ১ম–১২শ শ্রেণি"
+                      : "School & College Management System · Class 1–12"}
+                  </motion.p>
 
-                <p className="mt-6 max-w-lg text-[15px] leading-[1.7] text-muted-foreground">
-                  {t("heroSubtitle")}
-                </p>
-              </motion.div>
+                  <motion.h1
+                    initial={{ opacity: 0, y: 18 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.55, delay: 0.05, ease: EASE }}
+                    className="mt-5 text-[42px] font-black leading-[1.08] tracking-[-0.03em] text-[#214A1E] sm:text-[58px] lg:text-[66px] dark:text-[#E8EFE4]"
+                  >
+                    {bn ? "সমন্বিত প্রাতিষ্ঠানিক" : "Unified Academic"}
+                    <br />
+                    <span className="text-white dark:text-[#90B96D]">
+                      {bn ? "শিক্ষা ব্যবস্থাপনা।" : "Administration."}
+                    </span>
+                  </motion.h1>
 
-              {/* Right Visual — Transparent cutout directly over hero backdrop & geometric shapes */}
-              <div className="relative flex items-end justify-center lg:col-span-6 lg:justify-end">
-                <div
-                  aria-hidden="true"
-                  data-speed="0.92"
-                  className="gsap-shape-emerald pointer-events-none absolute right-2 top-[16%] h-[230px] w-[260px] -rotate-6 rounded-[32px] bg-[#16B88D] shadow-[0_24px_48px_-18px_rgba(22,184,141,0.42)] sm:h-[260px] sm:w-[300px]"
-                />
-                <div
-                  aria-hidden="true"
-                  data-speed="1.08"
-                  className="gsap-shape-coral pointer-events-none absolute bottom-10 left-4 h-[170px] w-[230px] rotate-6 rounded-[28px] bg-[#FF6B35] shadow-[0_24px_48px_-18px_rgba(255,107,53,0.42)] sm:left-8"
-                />
+                  <motion.p
+                    initial={{ opacity: 0, y: 14 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.12, ease: EASE }}
+                    className="mt-6 max-w-md text-[15.5px] leading-[1.78] text-[#214A1E]/85 dark:text-[#E8EFE4]/80"
+                  >
+                    {bn
+                      ? "১ম থেকে ১২শ শ্রেণি পর্যন্ত স্কুল ও কলেজের জন্য নির্মিত একটি নিরাপদ ডিজিটাল প্ল্যাটফর্ম—যেখানে ভর্তি, দৈনিক উপস্থিতি, পরীক্ষা, ফি হিসাব এবং যাচাইকৃত একাডেমিক রেকর্ড এক জায়গায় পরিচালিত হয়।"
+                      : "A secure digital platform built for both Schools and Colleges from Class 1 to Class 12 — centralizing admissions, daily attendance, examinations, fee management, and verified academic records."}
+                  </motion.p>
 
+                  {/* Hairline Architectural Stat Row (zero circles, zero boxes) */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: 0.2, ease: EASE }}
+                    className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-[#214A1E]/18 pt-6 dark:border-[#E8EFE4]/15"
+                  >
+                    {(bn
+                      ? [
+                          { value: "১–১২", label: "শ্রেণি সমর্থিত" },
+                          { value: "১০০%", label: "স্বতন্ত্র ডেটা নিরাপত্তা" },
+                          { value: "৬+", label: "প্রাতিষ্ঠানিক পোর্টাল" },
+                        ]
+                      : [
+                          { value: "1–12", label: "Classes Supported" },
+                          { value: "100%", label: "Tenant Isolation" },
+                          { value: "6+", label: "Institutional Roles" },
+                        ]
+                    ).map((stat) => (
+                      <div key={stat.label}>
+                        <div className="text-[24px] font-black tracking-tight text-[#214A1E] tabular-nums dark:text-[#E8EFE4]">
+                          {stat.value}
+                        </div>
+                        <div className="mt-0.5 text-[11.5px] font-semibold text-[#214A1E]/70 dark:text-[#A6B8A0]">
+                          {stat.label}
+                        </div>
+                      </div>
+                    ))}
+                  </motion.div>
+                </div>
+
+                {/* Right Seamless Cutout Image — Parallax depth on scroll */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
-                  className="relative z-10 w-full max-w-[560px]"
+                  transition={{ duration: 0.65, delay: 0.1, ease: EASE }}
+                  className="parallax-hero-media relative flex items-end justify-center will-change-transform lg:col-span-6 lg:justify-end"
                 >
-                  <Image
-                    src="/images/hero-students.png"
-                    alt="Three cheerful high school students holding books and discussing together"
-                    width={914}
-                    height={717}
-                    priority
-                    className="h-auto w-full object-contain drop-shadow-[0_18px_36px_rgba(18,21,24,0.08)]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background via-background/70 to-transparent"
-                  />
+                  <div className="relative w-full max-w-[540px]">
+                    <Image
+                      src="/images/hero-students.png"
+                      alt="High school students holding books"
+                      width={914}
+                      height={717}
+                      priority
+                      className="block h-auto w-full object-contain drop-shadow-[0_24px_44px_rgba(33,74,30,0.16)]"
+                    />
+                  </div>
                 </motion.div>
               </div>
-            </div>
-          </section>
+            </section>
 
-          {/* ABOUT US & BOLD STAT STRIP */}
-          <section id="about" className="border-b border-border bg-background">
-            <div className="mx-auto w-full max-w-[1040px] px-5 py-20 text-center sm:px-8 lg:py-24">
-              <span className="inline-block -rotate-2 rounded-full bg-[#16B88D] px-4 py-1.5 text-[12px] font-semibold text-white shadow-sm">
-                {t("aboutBadge")}
+            {/* Scroll-Linked Kinetic Marquee Strip */}
+            <div
+              aria-hidden="true"
+              className="parallax-marquee-strip relative overflow-hidden border-y border-[#214A1E]/15 bg-[#214A1E] py-4 text-[#E8EFE4]"
+            >
+              <div className="parallax-marquee-track flex w-max items-center gap-10 whitespace-nowrap font-mono text-[12px] font-bold uppercase tracking-[0.26em] will-change-transform">
+                {(bn
+                  ? [
+                      "প্রাথমিক (১ম–৫ম শ্রেণি)",
+                      "মাধ্যমিক (৬ষ্ঠ–১০ম শ্রেণি)",
+                      "উচ্চ মাধ্যমিক (১১শ–১২শ শ্রেণি)",
+                      "অনলাইন ভর্তি",
+                      "দৈনিক উপস্থিতি",
+                      "পরীক্ষা ও GPA",
+                      "ফি লেজার ও রসিদ",
+                      "ডকুমেন্ট যাচাই",
+                      "প্রাথমিক (১ম–৫ম শ্রেণি)",
+                      "মাধ্যমিক (৬ষ্ঠ–১০ম শ্রেণি)",
+                      "উচ্চ মাধ্যমিক (১১শ–১২শ শ্রেণি)",
+                      "অনলাইন ভর্তি",
+                    ]
+                  : [
+                      "Primary (Class 1–5)",
+                      "Secondary (Class 6–10)",
+                      "Higher Secondary (Class 11–12)",
+                      "Online Admissions",
+                      "Attendance Records",
+                      "Examinations & GPA",
+                      "Fee Ledgers & Receipts",
+                      "Document Verification",
+                      "Primary (Class 1–5)",
+                      "Secondary (Class 6–10)",
+                      "Higher Secondary (Class 11–12)",
+                      "Online Admissions",
+                      "Attendance Records",
+                      "Examinations & GPA",
+                    ]
+                ).map((label, idx) => (
+                  <span key={`${label}-${idx}`} className="inline-flex items-center gap-10">
+                    <span>{label}</span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#90B96D]" />
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* 2. EDITORIAL SCRUB STATEMENT — Full-canvas bold typography with parallax numeral */}
+            <section
+              id="about"
+              className="relative overflow-hidden border-b border-[#214A1E]/15 bg-background"
+            >
+              <span
+                aria-hidden="true"
+                className="parallax-ghost-num pointer-events-none absolute -right-6 top-6 select-none font-sans text-[clamp(10rem,28vw,26rem)] font-black leading-none tracking-[-0.06em] text-[#214A1E]/[0.045] will-change-transform dark:text-[#E8EFE4]/[0.04]"
+              >
+                01
               </span>
 
-              <h2 className="mx-auto mt-6 max-w-3xl text-[24px] font-semibold leading-[1.45] tracking-[-0.02em] text-foreground sm:text-[32px]">
-                <ScrollScrubText
-                  text={`${t("aboutStatement1")} ${t("aboutStatement2")} ${t("aboutStatement3")} ${t("aboutStatement4")} ${t("aboutStatement5")}`}
-                />
-              </h2>
-
-              <div className="gsap-stats-row mt-14 grid grid-cols-1 gap-8 border-t border-border pt-10 sm:grid-cols-3">
-                <div className="gsap-stat flex items-center justify-center gap-3 text-left">
-                  <span className="text-[40px] font-extrabold tracking-[-0.03em] text-foreground">
-                    <OdometerNumber value="6+" />
-                  </span>
-                  <span className="max-w-[150px] text-[12px] leading-snug text-muted-foreground">
-                    {t("stat1Label")}
-                  </span>
-                </div>
-                <div className="gsap-stat flex items-center justify-center gap-3 text-left">
-                  <span className="text-[40px] font-extrabold tracking-[-0.03em] text-foreground">
-                    <OdometerNumber value="5.0" />
-                  </span>
-                  <span className="max-w-[150px] text-[12px] leading-snug text-muted-foreground">
-                    {t("stat2Label")}
-                  </span>
-                </div>
-                <div className="gsap-stat flex items-center justify-center gap-3 text-left">
-                  <span className="text-[40px] font-extrabold tracking-[-0.03em] text-foreground">
-                    <OdometerNumber value="100%" />
-                  </span>
-                  <span className="max-w-[155px] text-[12px] leading-snug text-muted-foreground">
-                    {t("stat3Label")}
-                  </span>
-                </div>
-              </div>
-
-              {/* Purpose, Multi-School Isolation & Growth */}
-              <div className="mt-14 grid grid-cols-1 gap-5 text-left md:grid-cols-3">
-                {PURPOSE_CARDS.map((card, idx) => {
-                  const Icon = card.icon;
-                  const isEmerald = card.tone === "emerald";
-                  return (
-                    <motion.article
-                      key={card.titleKey}
-                      initial={{ opacity: 0, y: 18 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: "some" }}
-                      transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE }}
-                      className="group relative overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-[0_10px_30px_-20px_rgba(18,21,24,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_18px_40px_-22px_rgba(18,21,24,0.18)]"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          "pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100",
-                          isEmerald ? "bg-[#16B88D]" : "bg-[#FF6B35]"
-                        )}
-                      />
-                      <span
-                        className={cn(
-                          "flex h-11 w-11 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110",
-                          isEmerald
-                            ? "bg-[#E6F8F3] text-[#16B88D] dark:bg-[#16B88D]/15"
-                            : "bg-[#FFF0E9] text-[#FF6B35] dark:bg-[#FF6B35]/15"
-                        )}
-                      >
-                        <Icon className="h-5 w-5" strokeWidth={1.85} />
-                      </span>
-                      <h3 className="mt-5 text-[17px] font-bold tracking-tight text-foreground">
-                        {t(card.titleKey)}
-                      </h3>
-                      <p className="mt-2.5 text-[13.5px] leading-[1.68] text-muted-foreground">
-                        {t(card.descKey)}
-                      </p>
-                    </motion.article>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-
-          {/* PLATFORM ROADMAP & ROLE BENEFITS */}
-          <section id="benefits" className="border-b border-border bg-[#FFF3EC]/45 dark:bg-[#131817]">
-            <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 lg:py-24">
-              {/* Platform Roadmap */}
-              <motion.div
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.45, ease: EASE }}
-                className="text-center"
-              >
-                <span className="inline-block -rotate-1 rounded-full bg-[#16B88D] px-4 py-1 text-[12px] font-semibold text-white shadow-sm">
-                  {t("roadmapBadge")}
-                </span>
-                <h2 className="mt-4 text-[30px] font-extrabold tracking-[-0.025em] text-foreground sm:text-[38px]">
-                  {t("roadmapTitle")}
-                </h2>
-                <p className="mx-auto mt-3 max-w-2xl text-[15px] leading-[1.7] text-muted-foreground">
-                  {t("roadmapSubtitle")}
+              <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 py-28 sm:px-8 lg:py-36">
+                <p className="font-mono text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#335C30] dark:text-[#90B96D]">
+                  {bn ? "প্রাতিষ্ঠানিক লক্ষ্য" : "Institutional Mandate"}
                 </p>
-              </motion.div>
+                <h2 className="mt-7 max-w-5xl text-[30px] font-black leading-[1.24] text-[#182317] sm:text-[44px] lg:text-[54px] dark:text-[#E8EFE4]">
+                  <ScrollScrubText
+                    text={
+                      bn
+                        ? "প্রাথমিক, মাধ্যমিক ও উচ্চ মাধ্যমিক পর্যায়ের শিক্ষা প্রতিষ্ঠানগুলোর ব্যবস্থাপনাকে আধুনিক করতে নির্মিত—১ম থেকে ১২শ শ্রেণি পর্যন্ত স্কুল ও কলেজ পরিচালনার একক, স্বচ্ছ ও নির্ভরযোগ্য প্ল্যাটফর্ম।"
+                        : "Designed to modernize educational governance across Primary, Secondary, and Higher Secondary institutions — uniting Schools and Colleges from Class 1 to Class 12 on one accountable platform."
+                    }
+                  />
+                </h2>
+              </div>
+            </section>
 
-              <div className="relative mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
-                <div className="pointer-events-none absolute left-[16%] right-[16%] top-9 hidden text-border md:block">
-                  <ScrollDrawRail />
+            {/* 3. ROLES — Pure Hairline Editorial Typography (Zero cards, zero containers) */}
+            <section
+              id="roles"
+              className="relative overflow-hidden border-b border-[#214A1E]/15 bg-[#F7FAF5] dark:bg-[#0F170E]"
+            >
+              <div
+                aria-hidden="true"
+                className="parallax-roles-bg-word pointer-events-none absolute -left-24 top-10 z-0 select-none whitespace-nowrap font-sans text-[clamp(7rem,22vw,20rem)] font-black leading-none tracking-[-0.06em] text-[#214A1E]/[0.035] will-change-transform dark:text-[#E8EFE4]/[0.03]"
+              >
+                ROLES · PORTAL · ROLES
+              </div>
+              <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 py-24 sm:px-8 lg:py-32">
+                <div className="mb-14 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                  <div>
+                    <span className="font-mono text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#335C30] dark:text-[#90B96D]">
+                      {bn ? "প্রাতিষ্ঠানিক পরিচালনা" : "Institutional Governance"}
+                    </span>
+                    <h2 className="mt-3 text-[36px] font-black leading-[1.12] text-[#214A1E] sm:text-[52px] dark:text-[#E8EFE4]">
+                      {bn ? "নির্ধারিত পোর্টালসমূহ।" : "Dedicated Portals."}
+                    </h2>
+                  </div>
+                  <p className="max-w-xs text-[14.5px] leading-relaxed text-muted-foreground">
+                    {bn
+                      ? "স্কুল ও কলেজ শাখায় প্রতিটি রোলের দায়িত্ব জানতে যেকোনো রোলের ওপর মাউস রাখুন।"
+                      : "Hover over any role to review its operational responsibilities across School and College units."}
+                  </p>
                 </div>
-                {ROADMAP_STAGES.map((stage, idx) => (
-                  <motion.div
-                    key={stage.code}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: "some" }}
-                    transition={{ duration: 0.45, delay: idx * 0.1, ease: EASE }}
-                    className={cn(
-                      "group relative rounded-3xl border p-6 transition-all duration-300 hover:-translate-y-1",
-                      stage.active
-                        ? "border-[#16B88D]/55 bg-card shadow-[0_16px_38px_-22px_rgba(22,184,141,0.42)]"
-                        : "border-border bg-card/80 hover:border-border hover:bg-card hover:shadow-[0_14px_30px_-22px_rgba(18,21,24,0.16)]"
-                    )}
-                  >
-                    <div className="flex items-center justify-between gap-3">
-                      <span
-                        className={cn(
-                          "inline-flex h-10 w-10 items-center justify-center rounded-2xl font-mono text-[13px] font-bold transition-transform duration-300 group-hover:scale-105",
-                          stage.active
-                            ? "bg-[#16B88D] text-white shadow-sm"
-                            : "bg-muted text-muted-foreground"
-                        )}
-                      >
-                        {stage.code}
+
+                <SplitRoleAccordion />
+              </div>
+            </section>
+
+            {/* 4. PLATFORM HIGHLIGHTS — Cardless Architectural Typography Rows with Parallax */}
+            <section
+              id="highlights"
+              className="relative overflow-hidden border-b border-[#214A1E]/15 bg-background"
+            >
+              <div
+                aria-hidden="true"
+                className="parallax-trust-bg-word pointer-events-none absolute -right-12 top-16 z-0 select-none whitespace-nowrap font-sans text-[clamp(7rem,22vw,20rem)] font-black leading-none tracking-[-0.06em] text-[#214A1E]/[0.035] will-change-transform dark:text-[#E8EFE4]/[0.03]"
+              >
+                TRUST · CLARITY · TRUST
+              </div>
+              <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 py-24 sm:px-8 lg:py-32">
+                <div className="mb-16">
+                  <span className="font-mono text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#335C30] dark:text-[#90B96D]">
+                    {bn ? "মূল সক্ষমতাসমূহ" : "Core Capabilities"}
+                  </span>
+                  <h2 className="mt-3 max-w-4xl text-[36px] font-black leading-[1.12] text-[#214A1E] sm:text-[54px] dark:text-[#E8EFE4]">
+                    {bn ? "স্কুল ও কলেজের জন্য নির্মিত।" : "Built for Schools & Colleges."}
+                    <br />
+                    <span className="text-[#90B96D]">
+                      {bn ? "১ম থেকে ১২শ শ্রেণি।" : "Classes 1 through 12."}
+                    </span>
+                  </h2>
+                </div>
+
+                <div className="divide-y divide-[#214A1E]/15 border-y border-[#214A1E]/15 dark:divide-[#E8EFE4]/15 dark:border-[#E8EFE4]/15">
+                  {(bn
+                    ? [
+                        {
+                          num: "০১",
+                          title: "স্বতন্ত্র প্রতিষ্ঠান নিরাপত্তা",
+                          desc: "প্রতিটি নিবন্ধিত স্কুল ও কলেজ সম্পূর্ণ আলাদা ওয়ার্কস্পেসে পরিচালিত হয় (১ম–১২শ শ্রেণি)—এক প্রতিষ্ঠানের তথ্য কখনো অন্য প্রতিষ্ঠানে প্রকাশ পায় না।",
+                          meta: "ভেরিফাইড টেন্যান্ট আর্কিটেকচার",
+                        },
+                        {
+                          num: "০২",
+                          title: "অনলাইন ভর্তি ও ট্র্যাকিং",
+                          desc: "আসন সংখ্যা, আবেদনের শেষ তারিখ ও প্রয়োজনীয় কাগজপত্রের তালিকা সহ ভর্তি কার্যক্রম প্রকাশ করুন। শিক্ষার্থীরা ট্র্যাকিং কোড দিয়ে সহজেই অবস্থা জানতে পারবে।",
+                          meta: "পূর্ণাঙ্গ ভর্তি প্রক্রিয়া",
+                          href: "/admissions/track",
+                        },
+                        {
+                          num: "০৩",
+                          title: "একাডেমিক রেকর্ড ও যাচাইকরণ",
+                          desc: "দৈনিক উপস্থিতি, রুটিন, পরীক্ষা ও স্বয়ংক্রিয় GPA রিপোর্ট কার্ড পরিচালনা করুন—এবং /verify থেকে অফিসিয়াল সনদপত্র যাচাই করুন।",
+                          meta: "পাবলিক ডকুমেন্ট ভেরিফিকেশন",
+                          href: "/verify",
+                        },
+                        {
+                          num: "০৪",
+                          title: "আর্থিক স্বচ্ছতা ও অডিট",
+                          desc: "মানসম্মত ফি রসিদ তৈরি, রিয়েল-টাইম বকেয়া পর্যবেক্ষণ এবং প্রতিটি লেনদেন ও সংশোধনের পূর্ণ অডিট ইতিহাস সংরক্ষণ করুন।",
+                          meta: "রোল-ভিত্তিক অ্যাক্সেস ও অডিট ট্রেইল",
+                        },
+                      ]
+                    : [
+                        {
+                          num: "01",
+                          title: "Multi-Institution Isolation",
+                          desc: "Each registered school or college operates within an independent, strictly isolated workspace covering Class 1 to Class 12 — preventing any cross-institution data access.",
+                          meta: "Verified Tenant Architecture",
+                        },
+                        {
+                          num: "02",
+                          title: "Online Admissions & Tracking",
+                          desc: "Publish admission cycles with seat limits, deadlines, and document checklists. Applicants submit records online and track review status directly via tracking code.",
+                          meta: "End-to-End Admissions",
+                          href: "/admissions/track",
+                        },
+                        {
+                          num: "03",
+                          title: "Academic Records & Verification",
+                          desc: "Manage daily attendance, routines, examinations, and automated GPA report cards with public verification of issued certificates and official documents at /verify.",
+                          meta: "Public Document Verification",
+                          href: "/verify",
+                        },
+                        {
+                          num: "04",
+                          title: "Financial Accountability",
+                          desc: "Issue standardized fee receipts, monitor term-wise dues in real time, and maintain complete audit logs for every collection, adjustment, and reversal.",
+                          meta: "Role-Based Access & Audit Trail",
+                        },
+                      ]
+                  ).map((item) => (
+                    <div
+                      key={item.num}
+                      className="parallax-typo-row grid grid-cols-1 gap-5 py-10 will-change-transform md:grid-cols-12 md:items-baseline md:py-12"
+                    >
+                      <span className="font-mono text-[13px] font-bold tracking-[0.2em] text-[#90B96D] md:col-span-2">
+                        {item.num}
                       </span>
-                      <span
-                        className={cn(
-                          "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold",
-                          stage.active
-                            ? "bg-[#E6F8F3] text-[#0F8D6C] dark:bg-[#16B88D]/20 dark:text-[#30E3CA]"
-                            : "bg-[#FFF0E9] text-[#D95322] dark:bg-[#FF6B35]/15 dark:text-[#FF8A5C]"
-                        )}
-                      >
-                        {stage.active && (
-                          <span className="relative flex h-2 w-2">
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#16B88D] opacity-75" />
-                            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#16B88D]" />
+                      <h3 className="text-[28px] font-black leading-[1.06] tracking-[-0.035em] text-[#214A1E] sm:text-[38px] md:col-span-5 dark:text-[#E8EFE4]">
+                        {item.title}
+                      </h3>
+                      <div className="md:col-span-5">
+                        <p className="text-[15px] leading-[1.7] text-muted-foreground">
+                          {item.desc}
+                        </p>
+                        {item.href ? (
+                          <Link
+                            href={item.href}
+                            className="mt-3 inline-flex items-center gap-1.5 font-mono text-[11.5px] font-bold uppercase tracking-[0.18em] text-[#214A1E] hover:text-[#335C30] dark:text-[#90B96D]"
+                          >
+                            {item.meta}
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </Link>
+                        ) : (
+                          <span className="mt-3 block font-mono text-[11.5px] font-bold uppercase tracking-[0.18em] text-[#335C30] dark:text-[#90B96D]">
+                            {item.meta}
                           </span>
                         )}
-                        {t(stage.statusKey)}
-                      </span>
+                      </div>
                     </div>
-                    <h3 className="mt-5 text-[18px] font-bold tracking-tight text-foreground">
-                      {t(stage.titleKey)}
-                    </h3>
-                    <p className="mt-2 text-[13.5px] leading-[1.68] text-muted-foreground">
-                      {t(stage.descKey)}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
+                  ))}
+                </div>
 
-              {/* Key Advantages / Role Benefits */}
-              <div className="mt-20">
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{ duration: 0.45, ease: EASE }}
-                  className="max-w-2xl"
-                >
-                  <span className="inline-block rotate-1 rounded-full bg-[#FF6B35] px-4 py-1 text-[12px] font-semibold text-white shadow-sm">
-                    {t("benefitsBadge")}
-                  </span>
-                  <h2 className="mt-4 text-[30px] font-extrabold tracking-[-0.025em] text-foreground sm:text-[38px]">
-                    {t("benefitsTitle")}
-                  </h2>
-                  <p className="mt-3 text-[15px] leading-[1.7] text-muted-foreground">
-                    {t("benefitsSubtitle")}
-                  </p>
-                </motion.div>
-
-                <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                  {ROLE_BENEFITS.map((item, idx) => {
-                    const Icon = item.icon;
-                    const isEmerald = item.tone === "emerald";
-                    return (
-                      <motion.article
-                        key={item.titleKey}
-                        initial={{ opacity: 0, y: 18 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, amount: "some" }}
-                        transition={{ duration: 0.42, delay: idx * 0.07, ease: EASE }}
-                        className="group relative overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-[0_8px_24px_-18px_rgba(18,21,24,0.12)] transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_18px_36px_-22px_rgba(18,21,24,0.18)]"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={cn(
-                            "pointer-events-none absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100",
-                            isEmerald ? "bg-[#16B88D]" : "bg-[#FF6B35]"
-                          )}
-                        />
-                        <span
-                          className={cn(
-                            "flex h-11 w-11 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110",
-                            isEmerald
-                              ? "bg-[#E6F8F3] text-[#16B88D] dark:bg-[#16B88D]/15"
-                              : "bg-[#FFF0E9] text-[#FF6B35] dark:bg-[#FF6B35]/15"
-                          )}
-                        >
-                          <Icon className="h-5 w-5" strokeWidth={1.85} />
+                {/* Minimal Hairline 3-Step Onboarding Strip */}
+                <div className="parallax-steps-wrap relative mt-24">
+                  <div className="mb-10 text-[#214A1E]/25 dark:text-[#E8EFE4]/20">
+                    <ScrollDrawRail />
+                  </div>
+                  <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+                    {(bn
+                      ? [
+                          {
+                            step: "০১",
+                            title: "প্রতিষ্ঠান নিবন্ধন",
+                            desc: "আপনার স্কুল বা কলেজের প্রোফাইল, EIIN, শিক্ষাবর্ষ ও ১ম–১২শ শ্রেণি কনফিগার করুন।",
+                          },
+                          {
+                            step: "০২",
+                            title: "রোল ও ক্রেডেনশিয়াল সেটআপ",
+                            desc: "প্রিন্সিপাল, শিক্ষক, হিসাবরক্ষক, শিক্ষার্থী ও অভিভাবকদের জন্য নিরাপদ অ্যাকাউন্ট তৈরি করুন।",
+                          },
+                          {
+                            step: "০৩",
+                            title: "সমন্বিত পরিচালনা শুরু",
+                            desc: "ভর্তি, উপস্থিতি, পরীক্ষা, নোটিশ ও ফি হিসাবরক্ষণ পরিচালনা করুন একক পোর্টাল থেকে।",
+                          },
+                        ]
+                      : [
+                          {
+                            step: "01",
+                            title: "Institution Registration",
+                            desc: "Configure your school or college profile, EIIN, academic sessions, and classes from Grade 1 to 12.",
+                          },
+                          {
+                            step: "02",
+                            title: "Role & Credential Setup",
+                            desc: "Provision secure accounts for Principals, Teachers, Accountants, Students, and Guardians.",
+                          },
+                          {
+                            step: "03",
+                            title: "Centralized Operations",
+                            desc: "Conduct admissions, attendance, examinations, notices, and fee accounting through one formal portal.",
+                          },
+                        ]
+                    ).map((s) => (
+                      <div key={s.step} className="parallax-step-card will-change-transform">
+                        <span className="block font-sans text-[44px] font-black leading-none tracking-[-0.05em] text-[#90B96D]/60">
+                          {s.step}
                         </span>
-                        <h3 className="mt-5 text-[16px] font-bold tracking-tight text-foreground">
-                          {t(item.titleKey)}
+                        <h3 className="mt-4 text-[24px] font-black tracking-[-0.025em] text-[#214A1E] dark:text-[#E8EFE4]">
+                          {s.title}
                         </h3>
-                        <p className="mt-2 text-[13.5px] leading-[1.68] text-muted-foreground">
-                          {t(item.descKey)}
+                        <p className="mt-2.5 text-[14.5px] leading-[1.68] text-muted-foreground">
+                          {s.desc}
                         </p>
-                      </motion.article>
-                    );
-                  })}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
-            </div>
-          </section>
+            </section>
 
-          {/* EXPLORE OUR PLATFORM */}
-          <section id="features" className="bg-muted/40">
-            <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 lg:py-24">
-              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-                <div>
-                  <span className="inline-block -rotate-2 rounded-full bg-[#FF6B35] px-4 py-1 text-[12px] font-semibold text-white">
-                    {t("exploreBadge")}
+            {/* 5. FULL-BLEED DEEP FOREST TYPOGRAPHIC CTA (No card container) */}
+            <section className="parallax-cta-section overflow-hidden bg-[#214A1E] text-[#E8EFE4]">
+              <div className="mx-auto flex w-full max-w-[1280px] flex-col items-start justify-between gap-10 px-5 py-24 sm:px-8 lg:flex-row lg:items-end lg:py-32">
+                <div className="parallax-cta-text max-w-3xl will-change-transform">
+                  <span className="font-mono text-[11.5px] font-bold uppercase tracking-[0.22em] text-[#90B96D]">
+                    {bn ? "প্রাতিষ্ঠানিক অ্যাক্সেস" : "Institutional Access"}
                   </span>
-                  <h2 className="mt-4 text-[32px] font-extrabold tracking-[-0.03em] text-foreground sm:text-[40px]">
-                    {t("exploreTitle")}
+                  <h2 className="mt-4 text-[40px] font-black leading-[1.12] text-white sm:text-[60px] lg:text-[70px]">
+                    {bn ? "প্রতিটি স্কুল ও কলেজের জন্য" : "Digital governance for"}
+                    <br />
+                    <span className="text-[#90B96D]">
+                      {bn ? "আধুনিক ডিজিটাল ব্যবস্থাপনা।" : "every school & college."}
+                    </span>
                   </h2>
                 </div>
 
-                <div
-                  role="tablist"
-                  aria-label="Filter platform features"
-                  className="inline-flex flex-wrap items-center gap-1 rounded-full border border-border bg-card p-1.5 shadow-[0_8px_24px_-12px_rgba(18,21,24,0.08)]"
-                >
-                  {CATEGORIES.map((cat) => {
-                    const active = selectedCategory === cat.id;
-                    return (
-                      <button
-                        key={cat.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setSelectedCategory(cat.id)}
-                        className={cn(
-                          "relative rounded-full px-4 py-1.5 text-[13px] font-semibold transition-colors",
-                          active
-                            ? "text-white"
-                            : "text-muted-foreground hover:text-foreground"
-                        )}
+                <div className="flex shrink-0 flex-wrap items-center gap-5">
+                  <MagneticWrap strength={0.22}>
+                    <motion.div
+                      whileHover={{ scale: 1.045, y: -2 }}
+                      whileTap={{ scale: 0.96 }}
+                      transition={{ type: "spring", stiffness: 460, damping: 24 }}
+                    >
+                      <Link
+                        href="/login"
+                        className="inline-flex h-14 items-center justify-center rounded-full bg-[#E8EFE4] px-10 text-[15px] font-black tracking-[-0.01em] text-[#214A1E] transition-colors hover:bg-white"
                       >
-                        {active && (
-                          <motion.span
-                            layoutId="feature-filter-pill"
-                            transition={{ type: "spring", stiffness: 400, damping: 34 }}
-                            className="absolute inset-0 rounded-full bg-[#FF6B35]"
-                          />
-                        )}
-                        <span className="relative z-10">{t(cat.key)}</span>
-                      </button>
-                    );
-                  })}
+                        {t("signInNow")}
+                      </Link>
+                    </motion.div>
+                  </MagneticWrap>
                 </div>
               </div>
+            </section>
+          </main>
 
-              <motion.div layout className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-                <AnimatePresence mode="popLayout">
-                  {filteredFeatures.map((feature) => {
-                    const Icon = feature.icon;
-                    const isEmerald = feature.tone === "emerald";
-                    return (
-                      <motion.article
-                        layout
-                        key={feature.titleKey}
-                        initial={{ opacity: 0, scale: 0.96 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.96 }}
-                        transition={{ duration: 0.24, ease: EASE }}
-                        className="group flex flex-col justify-between rounded-3xl border border-border bg-card p-7 shadow-[0_10px_30px_-20px_rgba(18,21,24,0.12)] transition-all hover:-translate-y-1 hover:border-primary/40"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between">
-                            <span
-                              className={cn(
-                                "flex h-12 w-12 items-center justify-center rounded-2xl",
-                                isEmerald
-                                  ? "bg-[#E6F8F3] text-[#16B88D] dark:bg-[#16B88D]/15"
-                                  : "bg-[#FFF0E9] text-[#FF6B35] dark:bg-[#FF6B35]/15"
-                              )}
-                            >
-                              <Icon className="h-6 w-6" strokeWidth={1.75} />
-                            </span>
-                            <span
-                              className={cn(
-                                "rounded-full px-3 py-1 text-[11px] font-semibold",
-                                isEmerald
-                                  ? "bg-[#E6F8F3] text-[#0F8D6C] dark:bg-[#16B88D]/15 dark:text-[#30E3CA]"
-                                  : "bg-[#FFF0E9] text-[#D95322] dark:bg-[#FF6B35]/15 dark:text-[#FF8A5C]"
-                              )}
-                            >
-                              {t(feature.tagKey)}
-                            </span>
-                          </div>
-
-                          <h3 className="mt-6 text-[19px] font-bold tracking-tight text-foreground">
-                            {t(feature.titleKey)}
-                          </h3>
-                          <p className="mt-2.5 text-[14px] leading-[1.65] text-muted-foreground">
-                            {t(feature.descKey)}
-                          </p>
-                        </div>
-
-                        <div className="mt-6 flex items-center gap-1.5 text-[13px] font-semibold text-foreground group-hover:text-[#FF6B35]">
-                          <span>{t("includedLabel")}</span>
-                          <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                        </div>
-                      </motion.article>
-                    );
-                  })}
-                </AnimatePresence>
-              </motion.div>
-            </div>
-          </section>
-
-          {/* SECURITY & PRIVACY ARCHITECTURE */}
-          <section id="security" className="border-y border-border bg-[#FFF3EC]/55 dark:bg-[#161c1b]">
-            <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-12 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:py-24">
-              <div className="lg:col-span-5">
-                <span className="inline-flex items-center gap-1.5 -rotate-1 rounded-full bg-[#16B88D] px-4 py-1 text-[12px] font-semibold text-white">
-                  <Lock className="h-3.5 w-3.5" strokeWidth={2} />
-                  {t("security")}
-                </span>
-                <h2 className="mt-5 text-[30px] font-extrabold leading-[1.15] tracking-[-0.025em] text-foreground sm:text-[36px]">
-                  {t("securityTitle")}
-                </h2>
-                <p className="mt-4 text-[15px] leading-[1.7] text-muted-foreground">
-                  {t("securitySubtitle")}
-                </p>
-                <div className="mt-6">
-                  <Link000
-                    href="/privacy"
-                    className="inline-flex text-[14px] font-semibold text-[#FF6B35]"
-                  >
-                    {t("privacyPolicy")}
-                  </Link000>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-                {SECURITY_PILLARS.map((item, idx) => (
-                  <motion.div
-                    key={item.labelKey}
-                    initial={{ opacity: 0, y: 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: "some" }}
-                    transition={{ duration: 0.42, delay: idx * 0.08, ease: EASE }}
-                    className="group rounded-2xl border border-border bg-card p-6 shadow-[0_8px_24px_-18px_rgba(18,21,24,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-[0_16px_34px_-20px_rgba(18,21,24,0.18)]"
-                  >
-                    <span
-                      className={cn(
-                        "inline-block h-1.5 w-8 rounded-full transition-all duration-300 group-hover:w-12",
-                        idx % 2 === 0 ? "bg-[#16B88D]" : "bg-[#FF6B35]"
-                      )}
-                    />
-                    <h3 className="mt-4 text-[15px] font-bold text-foreground">
-                      {t(item.labelKey)}
-                    </h3>
-                    <p className="mt-2 text-[13px] leading-[1.65] text-muted-foreground">
-                      {t(item.descKey)}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* HOW IT WORKS */}
-          <section
-            id="how-it-works"
-            className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 lg:py-24"
-          >
-            <div className="text-center">
-              <span className="inline-block rotate-1 rounded-full bg-[#FF6B35] px-4 py-1 text-[12px] font-semibold text-white">
-                {t("howBadge")}
-              </span>
-              <h2 className="mt-4 text-[30px] font-extrabold tracking-[-0.025em] text-foreground sm:text-[38px]">
-                {t("howTitle")}
-              </h2>
-            </div>
-
-            <div className="gsap-steps-grid relative mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-              <div className="pointer-events-none absolute left-[16%] right-[16%] top-12 hidden text-border md:block">
-                <ScrollDrawRail />
-              </div>
-              {ONBOARDING_STEPS.map((item, idx) => (
-                <motion.div
-                  key={item.step}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: "some" }}
-                  transition={{ duration: 0.45, delay: idx * 0.1, ease: EASE }}
-                  className="gsap-step group relative rounded-3xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_18px_36px_-22px_rgba(18,21,24,0.18)]"
-                >
-                  <span
-                    className={cn(
-                      "inline-flex h-11 w-11 items-center justify-center rounded-2xl font-mono text-[14px] font-bold shadow-sm transition-transform duration-300 group-hover:scale-110",
-                      item.accent
-                    )}
-                  >
-                    {item.step}
-                  </span>
-                  <h3 className="mt-5 text-[18px] font-bold text-foreground">
-                    {t(item.titleKey)}
-                  </h3>
-                  <p className="mt-2.5 text-[14px] leading-[1.68] text-muted-foreground">
-                    {t(item.descKey)}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </section>
-
-          {/* DARK CHARCOAL CTA BANNER */}
-          <section className="mx-auto w-full max-w-[1280px] px-5 pb-20 sm:px-8 lg:pb-24">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 0.5, ease: EASE }}
-              className="relative overflow-hidden rounded-[32px] bg-[#121518] px-7 py-12 text-white shadow-[0_24px_60px_-28px_rgba(18,21,24,0.45)] sm:px-12 md:flex md:items-center md:justify-between md:gap-8"
-            >
-              <motion.div
-                aria-hidden="true"
-                animate={{ scale: [1, 1.08, 1], opacity: [0.25, 0.35, 0.25] }}
-                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-                className="pointer-events-none absolute -right-12 -top-16 h-60 w-60 rounded-full bg-[#16B88D]/30 blur-3xl"
-              />
-              <motion.div
-                aria-hidden="true"
-                animate={{ scale: [1, 1.1, 1], opacity: [0.2, 0.3, 0.2] }}
-                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="pointer-events-none absolute -bottom-16 left-10 h-52 w-52 rounded-full bg-[#FF6B35]/25 blur-3xl"
-              />
-
-              <div className="relative z-10 max-w-xl">
-                <h2 className="text-[26px] font-extrabold tracking-[-0.02em] sm:text-[32px]">
-                  {t("ctaTitle")}
-                </h2>
-                <p className="mt-2.5 text-[14px] leading-relaxed text-white/75">
-                  {t("ctaSubtitle")}
-                </p>
-              </div>
-
-              <div className="relative z-10 mt-6 flex shrink-0 flex-wrap gap-3 md:mt-0">
-                <MagneticWrap strength={0.28}>
-                  <Link
-                    href="/login"
-                    className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#16B88D] px-7 text-[14px] font-semibold text-white transition-colors hover:bg-[#12a17b]"
-                  >
-                    <span>{t("signInNow")}</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={2} />
-                  </Link>
-                </MagneticWrap>
-              </div>
-            </motion.div>
-          </section>
-        </main>
-
-        {/* UNIQUE CURTAIN-REVEAL FOOTER WITH GIANT GSAP WORDMARK */}
-        <CurtainFooter siteName={siteName} includeRevealStage={false} />
-      </div>
-    </SmoothScroll>
+          <CurtainFooter siteName={siteName} includeRevealStage={false} />
+        </div>
+      </SmoothScroll>
     </>
   );
 }

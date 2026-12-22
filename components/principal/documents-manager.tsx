@@ -136,7 +136,7 @@ export function DocumentsManager({ documents }: { documents: DocRow[] }) {
           <Link
             href="/verify"
             target="_blank"
-            className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#FF6B35] hover:underline"
+            className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#214A1E] hover:underline"
           >
             Open Verification Page
             <ExternalLink className="h-3.5 w-3.5" />
@@ -183,7 +183,7 @@ export function DocumentsManager({ documents }: { documents: DocRow[] }) {
                         className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                           doc.isRevoked
                             ? "bg-destructive/15 text-destructive"
-                            : "bg-[#E6F8F3] text-[#0F8D6C] dark:bg-[#16B88D]/20 dark:text-[#30E3CA]"
+                            : "bg-[#E8EFE4] text-[#214A1E] dark:bg-[#90B96D]/20 dark:text-[#30E3CA]"
                         }`}
                       >
                         {doc.isRevoked ? "Revoked" : "Active"}
@@ -197,7 +197,7 @@ export function DocumentsManager({ documents }: { documents: DocRow[] }) {
                           className="inline-flex h-8 items-center gap-1 rounded-lg border border-border px-2.5 text-[11.5px] font-semibold hover:bg-muted"
                         >
                           {copiedId === doc.id ? (
-                            <Check className="h-3.5 w-3.5 text-[#16B88D]" />
+                            <Check className="h-3.5 w-3.5 text-[#90B96D]" />
                           ) : (
                             <Copy className="h-3.5 w-3.5" />
                           )}

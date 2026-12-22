@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { Geist_Mono, Noto_Sans_Bengali, Plus_Jakarta_Sans } from "next/font/google";
+import { Geist_Mono, Hind_Siliguri, Noto_Sans_Bengali, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { CookieConsent } from "@/components/shared/cookie-consent";
 import { LanguageProvider, type Locale } from "@/lib/i18n/language-context";
@@ -18,6 +18,12 @@ const plusJakarta = Plus_Jakarta_Sans({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const hindSiliguri = Hind_Siliguri({
+  variable: "--font-hind-siliguri",
+  subsets: ["bengali", "latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const notoBengali = Noto_Sans_Bengali({
@@ -84,7 +90,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang={initialLocale}
       style={brandVars}
-      className={`${plusJakarta.variable} ${geistMono.variable} ${notoBengali.variable} ${
+      className={`${plusJakarta.variable} ${geistMono.variable} ${hindSiliguri.variable} ${notoBengali.variable} ${
         initialMode === "dark" ? "dark " : ""
       }h-full antialiased`}
     >

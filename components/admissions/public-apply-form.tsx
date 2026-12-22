@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Copy, Loader2 } from "lucide-react";
+import { Check, Copy, FileText, Loader2, Upload } from "lucide-react";
 import { submitAdmissionApplicationAction } from "@/modules/admissions/actions";
 import { toast } from "@/components/shared/toast-provider";
 import { DrawCheckmark } from "@/components/shared/gsap-effects";
@@ -41,6 +41,8 @@ export function PublicApplyForm({
   const [guardianName, setGuardianName] = useState("");
   const [guardianPhone, setGuardianPhone] = useState("");
   const [guardianEmail, setGuardianEmail] = useState("");
+  const [documentUrl, setDocumentUrl] = useState("");
+  const [uploadingDoc, setUploadingDoc] = useState(false);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState<{
@@ -72,6 +74,7 @@ export function PublicApplyForm({
       guardianName,
       guardianPhone,
       guardianEmail,
+      documentUrl,
     });
     setBusy(false);
 
@@ -94,11 +97,33 @@ export function PublicApplyForm({
     setTimeout(() => setCopied(false), 1800);
   };
 
+  const handleDocUpload = async (file: File) => {
+    setUploadingDoc(true);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const data = (await res.json()) as { url?: string; error?: string };
+      if (!res.ok || !data.url) {
+        toast.error(
+          data.error ?? "Direct upload needs login/storage — please paste a Google Drive link."
+        );
+        return;
+      }
+      setDocumentUrl(data.url);
+      toast.success("Document uploaded!");
+    } catch {
+      toast.error("Upload failed. Please paste a Google Drive share link instead.");
+    } finally {
+      setUploadingDoc(false);
+    }
+  };
+
   if (submitted) {
     return (
-      <div className="rounded-3xl border border-[#16B88D]/40 bg-card p-8 text-center shadow-[0_16px_40px_-24px_rgba(22,184,141,0.35)]">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#E6F8F3] dark:bg-[#16B88D]/20">
-          <DrawCheckmark size={38} className="text-[#16B88D]" />
+      <div className="rounded-3xl border border-[#90B96D]/40 bg-card p-8 text-center shadow-[0_16px_40px_-24px_rgba(22,184,141,0.35)]">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#E8EFE4] dark:bg-[#90B96D]/20">
+          <DrawCheckmark size={38} className="text-[#90B96D]" />
         </div>
         <h2 className="mt-4 text-[24px] font-extrabold text-foreground">
           Application Submitted
@@ -118,15 +143,15 @@ export function PublicApplyForm({
             onClick={handleCopy}
             className="inline-flex h-8 items-center gap-1 rounded-lg border border-border px-2.5 text-[12px] font-semibold text-foreground hover:border-primary/40"
           >
-            {copied ? <Check className="h-3.5 w-3.5 text-[#16B88D]" /> : <Copy className="h-3.5 w-3.5" />}
+            {copied ? <Check className="h-3.5 w-3.5 text-[#90B96D]" /> : <Copy className="h-3.5 w-3.5" />}
             {copied ? "Copied" : "Copy"}
           </button>
         </div>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href={`/admissions/track?code=${encodeURIComponent(submitted.trackingCode)}`}
-            className="inline-flex h-10 items-center justify-center rounded-full bg-[#16B88D] px-6 text-[13px] font-semibold text-white hover:bg-[#12a17b]"
+            href={`/admissions/track?code=${encodeURIComponent(submitted.trackingCode)}&school=${encodeURIComponent(schoolSlug)}`}
+            className="inline-flex h-10 items-center justify-center rounded-full bg-[#90B96D] px-6 text-[13px] font-semibold text-white hover:bg-[#12a17b]"
           >
             Track Application Status
           </Link>
@@ -306,6 +331,47 @@ export function PublicApplyForm({
         </div>
       </div>
 
+      {/* Document Submission (Google Drive link OR File Upload) */}
+      <div className="space-y-3 border-t border-border pt-5">
+        <div className="flex items-center gap-2">
+          <FileText className="h-4 w-4 text-[#214A1E]" />
+          <h3 className="text-[15px] font-bold text-foreground">
+            Required Documents (Link or File Upload)
+          </h3>
+        </div>
+        <p className="text-[12.5px] text-muted-foreground">
+          Paste a Google Drive / OneDrive share link (make sure viewing access is enabled) or
+          upload a PDF/JPG file containing your birth certificate, photo, and previous mark sheet.
+        </p>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <input
+            type="url"
+            value={documentUrl}
+            onChange={(e) => setDocumentUrl(e.target.value)}
+            placeholder="https://drive.google.com/file/d/..."
+            className={`${inputClass} flex-1 min-w-[220px]`}
+          />
+          <label className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-border bg-background px-4 text-[12.5px] font-semibold text-foreground hover:border-primary/40">
+            {uploadingDoc ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Upload className="h-4 w-4" />
+            )}
+            {uploadingDoc ? "Uploading..." : "Upload File"}
+            <input
+              type="file"
+              accept="application/pdf,image/jpeg,image/png,image/webp"
+              className="hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) handleDocUpload(f);
+                e.target.value = "";
+              }}
+            />
+          </label>
+        </div>
+      </div>
+
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
         <p className="text-[12px] text-muted-foreground">
           You will receive a unique tracking code after submission to monitor status.
@@ -313,7 +379,7 @@ export function PublicApplyForm({
         <button
           type="submit"
           disabled={busy}
-          className="inline-flex h-11 items-center gap-2 rounded-full bg-[#FF6B35] px-7 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#e55a27] disabled:opacity-60"
+          className="inline-flex h-11 items-center gap-2 rounded-full bg-[#214A1E] px-7 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#e55a27] disabled:opacity-60"
         >
           {busy && <Loader2 className="h-4 w-4 animate-spin" />}
           Submit Application

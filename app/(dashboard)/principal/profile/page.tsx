@@ -28,6 +28,7 @@ export default async function PrincipalPublicProfilePage() {
         aboutBn: true,
         principalName: true,
         principalMessage: true,
+        logoUrl: true,
         isPublicListed: true,
         isVerified: true,
       },

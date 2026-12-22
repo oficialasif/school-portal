@@ -67,13 +67,13 @@ export default async function VerifyCodePage({
               </>
             ) : (
               <>
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#E6F8F3] dark:bg-[#16B88D]/20">
-                  <DrawCheckmark size={38} className="text-[#16B88D]" />
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#E8EFE4] dark:bg-[#90B96D]/20">
+                  <DrawCheckmark size={38} className="text-[#90B96D]" />
                 </div>
                 <h1 className="mt-4 text-[22px] font-extrabold text-foreground">
                   Authentic Document
                 </h1>
-                <p className="mt-1 font-mono text-[13px] font-semibold text-[#16B88D]">
+                <p className="mt-1 font-mono text-[13px] font-semibold text-[#90B96D]">
                   {doc.code}
                 </p>
 
@@ -102,7 +102,7 @@ export default async function VerifyCodePage({
                       {doc.schoolSlug ? (
                         <Link
                           href={`/schools/${doc.schoolSlug}`}
-                          className="hover:text-[#FF6B35] hover:underline"
+                          className="hover:text-[#214A1E] hover:underline"
                         >
                           {doc.schoolName}
                         </Link>
