@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { auth } from "@/lib/auth/auth";
@@ -35,9 +36,10 @@ function isTransientDbError(error: unknown): boolean {
 
 /**
  * Fetches the active Better Auth session and verifies the user record is still active in Postgres.
+ * Wrapped in React `cache()` so layout + page share ONE DB round-trip per request.
  * Retries once on transient serverless Postgres connection drops (e.g. Neon P1017).
  */
-export async function getCurrentUser(): Promise<AuthenticatedContext | null> {
+export const getCurrentUser = cache(async (): Promise<AuthenticatedContext | null> => {
   const reqHeaders = await headers();
   let session: Awaited<ReturnType<typeof auth.api.getSession>> = null;
 
@@ -73,7 +75,7 @@ export async function getCurrentUser(): Promise<AuthenticatedContext | null> {
     schoolId: user.schoolId,
     mustChangePassword: user.mustChangePassword,
   };
-}
+});
 
 /**
  * Guard for Server Actions requiring an authenticated user with one of the allowed roles.

@@ -10,12 +10,14 @@ import { parsePortalThemes } from "@/lib/theme/presets";
 export const dynamic = "force-dynamic";
 
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
-  const user = await getCurrentUser();
+  const [user, siteConfig] = await Promise.all([
+    getCurrentUser(),
+    ensureSiteConfig().catch(() => null),
+  ]);
   if (!user) {
     redirect("/login");
   }
 
-  const siteConfig = await ensureSiteConfig().catch(() => null);
   const portalThemes = parsePortalThemes(siteConfig?.portalThemes);
   const globalColors = siteConfig
     ? {

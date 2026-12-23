@@ -1,6 +1,7 @@
+import { cache } from "react";
 import { prisma } from "@/lib/db/prisma";
 
-export async function ensureSiteConfig() {
+export const ensureSiteConfig = cache(async () => {
   const existing = await prisma.siteConfig.findUnique({
     where: { key: "default" },
   });
@@ -21,7 +22,7 @@ export async function ensureSiteConfig() {
       appVersion: "1.0.0",
     },
   });
-}
+});
 
 export async function ensureDefaultSchool() {
   const existing = await prisma.school.findFirst({
@@ -53,7 +54,7 @@ export async function ensureDefaultSchool() {
   return school;
 }
 
-export async function getActiveSession(schoolId: string) {
+export const getActiveSession = cache(async (schoolId: string) => {
   const active = await prisma.academicSession.findFirst({
     where: { schoolId, isActive: true },
     orderBy: { createdAt: "desc" },
@@ -64,4 +65,4 @@ export async function getActiveSession(schoolId: string) {
     where: { schoolId },
     orderBy: { startDate: "desc" },
   });
-}
+});

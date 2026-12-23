@@ -38,11 +38,10 @@ export default async function PrincipalGroupsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-[26px] font-bold tracking-tight text-foreground">
-          Levels, Groups &amp; Bulk Tools
+          Groups &amp; Tools
         </h1>
         <p className="mt-1 text-[13px] text-muted-foreground">
-          Configure education levels, enforce the Primary portal policy, manage departments,
-          promote classes, and import students in bulk.
+          Manage class login policies, academic streams (Science / Humanities / Business), year-end promotions, and bulk CSV student imports.
         </p>
       </div>
 

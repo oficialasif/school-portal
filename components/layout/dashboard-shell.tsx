@@ -153,6 +153,10 @@ export function DashboardShell({
   const { locale, t } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+
+  const isNavigating = pendingHref !== null && pendingHref !== pathname;
+  const effectivePath = isNavigating ? pendingHref : pathname;
 
   const role = detectRole(pathname);
   const currentPortal = PORTALS.find((p) => p.role === role) ?? PORTALS[0];
@@ -197,32 +201,38 @@ export function DashboardShell({
           </button>
         </div>
 
-        <nav className="mt-5 flex flex-col gap-1" aria-label="Primary navigation">
+        <nav className="mt-5 flex flex-col gap-1 isolate" aria-label="Primary navigation">
           {navItems.map((item) => {
             const Icon = ICONS[item.icon];
             const active =
-              !item.href.includes("#") && pathname === item.href;
+              !item.href.includes("#") && effectivePath === item.href;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={() => setMobileOpen(false)}
+                prefetch={true}
+                onClick={() => {
+                  setMobileOpen(false);
+                  if (item.href !== pathname) {
+                    setPendingHref(item.href);
+                  }
+                }}
                 className={cn(
-                  "relative flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] transition-colors lg:h-10 lg:gap-2.5 lg:rounded-lg lg:px-2.5 lg:text-[14.5px]",
+                  "relative flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] transition-[color,background-color,transform] duration-150 active:scale-[0.98] lg:h-10 lg:gap-2.5 lg:rounded-lg lg:px-2.5 lg:text-[14.5px]",
                   active
                     ? "font-bold text-sidebar-accent-foreground"
-                    : "font-medium text-foreground/75 hover:bg-muted/70 hover:text-foreground"
+                    : "font-medium text-foreground/75 hover:bg-muted/70 hover:text-foreground hover:translate-x-0.5"
                 )}
               >
                 {active && (
                   <motion.span
                     layoutId={`sidebar-active-${role}`}
-                    transition={{ duration: 0.2, ease: EASE }}
-                    className="absolute inset-0 -z-10 rounded-xl bg-sidebar-accent lg:rounded-lg"
+                    transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                    className="absolute inset-0 z-0 rounded-xl bg-sidebar-accent lg:rounded-lg"
                   />
                 )}
-                <Icon className="h-[18px] w-[18px] shrink-0 lg:h-4 lg:w-4" strokeWidth={1.6} />
-                <span className="truncate">{t(item.label)}</span>
+                <Icon className="relative z-10 h-[18px] w-[18px] shrink-0 lg:h-4 lg:w-4" strokeWidth={active ? 2 : 1.6} />
+                <span className="relative z-10 truncate">{t(item.label)}</span>
               </Link>
             );
           })}
@@ -288,6 +298,20 @@ export function DashboardShell({
 
       {/* Main area */}
       <div className="flex min-w-0 flex-1 flex-col">
+        {/* Instant Top Navigation Progress Bar */}
+        <AnimatePresence>
+          {isNavigating && (
+            <motion.div
+              initial={{ scaleX: 0, opacity: 1 }}
+              animate={{ scaleX: 0.82, opacity: 1 }}
+              exit={{ scaleX: 1, opacity: 0 }}
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformOrigin: "0% 50%" }}
+              className="fixed inset-x-0 top-0 z-50 h-[3px] bg-primary shadow-sm shadow-primary/40 print:hidden"
+            />
+          )}
+        </AnimatePresence>
+
         <header className="sticky top-0 z-30 flex min-h-14 items-center justify-between gap-2 border-b border-border bg-background/92 px-3 pt-[env(safe-area-inset-top,0px)] backdrop-blur-xl sm:px-6 lg:px-8 print:hidden">
           <div className="flex min-w-0 items-center gap-2.5">
             <button
@@ -331,11 +355,17 @@ export function DashboardShell({
           <div className="mx-auto flex h-16 max-w-lg items-stretch justify-around px-1">
             {mobileTabItems.map((item) => {
               const Icon = ICONS[item.icon];
-              const active = !item.href.includes("#") && pathname === item.href;
+              const active = !item.href.includes("#") && effectivePath === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={true}
+                  onClick={() => {
+                    if (item.href !== pathname) {
+                      setPendingHref(item.href);
+                    }
+                  }}
                   className={cn(
                     "relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-1 transition-colors active:scale-95",
                     active

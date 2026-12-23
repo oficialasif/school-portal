@@ -52,6 +52,13 @@ const submitApplicationSchema = z.object({
       },
       { message: "Document link must start with https:// or http://" }
     ),
+  paymentProvider: z.enum(["bkash", "nagad", "sslcommerz"]).optional(),
+  paymentRef: z
+    .string()
+    .trim()
+    .max(64)
+    .optional()
+    .or(z.literal("")),
 });
 
 export async function submitAdmissionApplicationAction(
@@ -88,6 +95,7 @@ export async function submitAdmissionApplicationAction(
       opensAt: true,
       closesAt: true,
       title: true,
+      feePaisa: true,
       school: { select: { slug: true, name: true } },
     },
   });
@@ -109,28 +117,67 @@ export async function submitAdmissionApplicationAction(
     return { ok: false, error: "Enter a valid date of birth." };
   }
 
+  const hasPayment =
+    cycle.feePaisa > 0 && Boolean(d.paymentProvider) && Boolean(d.paymentRef?.trim());
+  const normalizedPaymentRef = hasPayment
+    ? d.paymentRef!.trim().toUpperCase().replace(/\s+/g, "")
+    : null;
+
+  if (d.paymentProvider && cycle.feePaisa > 0 && (!normalizedPaymentRef || normalizedPaymentRef.length < 4)) {
+    return {
+      ok: false,
+      error: "Enter a valid transaction ID (at least 4 characters) or choose Pay Later.",
+    };
+  }
+
   const trackingCode = generateTrackingCode();
   const normalizedPhone = normalizePhone(d.guardianPhone);
 
-  const application = await prisma.admissionApplication.create({
-    data: {
-      schoolId: cycle.schoolId,
-      cycleId: cycle.id,
-      trackingCode,
-      studentName: d.studentName,
-      studentNameBn: d.studentNameBn || null,
-      dateOfBirth: dob,
-      gender: d.gender ?? null,
-      previousSchool: d.previousSchool || null,
-      previousResult: d.previousResult || null,
-      guardianName: d.guardianName,
-      guardianPhone: normalizedPhone,
-      guardianEmail: d.guardianEmail || null,
-      documentUrl: d.documentUrl || null,
-      status: "SUBMITTED",
-    },
-    select: { id: true, trackingCode: true },
-  });
+  let application: { id: string; trackingCode: string };
+  try {
+    application = await prisma.$transaction(async (tx) => {
+      const created = await tx.admissionApplication.create({
+        data: {
+          schoolId: cycle.schoolId,
+          cycleId: cycle.id,
+          trackingCode,
+          studentName: d.studentName,
+          studentNameBn: d.studentNameBn || null,
+          dateOfBirth: dob,
+          gender: d.gender ?? null,
+          previousSchool: d.previousSchool || null,
+          previousResult: d.previousResult || null,
+          guardianName: d.guardianName,
+          guardianPhone: normalizedPhone,
+          guardianEmail: d.guardianEmail || null,
+          documentUrl: d.documentUrl || null,
+          status: "SUBMITTED",
+          feePaid: false,
+        },
+        select: { id: true, trackingCode: true },
+      });
+
+      if (hasPayment && d.paymentProvider && normalizedPaymentRef) {
+        await tx.paymentIntent.create({
+          data: {
+            schoolId: cycle.schoolId,
+            admissionApplicationId: created.id,
+            provider: d.paymentProvider,
+            gatewayRef: normalizedPaymentRef,
+            amountPaisa: cycle.feePaisa,
+            status: "PENDING",
+          },
+        });
+      }
+
+      return created;
+    });
+  } catch {
+    return {
+      ok: false,
+      error: "That transaction ID has already been submitted. Please check and try again.",
+    };
+  }
 
   revalidatePath("/principal/admissions");
   revalidatePath(`/schools/${cycle.school.slug}`);
@@ -140,6 +187,16 @@ export async function submitAdmissionApplicationAction(
     trackingCode: application.trackingCode,
     schoolName: cycle.school.name,
     cycleTitle: cycle.title,
+    feePaisa: cycle.feePaisa,
+    payment:
+      hasPayment && d.paymentProvider && normalizedPaymentRef
+        ? {
+            provider: d.paymentProvider,
+            gatewayRef: normalizedPaymentRef,
+            status: "PENDING" as const,
+            amountPaisa: cycle.feePaisa,
+          }
+        : null,
   };
 }
 
@@ -177,6 +234,7 @@ export async function trackAdmissionApplicationAction(input: {
   const app = await prisma.admissionApplication.findFirst({
     where: { trackingCode: code, guardianPhone: phone },
     select: {
+      id: true,
       trackingCode: true,
       studentName: true,
       status: true,
@@ -205,6 +263,20 @@ export async function trackAdmissionApplicationAction(input: {
     };
   }
 
+  const latestPayment = await prisma.paymentIntent.findFirst({
+    where: { admissionApplicationId: app.id },
+    orderBy: { createdAt: "desc" },
+    select: {
+      id: true,
+      provider: true,
+      gatewayRef: true,
+      amountPaisa: true,
+      status: true,
+      verifiedAt: true,
+      createdAt: true,
+    },
+  });
+
   return {
     ok: true,
     application: {
@@ -224,8 +296,123 @@ export async function trackAdmissionApplicationAction(input: {
       className: app.cycle.schoolClass.name,
       sessionName: app.cycle.session.name,
       feePaisa: app.cycle.feePaisa,
+      payment: latestPayment
+        ? {
+            id: latestPayment.id,
+            provider: latestPayment.provider,
+            gatewayRef: latestPayment.gatewayRef,
+            amountPaisa: latestPayment.amountPaisa,
+            status: latestPayment.status,
+            verifiedAt: latestPayment.verifiedAt?.toISOString().slice(0, 10) ?? null,
+            submittedAt: latestPayment.createdAt.toISOString().slice(0, 10),
+          }
+        : null,
     },
   };
+}
+
+export async function submitAdmissionPaymentAction(input: {
+  trackingCode: string;
+  guardianPhone: string;
+  provider: "bkash" | "nagad" | "sslcommerz";
+  transactionRef: string;
+}) {
+  const clientIp = getClientIpFromHeaders(await headers());
+  const limit = checkRateLimit(clientIp, {
+    namespace: "action:admission:payment",
+    limit: 10,
+    windowMs: 10 * 60_000,
+  });
+  if (!limit.allowed) {
+    return {
+      ok: false as const,
+      error: "Too many payment submissions. Please wait a few minutes and try again.",
+    };
+  }
+
+  const parsed = z
+    .object({
+      trackingCode: z.string().trim().min(5).max(32),
+      guardianPhone: z.string().trim().min(7).max(25),
+      provider: z.enum(["bkash", "nagad", "sslcommerz"]),
+      transactionRef: z.string().trim().min(4, "Enter a valid transaction ID").max(64),
+    })
+    .safeParse(input);
+
+  if (!parsed.success) {
+    return {
+      ok: false as const,
+      error: parsed.error.issues[0]?.message ?? "Invalid payment details.",
+    };
+  }
+
+  const code = parsed.data.trackingCode.toUpperCase();
+  const phone = normalizePhone(parsed.data.guardianPhone);
+  const gatewayRef = parsed.data.transactionRef.toUpperCase().replace(/\s+/g, "");
+
+  const app = await prisma.admissionApplication.findFirst({
+    where: { trackingCode: code, guardianPhone: phone },
+    select: {
+      id: true,
+      schoolId: true,
+      feePaid: true,
+      cycle: { select: { feePaisa: true } },
+    },
+  });
+
+  if (!app) {
+    return {
+      ok: false as const,
+      error: "No application matched that tracking code and phone number.",
+    };
+  }
+  if (app.cycle.feePaisa <= 0) {
+    return { ok: false as const, error: "This admission cycle has no application fee." };
+  }
+  if (app.feePaid) {
+    return { ok: false as const, error: "Application fee is already verified as paid." };
+  }
+
+  try {
+    const intent = await prisma.paymentIntent.create({
+      data: {
+        schoolId: app.schoolId,
+        admissionApplicationId: app.id,
+        provider: parsed.data.provider,
+        gatewayRef,
+        amountPaisa: app.cycle.feePaisa,
+        status: "PENDING",
+      },
+      select: {
+        id: true,
+        provider: true,
+        gatewayRef: true,
+        amountPaisa: true,
+        status: true,
+        verifiedAt: true,
+        createdAt: true,
+      },
+    });
+
+    revalidatePath("/principal/admissions");
+    return {
+      ok: true as const,
+      payment: {
+        id: intent.id,
+        provider: intent.provider,
+        gatewayRef: intent.gatewayRef,
+        amountPaisa: intent.amountPaisa,
+        status: intent.status,
+        verifiedAt: intent.verifiedAt?.toISOString().slice(0, 10) ?? null,
+        submittedAt: intent.createdAt.toISOString().slice(0, 10),
+      },
+    };
+  } catch {
+    return {
+      ok: false as const,
+      error: "That transaction ID has already been submitted. Please verify and try again.",
+    };
+  }
 }
 
 // ============================================================================
@@ -532,4 +719,71 @@ export async function enrollApprovedApplicantAction(input: {
   revalidatePath("/principal/students");
   revalidatePath("/principal");
   return result;
+}
+
+export async function verifyAdmissionPaymentAction(input: {
+  applicationId: string;
+}) {
+  const actor = await requireSchoolActionRole(["PRINCIPAL"]);
+  if (!actor) return { ok: false as const, error: "Unauthorized" };
+
+  const parsed = z.object({ applicationId: z.string().uuid() }).safeParse(input);
+  if (!parsed.success) return { ok: false as const, error: "Invalid application ID" };
+
+  const app = await prisma.admissionApplication.findFirst({
+    where: { id: parsed.data.applicationId, schoolId: actor.schoolId },
+    select: {
+      id: true,
+      trackingCode: true,
+      feePaid: true,
+      cycle: { select: { feePaisa: true } },
+    },
+  });
+  if (!app) return { ok: false as const, error: "Application not found" };
+
+  await prisma.$transaction(async (tx) => {
+    await tx.admissionApplication.update({
+      where: { id: app.id },
+      data: { feePaid: true },
+    });
+
+    const latestIntent = await tx.paymentIntent.findFirst({
+      where: { schoolId: actor.schoolId, admissionApplicationId: app.id },
+      orderBy: { createdAt: "desc" },
+      select: { id: true },
+    });
+
+    if (latestIntent) {
+      await tx.paymentIntent.update({
+        where: { id: latestIntent.id },
+        data: { status: "SUCCEEDED", verifiedAt: new Date() },
+      });
+    } else if (app.cycle.feePaisa > 0) {
+      await tx.paymentIntent.create({
+        data: {
+          schoolId: actor.schoolId,
+          admissionApplicationId: app.id,
+          provider: "office-cash",
+          gatewayRef: `CASH-${app.trackingCode}-${Date.now().toString(36).toUpperCase()}`,
+          amountPaisa: app.cycle.feePaisa,
+          status: "SUCCEEDED",
+          verifiedAt: new Date(),
+        },
+      });
+    }
+
+    await tx.auditLog.create({
+      data: {
+        schoolId: actor.schoolId,
+        actorId: actor.userId,
+        action: "ADMISSION_PAYMENT_VERIFIED",
+        entityType: "AdmissionApplication",
+        entityId: app.id,
+        metadata: { trackingCode: app.trackingCode },
+      },
+    });
+  });
+
+  revalidatePath("/principal/admissions");
+  return { ok: true as const };
 }

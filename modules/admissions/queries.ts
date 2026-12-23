@@ -108,12 +108,44 @@ export async function getPrincipalAdmissionsData(schoolId: string) {
             id: true,
             title: true,
             classId: true,
+            feePaisa: true,
             schoolClass: { select: { name: true } },
           },
         },
       },
     }),
   ]);
+
+  const appIds = applications.map((a) => a.id);
+  const paymentIntents =
+    appIds.length > 0
+      ? await prisma.paymentIntent.findMany({
+          where: {
+            schoolId,
+            admissionApplicationId: { in: appIds },
+          },
+          orderBy: { createdAt: "desc" },
+          select: {
+            id: true,
+            admissionApplicationId: true,
+            provider: true,
+            gatewayRef: true,
+            amountPaisa: true,
+            status: true,
+            verifiedAt: true,
+          },
+        })
+      : [];
+
+  const latestPaymentByApp = new Map<string, (typeof paymentIntents)[number]>();
+  for (const intent of paymentIntents) {
+    if (
+      intent.admissionApplicationId &&
+      !latestPaymentByApp.has(intent.admissionApplicationId)
+    ) {
+      latestPaymentByApp.set(intent.admissionApplicationId, intent);
+    }
+  }
 
   return {
     sessions,
@@ -124,9 +156,21 @@ export async function getPrincipalAdmissionsData(schoolId: string) {
       closesAt: c.closesAt.toISOString(),
       applicationCount: c._count.applications,
     })),
-    applications: applications.map((a) => ({
-      ...a,
-      createdAt: a.createdAt.toISOString().slice(0, 10),
-    })),
+    applications: applications.map((a) => {
+      const intent = latestPaymentByApp.get(a.id);
+      return {
+        ...a,
+        createdAt: a.createdAt.toISOString().slice(0, 10),
+        payment: intent
+          ? {
+              provider: intent.provider,
+              gatewayRef: intent.gatewayRef,
+              amountPaisa: intent.amountPaisa,
+              status: intent.status,
+              verifiedAt: intent.verifiedAt?.toISOString().slice(0, 10) ?? null,
+            }
+          : null,
+      };
+    }),
   };
 }

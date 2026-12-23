@@ -43,13 +43,13 @@ export default async function TrackAdmissionPage({
 
           <div className="mt-6">
             <span className="inline-block -rotate-1 rounded-full bg-[#214A1E] px-3 py-1 text-[11px] font-semibold text-white">
-              Status Tracker
+              Live Status Tracker
             </span>
             <h1 className="mt-3 text-[28px] font-extrabold tracking-tight text-foreground sm:text-[34px]">
               Track Admission Application
             </h1>
-            <p className="mt-2 text-[14px] text-muted-foreground">
-              Enter both your tracking code and the guardian phone number used during submission.
+            <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">
+              Check your live admission progress, verify or complete your application fee payment, and read updates from the school office.
             </p>
           </div>
 

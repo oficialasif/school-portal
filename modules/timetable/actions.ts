@@ -84,6 +84,21 @@ export async function createTimetableEntryAction(input: {
     if (teacherConflict) {
       return { ok: false, error: "Time conflict: selected teacher is already scheduled" };
     }
+
+    const dailyCount = await prisma.timetableEntry.count({
+      where: {
+        schoolId,
+        sessionId: session.id,
+        staffId: parsed.data.staffId,
+        dayOfWeek: parsed.data.dayOfWeek,
+      },
+    });
+    if (dailyCount >= 4) {
+      return {
+        ok: false,
+        error: `Daily limit reached: this teacher already has 4 classes on ${parsed.data.dayOfWeek}.`,
+      };
+    }
   }
 
   await prisma.timetableEntry.create({
@@ -274,6 +289,8 @@ export async function deleteHomeworkAction(id: string) {
   });
   revalidatePath("/teacher/homework");
   revalidatePath("/student/routine");
+  revalidatePath("/principal/schedules");
+  revalidatePath("/principal");
   return { ok: true };
 }
 
@@ -289,5 +306,7 @@ export async function deleteTimetableEntryAction(id: string) {
   });
   revalidatePath("/teacher/homework");
   revalidatePath("/student/routine");
+  revalidatePath("/principal/schedules");
+  revalidatePath("/principal");
   return { ok: true };
 }
